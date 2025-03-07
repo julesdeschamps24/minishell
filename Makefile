@@ -31,7 +31,7 @@ $(LIBFT):
 	make -sC libft -j
 
 clean:
-	rm -rf $(OBJS)
+	rm -rf $(OBJ_DIR)
 	make fclean -sC $(LIBFT_DIR)
 
 fclean: clean
