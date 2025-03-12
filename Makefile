@@ -10,7 +10,8 @@ OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
 SRC = main.c \
-	  prompt.c \
+	prompt.c \
+	env_list.c
 
 OBJ = $(SRC:.c=.o)
 
