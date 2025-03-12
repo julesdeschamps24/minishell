@@ -2,7 +2,7 @@ NAME = minishell
 
 CC = cc
 CFLAGS = -Wall -Wextra -I incs -I libft #TODO rajouter -Werror
-LDFLAGS = 
+LDFLAGS = -lreadline
 
 LIBFT_DIR = libft/
 SRC_DIR = src/
@@ -10,6 +10,7 @@ OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
 SRC = main.c \
+	  prompt.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -19,7 +20,7 @@ OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 all:$(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
