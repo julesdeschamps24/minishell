@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/11 11:33:48 by adrouin           #+#    #+#             */
-/*   Updated: 2025/03/12 18:35:00 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/03/13 13:48:35 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	main(int ac, char **av, char **env)
 	 * Attention au cas unset env
 	*/
 	init_env_list(data, env);
-	print_list(data->env);
+	// print_list(data->env);
 
 	return (0);
 }
