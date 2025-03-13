@@ -11,7 +11,8 @@ LIBFT = $(LIBFT_DIR)libft.a
 
 SRC = main.c \
 	prompt.c \
-	env_list.c
+	env_list.c \
+	parsing.c \
 
 OBJ = $(SRC:.c=.o)
 

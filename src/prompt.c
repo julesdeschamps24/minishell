@@ -9,6 +9,7 @@ int	prompt_display(void)
 		prompt = readline("[minishell] > ");
 		if(!prompt)
 			break;
+		parsing(prompt);
 		add_history(prompt);
 		free(prompt);
 	}
