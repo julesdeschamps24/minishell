@@ -10,6 +10,7 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 
+#define WHITESPACE " \t \n \v \f \r"
 
 typedef struct s_list t_list;
 
