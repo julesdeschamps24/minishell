@@ -41,4 +41,7 @@ void print_list(t_list *head);
 
 int parsing(char *prompt);
 
+//free 
+void exit_msg(char *msg, void *ptr, int floor, int under_floor);
+
 #endif

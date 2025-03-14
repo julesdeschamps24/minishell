@@ -13,6 +13,7 @@ SRC = main.c \
 	prompt.c \
 	env_list.c \
 	parsing.c \
+	exit_free.c \
 
 OBJ = $(SRC:.c=.o)
 

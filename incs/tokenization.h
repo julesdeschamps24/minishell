@@ -21,6 +21,7 @@ typedef struct s_token_types
 {
 	t_state state;
 	t_token	tok_type;
+	char *content;
 }			t_token_type;
 
 #endif
