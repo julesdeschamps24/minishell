@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 21:28:27 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/25 01:25:14 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/14 10:50:10 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ void		*ft_memmove(void *dest, const void *src, size_t n);
 void		ft_bzero(void *s, size_t n);
 size_t		ft_strlcat(char *dst, const char *src, size_t size);
 int			ft_toupper(int c);
+int			ft_isspace(char c);
+char		**ft_split_space(char const *s);
 void		free_s_array(char **array);
 
 #endif
