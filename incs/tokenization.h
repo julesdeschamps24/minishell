@@ -1,27 +1,33 @@
 #ifndef TOKENIZATION_H
 # define TOKENIZATION_H
 
-typedef enum s_token
+typedef enum s_type
 {
-	WHITE_SPACE = 0,
-	WORD = 1,
-	OPERATOR = 2,
-	REDIRECTION = 3,
-	PARENTHESES = 4
-}			t_token;
+	T_NULL ,
+	WORD ,
+	OPERATOR ,
+	REDIRECTION ,
+	PAR ,
+	SIMPLE_QUOTES ,
+	DOUBLE_QUOTES 
+}			t_type;
 
 typedef enum s_state
 {
+	S_NULL = 0,
 	NORMAL = 1,
-	SIMPLE_QUOTE = 2,
-	DOUBLE_QUOTE = 3
+	PARENTHESES = 2, 
+	SIMPLE_QUOTE = 3,
+	DOUBLE_QUOTE = 4
 }			t_state;
 
-typedef struct s_token_types
+typedef struct s_token
 {
-	t_state state;
-	t_token	tok_type;
 	char *content;
-}			t_token_type;
+	t_state state;
+	t_type	type;
+	struct s_token *next;
+	struct s_token *prev;
+}			t_token;
 
 #endif

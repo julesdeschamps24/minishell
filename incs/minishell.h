@@ -9,6 +9,8 @@
 #include "libft.h"
 #include <readline/readline.h>
 #include <readline/history.h>
+#include <stdbool.h>
+#include "tokenization.h"
 
 #define WHITESPACE " \t \n \v \f \r"
 
@@ -43,5 +45,9 @@ int parsing(char *prompt);
 
 //free 
 void exit_msg(char *msg, void *ptr, int floor, int under_floor);
+
+//utils
+void is_operator(char c, t_token *tok);
+char	**ft_split_args(char const *s);
 
 #endif

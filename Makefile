@@ -14,6 +14,8 @@ SRC = main.c \
 	env_list.c \
 	parsing.c \
 	exit_free.c \
+	is_func.c \
+	split_args.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -45,7 +47,7 @@ run: all
 	./$(NAME) $(ARGS)
 
 run2: all
-	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)
+	valgrind --show-leak-kinds=all --leak-check=full --suppressions=valgrind.supp ./$(NAME) $(ARGS)
 
 re: fclean all
 
