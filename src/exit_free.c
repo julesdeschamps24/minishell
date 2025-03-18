@@ -5,7 +5,7 @@
 
 //exemple
 
-static void free_state(t_token_type *ptr, int under_floor)
+static void free_state(t_token *ptr, int under_floor)
 {
 	if(under_floor > 0)
 		free(ptr);
@@ -15,7 +15,7 @@ static void free_state(t_token_type *ptr, int under_floor)
 //under_floor correspond au differentes variables a free a l'interieure d'un structure (d'un floor)
 void exit_msg(char *msg, void *ptr, int floor, int under_floor)
 {
-	t_token_type *tok;
+	t_token *tok;
 
 	write(2, msg, ft_strlen(msg));
 	if(floor > 0 && under_floor > 0)
