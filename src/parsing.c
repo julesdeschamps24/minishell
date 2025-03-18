@@ -14,17 +14,17 @@ static int	define_type(char c)
 		return (REDIRECTION);
 	if (c == '(' || c == ')')
 		return (PARENTHESES);
-	if (c == '\'')
-		return (SIMPLE_QUOTES);
-	if (c == '"')
-		return (DOUBLE_QUOTES);
+	if(c == '\'')
+		return SIMPLE_QUOTES;
+	if(c == '"')
+		return DOUBLE_QUOTES;
 	if (c != '\0')
 		return (WORD);
 	else
 		return (S_NULL);
 }
 
-static void	define_tok(t_token *tok)
+static void define_tok(t_token *tok)
 {
 }
 
@@ -64,76 +64,82 @@ static void	append_token(char *content, t_token *tok)
 	new->prev = it;
 }
 
-static int	extract_ope_redir(char *prompt, int i, int state)
+static int extract_ope_redir(char *prompt, int i, int state)
 {
-	int	size;
+	int size;
 
 	size = 0;
-	if (state == OPERATOR)
-	{
-		while (state == OPERATOR)
+		if (state == OPERATOR)
 		{
-			size++;
-			i++;
-			state = define_type(prompt[i]);
+			while (state == OPERATOR)
+			{
+				size++;
+				i++;
+				state = define_type(prompt[i]);
+			}
 		}
-	}
-	else if (state == REDIRECTION)
-	{
-		while (state == REDIRECTION)
+		else if (state == REDIRECTION)
 		{
-			size++;
-			i++;
-			state = define_type(prompt[i]);
+			while (state == REDIRECTION)
+			{
+				size++;
+				i++;
+				state = define_type(prompt[i]);
+			}
 		}
-	}
 	return (size);
 }
 
-static int	extract_par_word(char *prompt, int i, int state)
+static int extract_par_word(char *prompt, int i, int state)
 {
-	int	size;
+	int size;
 
 	size = 0;
-	if (state == PARENTHESES)
-	{
-		while (state == PARENTHESES)
+		if (state == PARENTHESES)
 		{
-			size++;
-			i++;
-			state = define_type(prompt[i]);
+			while (state == PARENTHESES)
+			{
+				size++;
+				i++;
+				state = define_type(prompt[i]);
+			}
 		}
-	}
-	else if (state == WORD)
-	{
-		while (state == WORD)
+		else if (state == WORD)
 		{
-			size++;
-			i++;
-			state = define_type(prompt[i]);
+			while (state == WORD)
+			{
+				size++;
+				i++;
+				state = define_type(prompt[i]);
+			}
 		}
-	}
-	return (size);
+		return (size);
 }
 
-static int	copy_token(char *prompt, int i, int state, t_token *tok)
-{
-	int	size;
+// liste chaine faire une boucle while
 
-	if (state == OPERATOR || state == REDIRECTION || state == PARENTHESES
-		|| state == WORD)
+
+static int copy_token(char *prompt, int i, int state, t_token *tok)
+{
+	int size;
+
+	if(state == OPERATOR || state == REDIRECTION)
 	{
-		if (state == OPERATOR || state == REDIRECTION)
-			size = extract_ope_redir(prompt, i, state);
-		else
-			size = extract_par_word(prompt, i, state);
+		size = extract_ope_redir(prompt, i, state);
+		i += size;
+		append_token(ft_substr(prompt, (i - size), size), tok);
+	}
+	else if (state == PARENTHESES || state == WORD)
+	{
+		size = extract_par_word(prompt, i, state);
+		i += size;
 		append_token(ft_substr(prompt, (i - size), size), tok);
 	}
 	else
 	{
-		if (state == SIMPLE_QUOTES)
+		if(state == SIMPLE_QUOTES)
 			append_token("'", tok);
-		else if (state == DOUBLE_QUOTES)
+		else if(state == DOUBLE_QUOTES)
 			append_token("\"", tok);
 		size = 1;
 	}
@@ -145,9 +151,9 @@ static int	copy_token(char *prompt, int i, int state, t_token *tok)
 
 int	parsing(char *prompt)
 {
-	int		i;
-	t_token	*tok;
-	int		state;
+	int	i;
+	t_token *tok;
+	int	state;
 
 	i = 0;
 	tok = new_token(prompt);
