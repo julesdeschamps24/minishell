@@ -14,12 +14,26 @@ typedef enum s_type
 
 typedef enum s_state
 {
-	S_NULL = 0,
-	NORMAL = 1,
-	PARENTHESES = 2, 
-	SIMPLE_QUOTE = 3,
-	DOUBLE_QUOTE = 4
+	S_NULL ,
+	NORMAL ,
+	PARENTHESES , 
+	SIMPLE_QUOTE ,
+	DOUBLE_QUOTE 
 }			t_state;
+
+typedef struct s_par
+{
+	int first_count;
+	int last_count;
+}	t_par;
+
+typedef struct s_tok_data
+{
+	int start;
+	int len;
+	t_type type;
+	t_state state;
+}	t_tok_data;
 
 typedef struct s_token
 {
