@@ -1,0 +1,11 @@
+faire des func is_operator, is_redirection, is_parentheses
+
+ne pas ft_split_space mais voir char par char et quand isspace on avance de 1 on ne considere pas
+
+meme si pas d'espace ls&&ls fais 2 ls
+
+on decoupe d'abord les operateurs pour recuperer les strings decoupe
+
+on decoupe ensuite les infiles, les outfiles et les redirections 
+
+le regarder alors ce qu'est le reste 
