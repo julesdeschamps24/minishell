@@ -15,8 +15,8 @@ SRC = main.c \
 	parsing.c \
 	exit_free.c \
 	free_struct.c\
-	# is_func.c \
-	# split_args.c \
+	ll_token.c \
+	parsing_utils.c \
 
 OBJ = $(SRC:.c=.o)
 
