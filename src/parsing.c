@@ -42,7 +42,7 @@ static t_state	define_state(char c, int state)
 			return (DOUBLE_QUOTE);
 		if (c == '\'')
 			return (SIMPLE_QUOTE);
-		if (c == '(')
+		if (c == '(' || c == ')')
 			return (PARENTHESES);
 		return (NORMAL);
 	}
@@ -70,30 +70,31 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 		if (prompt[**i] == ')')
 			last++;
 		data.len++;
-		++(**i);
+		(**i)++;
 		if (last >= first)
 			break ;
 	}
 	return (data);
 }
 
-static t_tok_data	token_data(char *propmt, int *i)
+static t_tok_data	token_data(char *prompt, int *i)
 {
 	t_tok_data	data;
 	t_type		now_type;
 
+	if(prompt[*i] == '\0')
 	data.len = 0;
 	data.start = (*i);
-	data.type = define_type(propmt[*i]);
-	data.state = define_state(propmt[*i], 1);
+	data.type = define_type(prompt[*i]);
+	data.state = define_state(prompt[*i], 1);
 	if (data.state == PARENTHESES)
-		data = manage_par(propmt, &i, data);
-	while (propmt[*i] && data.type != PAR)
+		data = manage_par(prompt, &i, data);
+	while (prompt[*i] && data.type != PAR)
 	{
 		(*i)++;
 		data.len++;
-		now_type = define_type(propmt[*i]);
-		if (data.type != now_type && data.state == NORMAL)
+		now_type = define_type(prompt[*i]);
+		if ((ft_strchr(" \t\n\v\f\r", prompt[*i])  || data.type != now_type) && data.state == NORMAL)
 			break ;
 		if (data.type == now_type && data.state != NORMAL)
 		{
@@ -147,14 +148,19 @@ int	parsing(char *prompt)
 	tok = NULL;
 	while (prompt[i])
 	{
+		while (ft_strrchr(" ", prompt[i]) && prompt[i] != '\0')
+			i++;
+		if(prompt[i] == '\0')
+			break;
 		data = token_data(prompt, &i);
 		str = ft_substr(prompt, data.start, data.len);
 		if (!str)
 			exit_msg(MEM_ALLOC_MSG, &data, 0, 0);
 		append_token(str, &tok, data);
 		tok = last_token(tok);
-		// printf("content: %s    ", tok->content);
-		// printf("type: %d |  ", tok->type);
-		// printf("state: %d\n", tok->state);
+		printf("content: %s    ", tok->content);
+		printf("type: %d |  ", tok->type);
+		printf("state: %d\n", tok->state);
 	}
+	free_tok(tok);
 }

@@ -9,7 +9,7 @@ static void free_state(t_token *ptr, int under_floor)
 {
 	if(under_floor > 0)
 		free(ptr);
-}
+	}
 
 //floor correspond a la structure a free
 //under_floor correspond au differentes variables a free a l'interieure d'un structure (d'un floor)
