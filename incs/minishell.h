@@ -45,6 +45,7 @@ int parsing(char *prompt);
 
 //free 
 void exit_msg(char *msg, void *ptr, int floor, int under_floor);
+void free_tok(t_token *tok);
 
 //utils
 void is_operator(char c, t_token *tok);
