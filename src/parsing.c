@@ -81,59 +81,6 @@ static t_tok_data	token_data(char *prompt, int *i)
 // }
 // }
 
-int error_msg(t_token *tok)
-{
-	if(tok->type == OPERATOR)
-		printf("error\n");
-	while(tok != NULL)
-	{
-		if(tok->close == false)
-		{
-			if(tok->type == PAR)
-				write(2, UNCLOSED_PAR, sizeof(UNCLOSED_PAR));
-			if(tok->type == SIMPLE_QUOTES || tok->type == DOUBLE_QUOTES)
-				write(2, UNCLOSED_PAR, sizeof(UNCLOSED_PAR));
-		}
-		if(tok->next != NULL)
-		{
-			if(tok->type == REDIRECTION && (tok->next->type == REDIRECTION || tok->next->type == OPERATOR))
-			{
-				write(2 ,"syntax error near '", 19);
-				write(2, tok->next->content, ft_strlen(tok->next->content));
-				write(2, "'\n", 2);
-			}
-			if(tok->type == OPERATOR && tok->next->type == OPERATOR)
-			{
-				write(2 ,"syntax error near '", 19);
-				write(2, tok->content, ft_strlen(tok->content));
-				write(2, "'\n", 2);
-			}
-		}
-		if(tok->next == NULL)
-		{
-			if(tok->type == REDIRECTION || tok->type == OPERATOR)
-				printf("error\n");
-		}
-		if(tok->type == REDIRECTION)
-		{
-			if(strncmp(tok->content, ">>", 2) == 0)
-				tok->type = APPEND;
-			else if(strncmp(tok->content, "<<", 2) == 0)
-				tok->type = HEREDOC;
-			else if(tok->content[0] == '<' && tok->content[1] == '\0')
-				tok->type = R_IN;
-			else if(tok->content[0] == '>' && tok->content[1] == '\0')
-				tok->type = R_OUT;
-			else
-				printf("error\n");
-		}
-		if(tok->type == OPERATOR)
-		{
-
-		}
-		tok = tok->next;
-	}
-}
 
 void	parsing(char *prompt)
 {
@@ -158,7 +105,7 @@ void	parsing(char *prompt)
 		if (!tok)
 			free(str);
 		tok = last_token(tok);
-		// printf("content: %s    ", tok->content);
+		// printf("content: %s\n", tok->content);
 		// printf("type: %d |  ", tok->type);
 		// printf("state: %d\n", tok->state);
 	}

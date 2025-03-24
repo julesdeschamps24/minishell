@@ -17,6 +17,7 @@ SRC = main.c \
 	free_struct.c\
 	ll_token.c \
 	parsing_utils.c \
+	parsing_error.c \
 
 OBJ = $(SRC:.c=.o)
 

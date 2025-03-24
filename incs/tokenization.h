@@ -11,14 +11,7 @@ typedef enum s_type
 	REDIRECTION,
 	PAR,
 	SIMPLE_QUOTES,
-	DOUBLE_QUOTES,
-	R_IN,
-	R_OUT,
-	HEREDOC,
-	APPEND,
-	PIPE,
-	ELSE,
-	AND
+	DOUBLE_QUOTES
 }					t_type;
 
 typedef enum s_state
@@ -29,6 +22,18 @@ typedef enum s_state
 	SIMPLE_QUOTE,
 	DOUBLE_QUOTE
 }					t_state;
+
+typedef enum s_subtype
+{
+	SB_NULL,
+	R_IN,
+	R_OUT,
+	HEREDOC,
+	APPEND,
+	PIPE,
+	ELSE,
+	AND
+}	t_subtype;
 
 typedef struct s_par
 {
@@ -56,6 +61,7 @@ typedef struct s_token
 	bool 			close;
 	t_state			state;
 	t_type			type;
+	t_subtype		subtype;
 	struct s_token	*next;
 	struct s_token	*prev;
 	struct s_token	*head;

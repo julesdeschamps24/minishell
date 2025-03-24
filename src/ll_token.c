@@ -35,6 +35,7 @@ static t_token	*new_token(char *content, t_tok_data data, t_token *head)
 	new->state = data.state;
 	new->type = data.type;
 	new->close = data.close;
+	new->subtype = SB_NULL;
 	new->infile = NULL;
 	new->outfile = NULL;
 	new->heredoc = NULL;
