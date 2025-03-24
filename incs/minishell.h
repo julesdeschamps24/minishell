@@ -36,7 +36,7 @@ t_list				*ft_lstlast(t_list *lst);
 /**Pour print les variables env dans la liste data-env */
 void				print_list(t_list *head);
 
-int					parsing(char *prompt);
+void				parsing(char *prompt);
 
 // free
 void				exit_msg(char *msg, void *ptr, int floor, int under_floor);
@@ -45,6 +45,7 @@ void				free_tok(t_token *tok);
 // utils
 t_token				*last_token(t_token *tok);
 void				append_token(char *content, t_token **tok, t_tok_data data);
+t_token	*first_token(t_token *tok);
 t_state				define_state(char c, int state);
 t_type				define_type(char c);
 

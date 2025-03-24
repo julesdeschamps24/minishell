@@ -1,6 +1,8 @@
 #ifndef TOKENIZATION_H
 # define TOKENIZATION_H
 
+#include "stdbool.h"
+
 typedef enum s_type
 {
 	T_NULL,
@@ -9,7 +11,14 @@ typedef enum s_type
 	REDIRECTION,
 	PAR,
 	SIMPLE_QUOTES,
-	DOUBLE_QUOTES
+	DOUBLE_QUOTES,
+	R_IN,
+	R_OUT,
+	HEREDOC,
+	APPEND,
+	PIPE,
+	ELSE,
+	AND
 }					t_type;
 
 typedef enum s_state
@@ -31,6 +40,7 @@ typedef struct s_tok_data
 {
 	int				start;
 	int				len;
+	bool 			close;
 	t_type			type;
 	t_state			state;
 }					t_tok_data;
@@ -38,10 +48,17 @@ typedef struct s_tok_data
 typedef struct s_token
 {
 	char			*content;
+	char			*infile;
+	int				fd_in;
+	char			*outfile;
+	int 			fd_out;
+	char 			*heredoc;
+	bool 			close;
 	t_state			state;
 	t_type			type;
 	struct s_token	*next;
 	struct s_token	*prev;
+	struct s_token	*head;
 }					t_token;
 
 #endif

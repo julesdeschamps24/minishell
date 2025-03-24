@@ -13,7 +13,18 @@ t_token	*last_token(t_token *tok)
 	return (it);
 }
 
-static t_token	*new_token(char *content, t_tok_data data)
+t_token	*first_token(t_token *tok)
+{
+	t_token	*it;
+
+	it = tok;
+	while (it->prev != NULL)
+		it = it->prev;
+	return (it);
+}
+
+
+static t_token	*new_token(char *content, t_tok_data data, t_token *head)
 {
 	t_token	*new;
 
@@ -23,8 +34,16 @@ static t_token	*new_token(char *content, t_tok_data data)
 	new->content = content;
 	new->state = data.state;
 	new->type = data.type;
+	new->close = data.close;
+	new->infile = NULL;
+	new->outfile = NULL;
+	new->heredoc = NULL;
 	new->next = NULL;
 	new->prev = NULL;
+	if(head == NULL)
+		new->head = new;
+	else
+		new->head = head;
 	return (new);
 }
 
@@ -35,7 +54,7 @@ void	append_token(char *content, t_token **tok, t_tok_data data)
 
 	if (*tok == NULL)
 	{
-		*tok = new_token(content, data);
+		*tok = new_token(content, data, NULL);
 		if (!(*tok))
 		{
 			free(content);
@@ -45,7 +64,7 @@ void	append_token(char *content, t_token **tok, t_tok_data data)
 	else
 	{
 		it = last_token(*tok);
-		new = new_token(content, data);
+		new = new_token(content, data, (*tok)->head);
 		if (!new)
 		{
 			free(content);

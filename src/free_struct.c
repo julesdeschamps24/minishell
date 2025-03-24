@@ -6,11 +6,14 @@ void	free_tok(t_token *tok)
 {
 	t_token	*tmp;
 
+	if (tok != NULL)
+		tok = tok->head;
 	tmp = tok;
 	while (tmp != NULL)
 	{
-		tmp = tok->prev;
-		free(tok->content);
+		tmp = tok->next;
+		if (tok->content != NULL)
+			free(tok->content);
 		free(tok);
 		tok = tmp;
 	}
