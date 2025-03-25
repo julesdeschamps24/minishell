@@ -5,19 +5,6 @@
 #include <stdio.h>
 #include <unistd.h>
 
-int	check_first_tok(t_token *tok)
-{
-	if (tok->type == OPERATOR)
-	{
-		write(2, "syntax error near'", 19);
-		write(2, tok->content, ft_strlen(tok->content));
-		write(2, "'\n", 2);
-		write(2, "FIRST OPERATOR\n", 15);
-		return (1);
-	}
-	return (0);
-}
-
 int	check_unclosed(t_token *tok)
 {
 	if (tok->close == false && tok->state != NORMAL)
@@ -58,76 +45,124 @@ int	check_operator_tok(t_token *tok)
 	return (0);
 }
 
-int ope_redir_last_tok(t_token *tok)
+int	ope_redir_last_tok(t_token *tok)
 {
 	if (tok->type == REDIRECTION || tok->type == OPERATOR)
 	{
-		if(tok->type == REDIRECTION)
+		if (tok->type == REDIRECTION)
 			write(2, "syntax error near unexpected token 'newline'\n", 45);
-		if(tok->type == OPERATOR)
+		if (tok->type == OPERATOR)
 		{
 			write(2, "syntax error near '", 19);
 			write(2, tok->content, ft_strlen(tok->content));
 			write(2, "'\n", 2);
 			write(2, "OPERATOR TOK\n", 13);
 		}
-		write(2, "LAST TOK", 8);
+		write(2, "LAST TOK\n", 8);
 		return (1);
 	}
 	return (0);
 }
 
-int	error_msg(t_token *tok)
+int	assign_sub(t_token *tok)
+{
+	if (tok->type == OPERATOR)
+	{
+		if (ft_strncmp(tok->content, "&&", 2) == 0)
+			tok->subtype = AND;
+		else if (strncmp(tok->content, "||", 2) == 0)
+			tok->subtype = ELSE;
+		else if (tok->content[0] == '|' && tok->content[1] == '\0')
+			tok->subtype = PIPE;
+		else if (ft_strncmp(tok->content, "|&", 2) == 0)
+		{
+			write(2, "syntax error near unexpected token '|'\n", 39);
+			return (1);
+		}
+		else if (tok->content[0] == '&')
+		{
+			write(2, "syntax error near unexpected token '&'\n", 39);
+			return (1);
+		}
+	}
+	if (tok->type == REDIRECTION)
+	{
+		if (ft_strncmp(tok->content, ">>", 2) == 0)
+			tok->subtype = APPEND;
+		else if (ft_strncmp(tok->content, "<<", 2) == 0)
+			tok->subtype = HEREDOC;
+		else if (tok->content[0] == '<' && tok->content[1] == '\0')
+			tok->subtype = R_IN;
+		else if (tok->content[0] == '>' && tok->content[1] == '\0')
+			tok->subtype = R_OUT;
+		else
+			printf("error\n");
+	}
+	return (0);
+}
+
+int	check_first_tok(t_token *tok)
 {
 	int	valid;
 
-	valid = check_first_tok(tok);
-	if (valid == 1)
-		return (1);;
-	while (tok != NULL)
+	if (tok->type == OPERATOR)
 	{
-		valid = check_unclosed(tok);
-		if (valid == 1)
-			break ;
-		if (tok->next != NULL)
+		valid = assign_sub(tok);
+		if (valid == 0)
 		{
-			valid = check_redirection_tok(tok);
-			if (valid == 1)
-				break ;
-			valid = check_operator_tok(tok);
-			if (valid == 1)
-				break ;
+			write(2, "syntax error near'", 19);
+			write(2, tok->content, ft_strlen(tok->content));
+			write(2, "'\n", 2);
+			write(2, "FIRST OPERATOR\n", 15);
 		}
-		if (tok->next == NULL)
-		{
-			valid = ope_redir_last_tok(tok);
-				if(valid == 1)
-					break;
-		}
-		if (tok->type == REDIRECTION)
-		{
-			if (strncmp(tok->content, ">>", 2) == 0)
-				tok->subtype = APPEND;
-			else if (strncmp(tok->content, "<<", 2) == 0)
-				tok->subtype = HEREDOC;
-			else if (tok->content[0] == '<' && tok->content[1] == '\0')
-				tok->subtype = R_IN;
-			else if (tok->content[0] == '>' && tok->content[1] == '\0')
-				tok->subtype = R_OUT;
-			else
-				printf("error\n");
-		}
-		if (tok->type == OPERATOR)
-		{
-			if (strncmp(tok->content, "&&", 2) == 0)
-				tok->subtype = AND;
-			else if (strncmp(tok->content, "||", 2) == 0)
-				tok->subtype = ELSE;
-			else if (tok->content[0] == '|' && tok->content[1] == '\0')
-				tok->subtype = PIPE;
-			else
-				printf("error\n");
-		}
+		return (1);
+	}
+	return (0);
+}
+
+
+int error_msg(t_token *tok)
+{
+	int valid;
+
+	if(tok != NULL)
+		valid = check_first_tok(tok);
+	while(tok != NULL && valid == 0)
+	{
 		tok = tok->next;
 	}
 }
+
+// int	error_msg(t_token *tok)
+// {
+	// int	valid;
+// 
+	// valid = check_first_tok(tok);
+	// if (valid == 1)
+		// return (1);
+	// ;
+	// while (tok != NULL)
+	// {
+		// valid = check_unclosed(tok);
+		// if (valid == 1)
+			// break ;
+		// if (tok->next != NULL)
+		// {
+			// valid = check_redirection_tok(tok);
+			// if (valid == 1)
+				// break ;
+			// valid = check_operator_tok(tok);
+			// if (valid == 1)
+				// break ;
+		// }
+		// if (tok->next == NULL)
+		// {
+			// valid = ope_redir_last_tok(tok);
+			// if (valid == 1)
+				// break ;
+		// }
+		// assign_sub(tok);
+		// tok = tok->next;
+	// }
+	// return (0);
+// }

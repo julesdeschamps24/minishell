@@ -35,6 +35,15 @@ typedef enum s_subtype
 	AND
 }	t_subtype;
 
+typedef struct s_redir
+{
+	char **infiles;
+	int	n_in;
+	char **outfiles;
+	int n_out;
+	int *fds;
+}		t_redir;
+
 typedef struct s_par
 {
 	int				first_count;
@@ -53,9 +62,9 @@ typedef struct s_tok_data
 typedef struct s_token
 {
 	char			*content;
-	char			*infile;
+	char			**infiles;
+	char 			**outfiles;
 	int				fd_in;
-	char			*outfile;
 	int 			fd_out;
 	char 			*heredoc;
 	bool 			close;

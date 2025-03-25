@@ -109,7 +109,8 @@ void	parsing(char *prompt)
 		// printf("type: %d |  ", tok->type);
 		// printf("state: %d\n", tok->state);
 	}
-	error_msg(tok->head);
+	if(tok != NULL)
+		error_msg(tok->head);
 		// add_fd(tok);
 		// exec();
 	free_tok(tok);
