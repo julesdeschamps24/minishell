@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 02:17:57 by judescha          #+#    #+#             */
-/*   Updated: 2024/10/28 05:45:53 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/25 18:41:47 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,17 @@ static int	count_length_of_hex(unsigned int nbr)
 	return (count);
 }
 
-static void	ft_putnbr_hex(unsigned int nbr)
+static void	ft_putnbr_hex(unsigned int nbr, int fd)
 {
 	const char	*base = "0123456789abcdef";
 
 	if (nbr >= 16)
-		ft_putnbr_hex(nbr / 16);
-	write(1, &base[nbr % 16], 1);
+		ft_putnbr_hex((nbr / 16), fd);
+	write(fd, &base[nbr % 16], 1);
 }
 
-int	ft_printf_x(unsigned int x)
+int	ft_printf_x(unsigned int x, int fd)
 {
-	ft_putnbr_hex(x);
+	ft_putnbr_hex(x, fd);
 	return (count_length_of_hex(x));
 }

@@ -6,14 +6,14 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/23 07:35:08 by judescha          #+#    #+#             */
-/*   Updated: 2024/10/27 04:08:43 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/25 18:36:00 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printf_c(int c)
+int	ft_printf_c(int c, int fd)
 {
-	write(1, &c, 1);
+	write(fd, &c, 1);
 	return (1);
 }

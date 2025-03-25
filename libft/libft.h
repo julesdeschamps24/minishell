@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 21:28:27 by judescha          #+#    #+#             */
-/*   Updated: 2025/03/14 10:50:10 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/25 18:48:43 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ char		*ft_itoa(int n);
 void		*ft_memcpy(void *dest, const void *src, size_t n);
 int			ft_sprintf(char *str, const char *input, ...);
 int			ft_printf(const char *input, ...);
+int			ft_printf_err(const char *input, ...);
 char		*ft_strnstr(const char *big, const char *little, size_t len);
 int			ft_tolower(int c);
 int			ft_isalpha(int c);

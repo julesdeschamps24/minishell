@@ -48,6 +48,9 @@ void				append_token(char *content, t_token **tok, t_tok_data data);
 t_token	*first_token(t_token *tok);
 t_state				define_state(char c, int state);
 t_type				define_type(char c);
+int	check_unclosed(t_token *tok, int valid);
 int error_msg(t_token *tok);
+int	check_first_tok(t_token *tok, int valid);
+int	assign_sub(t_token *tok, int valid);
 
 #endif

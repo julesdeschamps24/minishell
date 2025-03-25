@@ -6,18 +6,18 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 01:46:13 by judescha          #+#    #+#             */
-/*   Updated: 2024/10/28 01:50:10 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/25 18:38:46 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static void	ft_putchar(int d)
+static void	ft_putchar(int d, int fd)
 {
 	char	i;
 
 	i = d + 48;
-	write(1, &i, 1);
+	write(fd, &i, 1);
 }
 
 static int	size_need(int n)
@@ -40,7 +40,7 @@ static int	size_need(int n)
 	return (i);
 }
 
-int	ft_printf_d_i(int d)
+int	ft_printf_d_i(int d, int fd)
 {
 	int	i;
 
@@ -56,11 +56,11 @@ int	ft_printf_d_i(int d)
 		d *= -1;
 	}
 	if (d <= 9)
-		ft_putchar(d);
+		ft_putchar(d, fd);
 	else
 	{
-		ft_printf_d_i(d / 10);
-		ft_printf_d_i(d % 10);
+		ft_printf_d_i((d / 10), fd);
+		ft_printf_d_i((d % 10), fd);
 	}
 	return (i);
 }

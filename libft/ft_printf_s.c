@@ -6,25 +6,25 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 22:52:17 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/05 01:35:56 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/25 18:37:46 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printf_s(char *s)
+int	ft_printf_s(char *s, int fd)
 {
 	int	i;
 
 	i = 0;
 	if (s == NULL)
 	{
-		write (1, "(null)", 6);
+		write (fd, "(null)", 6);
 		return (6);
 	}
 	while (s[i])
 	{
-		write(1, &s[i], 1);
+		write(fd, &s[i], 1);
 		i++;
 	}
 	return (i);
