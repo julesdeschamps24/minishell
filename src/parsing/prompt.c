@@ -19,6 +19,6 @@ int	prompt_display(void)
 	// {
 		// printf("history = %s\n", list[i]->line);
 	// }
-	rl_clear_history();
+	// rl_clear_history();
 	return (0);
 }
