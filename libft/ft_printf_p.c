@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/27 02:00:53 by judescha          #+#    #+#             */
-/*   Updated: 2025/03/25 18:39:47 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/26 09:49:42 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,11 @@ int	ft_printf_p(void *p, int fd)
 	address = (unsigned long long)p;
 	if (address == 0)
 	{
-		write(1, "(nil)", 5);
+		write(fd, "(nil)", 5);
 		return (5);
 	}
 	else
-		write(1, "0x", 2);
+		write(fd, "0x", 2);
 	ft_putnbr_hex(address, fd);
 	return (count_length_of_p(address) + 2);
 }

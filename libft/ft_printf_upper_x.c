@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/28 06:01:45 by judescha          #+#    #+#             */
-/*   Updated: 2025/03/25 18:42:24 by judescha         ###   ########.fr       */
+/*   Updated: 2025/03/26 09:51:55 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	ft_putnbr_hex(unsigned int nbr, int fd)
 
 	if (nbr >= 16)
 		ft_putnbr_hex((nbr / 16), fd);
-	write(1, &base[nbr % 16], 1);
+	write(fd, &base[nbr % 16], 1);
 }
 
 int	ft_printf_upper_x(unsigned int X, int fd)
