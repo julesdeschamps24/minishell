@@ -81,8 +81,15 @@ static t_tok_data	token_data(char *prompt, int *i)
 // }
 // }
 
+// void add_fd(t_token *tok)
+// {
+	// while(tok != NULL)
+	// {
+		// if(tok->type != REDIRECTION && )
+	// }
+// }
 
-void	parsing(char *prompt)
+int	parsing(char *prompt)
 {
 	int			i;
 	char		*str;
@@ -110,9 +117,22 @@ void	parsing(char *prompt)
 		// printf("state: %d\n", tok->state);
 	}
 	if(tok != NULL)
-		error_msg(tok->head);
+	{
+		if(error_msg(tok->head) == 0)
+		{
+			i = 1;
+		}
+		else
+		{
+			free_tok(tok);
+			return (1);
+		}
+			// add_fd(tok->head);
+	}
+
 		// add_fd(tok);
 		// exec();
 	free_tok(tok);
+	return (0);
 	// print_tok(tok->head);
 }

@@ -36,7 +36,7 @@ t_list				*ft_lstlast(t_list *lst);
 /**Pour print les variables env dans la liste data-env */
 void				print_list(t_list *head);
 
-void				parsing(char *prompt);
+int				parsing(char *prompt);
 
 // free
 void				exit_msg(char *msg, void *ptr, int floor, int under_floor);

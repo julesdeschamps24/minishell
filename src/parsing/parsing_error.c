@@ -2,6 +2,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 static int	assign_redir(t_token *tok, int valid)
 {
@@ -42,6 +43,11 @@ static int	check_next_tok(t_token *tok, int valid)
 	{
 		ft_printf_err("syntax error near unexpected token '%s'\n",
 			tok->next->content);
+		return (1);
+	}
+	if (tok->type == REDIRECTION && tok->next->type == PAR)
+	{
+		ft_printf_err("syntax error near unexpected token '('\n");
 		return (1);
 	}
 	return (0);
@@ -102,6 +108,8 @@ int	error_msg(t_token *tok)
 			valid = check_next_tok(tok, valid);
 		if (tok->next == NULL)
 			valid = check_last_tok(tok, valid);
+		if (tok->type == PAR && valid == 0)
+			valid = parsing(tok->content);
 		tok = tok->next;
 	}
 	return (valid);
