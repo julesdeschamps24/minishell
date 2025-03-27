@@ -67,10 +67,13 @@ typedef struct s_token
 	int				fd_in;
 	int 			fd_out;
 	char 			*heredoc;
+	/* peut avoir plusieurs heredoc*/
 	bool 			close;
 	t_state			state;
 	t_type			type;
 	t_subtype		subtype;
+	struct s_token	*root_left;
+	struct s_token	*root_right;
 	struct s_token	*next;
 	struct s_token	*prev;
 	struct s_token	*head;

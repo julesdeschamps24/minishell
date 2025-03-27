@@ -3,6 +3,7 @@
 
 # include "libft.h"
 # include "tokenization.h"
+# include "binary_tree.h"
 # include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
@@ -52,5 +53,6 @@ int	check_unclosed(t_token *tok, int valid);
 int error_msg(t_token *tok);
 int	check_first_tok(t_token *tok, int valid);
 int	assign_sub(t_token *tok, int valid);
+void binary_tree(t_token *args);
 
 #endif

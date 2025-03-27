@@ -1,6 +1,6 @@
 NAME = minishell
 
-CC = cc
+CC = cc -g
 CFLAGS = -Wall -Wextra -I incs -I libft #TODO rajouter -Werror
 LDFLAGS = -lreadline
 
@@ -18,6 +18,7 @@ PARSING = main.c \
 	ll_token.c \
 	parsing_utils.c \
 	parsing_error.c \
+	binary_tree.c \
 
 FREE = exit_free.c \
 	free_struct.c\

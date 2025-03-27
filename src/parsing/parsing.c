@@ -132,6 +132,7 @@ int	parsing(char *prompt)
 
 		// add_fd(tok);
 		// exec();
+	binary_tree(tok->head);
 	free_tok(tok);
 	return (0);
 	// print_tok(tok->head);
