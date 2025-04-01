@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-int	prompt_display(void)
+int	prompt_display(t_data *data)
 {
 	char *prompt;
 
@@ -9,7 +9,8 @@ int	prompt_display(void)
 		prompt = readline("[minishell] > ");
 		if(!prompt)
 			break;
-		parsing(prompt);
+		parsing(prompt, data);
+		dsa_exec(data->dsa);
 		add_history(prompt);
 		free(prompt);
 	}

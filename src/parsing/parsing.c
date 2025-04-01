@@ -2,7 +2,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
-#include <readline/chardefs.h>
+// #include <readline>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -89,7 +89,8 @@ static t_tok_data	token_data(char *prompt, int *i)
 	// }
 // }
 
-int	parsing(char *prompt)
+
+int	parsing(char *prompt, t_data *tree)
 {
 	int			i;
 	char		*str;
@@ -132,7 +133,7 @@ int	parsing(char *prompt)
 
 		// add_fd(tok);
 		// exec();
-	binary_tree(tok->head);
+	tree_setup(tok->head, tree);
 	free_tok(tok);
 	return (0);
 	// print_tok(tok->head);
