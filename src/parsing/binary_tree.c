@@ -28,7 +28,6 @@ int get_type(t_token *node)
     return (10);
 }
 
-
 t_token *lowest_token(t_token *node, t_token *tail, int min, t_token *lowest)
 {
     int current_priority;
@@ -56,11 +55,11 @@ t_token *duplicate_operat(t_token *oper)
     return node;
 }
 
-
 t_token *built_tree(t_token *head, t_token *tail)
 {
     t_token *operat;
     t_token *copy;
+
     if(head == NULL || head == tail)
         return(NULL);
     operat = lowest_token(head, tail, 10, NULL);
@@ -70,48 +69,38 @@ t_token *built_tree(t_token *head, t_token *tail)
     return(copy);
 }
 
-// // Fonction pour trouver la hauteur de l'arbre
-// int treeHeight(t_token* root) {
-//     if (root == NULL) return 0;
-//     int leftHeight = treeHeight(root->root_left);
-//     int rightHeight = treeHeight(root->root_right);
-//     return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
-// }
 
-// // Fonction pour afficher un niveau spécifique de l'arbre
-// void printLevel(t_token* root, int level, int space) {
-//     if (root == NULL) {
-//         for (int i = 0; i < space; i++) printf("   ");
-//         printf("   ");
-//         return;
-//     }
-//     if (level == 1) {
-//         // Print the content of the node
-//         for (int i = 0; i < space; i++) printf("   ");
-//         printf("%s ", root->content);
-//     } else if (level > 1) {
-//         // Recursively print left and right children with adjusted spaces
-//         printLevel(root->root_left, level - 1, space / 2);
-//         printLevel(root->root_right, level - 1, space / 2);
-//     }
-// }
+t_tds *duplicate_tree(t_token *tree)
+{
+    t_tds *node;
+    if(!tree)
+        return(0);
+    node = malloc(sizeof(t_tds));
+    if(!node)
+        return(0);
+    node->content = ft_strdup(tree->content);
+    node->left_root = duplicate_tree(tree->root_left);
+    node->right_root = duplicate_tree(tree->root_right);
+    return(node);
+}
 
-// // Fonction pour afficher l'arbre de manière structurée
-// void printTree(t_token* root) {
-//     int h = treeHeight(root);
-//     int space = 8; // Espacement initial pour l'affichage (plus petit pour éviter trop de décalage)
-
-//     for (int i = 1; i <= h; i++) {
-//         printLevel(root, i, space);
-//         printf("\n");
-//         space /= 2; // Réduit l'espace pour le niveau suivant
-//     }
-// }
+void free_tree(t_token *tree)
+{
+    if(!tree)
+        return;
+    free(tree->content);
+    free_tree(tree->root_left);
+    free_tree(tree->root_right);
+    free(tree);
+}
 
 void tree_setup(t_token *args, t_data *data)
 {
     t_token *start;
+    t_token *tree;
     start = args;
-    data->dsa = built_tree(start, NULL);
+    tree = built_tree(start, NULL);
+    data->tds = duplicate_tree(tree);
+    free_tree(tree);
     // printTree(tree);
 }

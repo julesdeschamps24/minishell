@@ -12,6 +12,7 @@
 # include <stdlib.h>
 # include <string.h>
 # include <unistd.h>
+# include <sys/wait.h>
 
 typedef struct s_list
 {
@@ -20,10 +21,17 @@ typedef struct s_list
 	struct s_list	*next;
 }					t_list;
 
+typedef struct s_tds
+{
+	char *content;
+	struct s_tds *right_root;
+	struct s_tds *left_root;
+}					t_tds;
+
 typedef struct s_data
 {
 	t_list			*env;
-	struct s_token *dsa;
+	t_tds *tds;
 }					t_data;
 
 int					prompt_display(t_data *data);
@@ -51,7 +59,7 @@ t_token	*first_token(t_token *tok);
 t_state				define_state(char c, int state);
 t_type				define_type(char c);
 int	check_unclosed(t_token *tok, int valid);
-int error_msg(t_token *tok);
+int error_msg(t_token *tok, t_data *data);
 int	check_first_tok(t_token *tok, int valid);
 int	assign_sub(t_token *tok, int valid);
 void tree_setup(t_token *args, t_data *data);
@@ -61,6 +69,6 @@ t_token *duplicate_operat(t_token *oper);
 t_token *lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
 int get_type(t_token *node);
 int	ft_lstsize(t_token *lst);
-int dsa_exec(t_token *node);
+int tds_exec(t_token *node);
 
 #endif

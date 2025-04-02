@@ -92,7 +92,7 @@ int	assign_sub(t_token *tok, int valid)
 	return (valid);
 }
 
-int	error_msg(t_token *tok)
+int	error_msg(t_token *tok, t_data *data)
 {
 	int	valid;
 
@@ -109,7 +109,7 @@ int	error_msg(t_token *tok)
 		if (tok->next == NULL)
 			valid = check_last_tok(tok, valid);
 		if (tok->type == PAR && valid == 0)
-			valid = parsing(tok->content);
+			valid = parsing(tok->content, data);
 		tok = tok->next;
 	}
 	return (valid);

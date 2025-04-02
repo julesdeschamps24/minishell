@@ -10,7 +10,7 @@ int	prompt_display(t_data *data)
 		if(!prompt)
 			break;
 		parsing(prompt, data);
-		dsa_exec(data->dsa);
+		tds_exec(data->tds);
 		add_history(prompt);
 		free(prompt);
 	}

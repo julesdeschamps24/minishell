@@ -119,7 +119,7 @@ int	parsing(char *prompt, t_data *tree)
 	}
 	if(tok != NULL)
 	{
-		if(error_msg(tok->head) == 0)
+		if(error_msg(tok->head, tree) == 0)
 		{
 			i = 1;
 		}

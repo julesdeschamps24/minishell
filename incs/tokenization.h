@@ -80,3 +80,6 @@ typedef struct s_token
 }					t_token;
 
 #endif
+
+
+cat ls  |echo || ls
