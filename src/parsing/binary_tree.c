@@ -19,11 +19,11 @@ int get_type(t_token *node)
         return (10);
     if(node->type == REDIRECTION) /** >> <<*/
         return (1);
-    if(node->subtype == PIPE) /** | */
+    if(node->subtype == ELSE) /** | */
         return (2);
-    if(node->type == AND) /** && */
+    if(node->subtype == AND) /** && */
         return (3);
-    if(node->type == ELSE) /** || ? */ 
+    if(node->subtype == PIPE) /** || ? */ 
         return (4);
     return (10);
 }

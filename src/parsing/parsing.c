@@ -134,7 +134,7 @@ int	parsing(char *prompt, t_data *tree)
 		// add_fd(tok);
 		// exec();
 	tree_setup(tok->head, tree);
-	free_tok(tok);
+	// free_tok(tok);
 	return (0);
 	// print_tok(tok->head);
 }

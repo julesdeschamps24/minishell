@@ -69,6 +69,6 @@ t_token *duplicate_operat(t_token *oper);
 t_token *lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
 int get_type(t_token *node);
 int	ft_lstsize(t_token *lst);
-int tds_exec(t_token *node);
+int tds_exec(t_tds *node);
 
 #endif

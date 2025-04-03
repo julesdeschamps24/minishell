@@ -19,7 +19,7 @@ PARSING = main.c \
 	parsing_utils.c \
 	parsing_error.c \
 	binary_tree.c \
-	DSA_exec.c \
+	tds_exec.c \
 
 FREE = exit_free.c \
 	free_struct.c\
