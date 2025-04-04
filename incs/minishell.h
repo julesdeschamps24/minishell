@@ -14,16 +14,19 @@
 # include <unistd.h>
 # include <sys/wait.h>
 
-typedef struct s_list
+typedef enum s_cat
 {
-	char			*str;
-	struct s_list	*before;
-	struct s_list	*next;
-}					t_list;
+	IS_REDIR, 
+	IS_CMD,
+	IS_PIPE,
+	IS_OR, 
+	IS_AND
+}					t_cat;
 
 typedef struct s_tds
 {
 	char *content;
+	t_cat	category;
 	struct s_tds *right_root;
 	struct s_tds *left_root;
 }					t_tds;

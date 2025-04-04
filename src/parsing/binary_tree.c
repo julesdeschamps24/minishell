@@ -69,6 +69,22 @@ t_token *built_tree(t_token *head, t_token *tail)
     return(copy);
 }
 
+t_cat give_cat(t_token *node)
+{
+    if(!node)
+        return (IS_CMD);
+    if(node->type == REDIRECTION) /** >> <<*/
+        return (IS_REDIR);
+    if(node->subtype == ELSE) /** | */
+        return (IS_PIPE);
+    if(node->subtype == AND) /** && */
+        return (IS_AND);
+    if(node->subtype == PIPE) /** || ? */ 
+        return (IS_PIPE);
+    return (IS_CMD);
+}
+
+
 
 t_tds *duplicate_tree(t_token *tree)
 {
@@ -79,6 +95,7 @@ t_tds *duplicate_tree(t_token *tree)
     if(!node)
         return(0);
     node->content = ft_strdup(tree->content);
+    node->category = give_cat(tree);
     node->left_root = duplicate_tree(tree->root_left);
     node->right_root = duplicate_tree(tree->root_right);
     return(node);
