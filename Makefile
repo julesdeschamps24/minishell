@@ -7,42 +7,27 @@ LDFLAGS = -lreadline
 LIBFT_DIR = libft/
 SRC_DIR = src/
 PARSING_DIR = parsing/
-FREE_DIR = free/
-BUILT_DIR = built_in/
 EXEC_DIR = exec/
 OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
-PARSING = prompt.c \
-	env_list.c \
-	parsing.c \
-	ll_token.c \
-	parsing_utils.c \
-	parsing_error.c \
-	binary_tree.c \
-	tds_exec.c \
+PARSING = init_env.c \
 
-FREE = exit_free.c \
-	free_struct.c\
+EXEC = tds_exec.c \
 
-BUILT_IN = empty.c \
-
-EXEC = empty_too.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
-	$(addprefix $(FREE_DIR), $(FREE)) \
-	$(addprefix $(BUILT_DIR), $(BUILT_IN)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
 
 
 OBJ = main.o \
+		init_fake_tds.o \
 	$(PARSING:.c=.o) \
-	$(FREE:.c=.o) \
-	$(BUILT_IN:.c=.o) \
 	$(EXEC:.c=.o) \
 
 
 SRCS += src/main.c \
+		src/init_fake_tds.c \
 	$(addprefix $(SRC_DIR), $(SRC)) 
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
@@ -55,13 +40,10 @@ $(NAME): $(OBJS) $(LIBFT)
 $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(OBJ_DIR)init_fake_tds.o: $(SRC_DIR)init_fake_tds.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) $< -c -o $@
-
-$(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) $< -c -o $@
-
-$(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)
