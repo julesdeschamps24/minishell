@@ -14,6 +14,8 @@ LIBFT = $(LIBFT_DIR)libft.a
 PARSING = init_env.c \
 
 EXEC = tds_exec.c \
+	manage_op.c \
+	init_fake_tds.c \
 
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \

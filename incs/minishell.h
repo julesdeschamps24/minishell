@@ -17,6 +17,7 @@
 # define TRUE 1
 # define FALSE 0
 
+
 typedef enum s_cat
 {
 	IS_CMD,
@@ -43,9 +44,15 @@ typedef struct s_data
 {
 	char **env;
 	char *path;
+	int exit_code;
 	bool is_env;
 	t_tds *tds;
 }					t_data;
+
+typedef void (*manager_func)(t_tds *, t_data *);
+void init_fake_tds(t_data *data);
+t_tds *create_node(const char *cmd, const char *arg, t_cat cat);
+
 
 int					prompt_display(t_data *data, char **env);
 
@@ -73,6 +80,17 @@ t_token 			*duplicate_operat(t_token *oper);
 t_token 			*lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
 int 				get_type(t_token *node);
 int					ft_lstsize(t_token *lst);
-int 				tds_exec(t_tds *node);
+int 				tds_exec(t_tds *node, t_data *data);
+
+
+//manage part
+void manage_cmd(t_tds *tds, t_data *data);
+void manage_pipe(t_tds *tds, t_data *data);
+void manage_or(t_tds *tds, t_data *data);
+void manage_and(t_tds *tds, t_data *data);
+void manage_infile(t_tds *tds, t_data *data);
+void manage_outfile(t_tds *tds, t_data *data);
+void manage_heredoc(t_tds *tds, t_data *data);
+
 
 #endif

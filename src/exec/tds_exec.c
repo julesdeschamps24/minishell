@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 17:56:10 by Code              #+#    #+#             */
-/*   Updated: 2025/04/06 01:04:58 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/09 19:21:20 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,18 @@ void treeprint(t_tds *root, int level)
 }
 
 
-int tds_exec(t_tds *tds) 
+int tds_exec(t_tds *tds, t_data *data) 
 {
-        static void *managers[7]= {
+        static manager_func managers[7]= {
                 manage_cmd,
-                manage_p...
+                manage_pipe,
+                manage_or,
+                manage_and,
+                manage_heredoc,
+                manage_infile,
+                manage_outfile
         };
         treeprint(tds, 0);
-        *(managers[tds->cat])(tds);
-        // parse_node(tds);
-        // if(tds->category == IS_CMD)
-        // {
-                
-        // }
+        managers[tds->cat](tds, data);
         return(0);
 } 

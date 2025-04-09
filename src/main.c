@@ -13,6 +13,6 @@ int	main(int ac, char **av, char **env)
 	if(!init_env(data, env))
 		return(-1);
 	init_fake_tds(data);
-	tds_exec(data->tds);
+	tds_exec(data->tds, data);
 	return (0);
 }
