@@ -31,7 +31,7 @@ static char *check_data_path(char *cmd, t_data *data, int *error)
         free(path);
         i++;
     }
-    (*error) = 1;
+
 }
 
 
@@ -49,10 +49,9 @@ static char *check_path(char *cmd, t_data *data)
     if(data->path != NULL) //CHECK AVEC LE PATH_ENV
     {
         path = check_data_path(cmd, data, &end);
-        if(!path && error != 1)
+        if(!path && end != 0)
             return(NULL); //EXIT_EXEC
-        if ()
-            return(path);
+        
     }
     if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
         return(NULL); //EXIT_EXEC
@@ -71,7 +70,10 @@ static void do_access(char *path, char *cmd)
         exit_exec(1, "%s: No such file or directory", cmd);
     if(access(path, X_OK))
         return;
-    exit_exec(1, "%s: No such file or directory", cmd);
+ 
+        exit_exec(1, "%s: No such file or directory", cmd);
+
+        //OPEN SPECIAL POUR HEREDOC ET APPEND
 }
 
 

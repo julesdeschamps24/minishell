@@ -24,9 +24,10 @@ typedef enum s_cat
 	IS_PIPE,
 	IS_OR,
 	IS_AND,
-	IS_HEREDOC,
 	IS_INFILE,
-	IS_OUTFILE 
+	IS_OUTFILE,
+	IS_HEREDOC,
+	IS_APPEND
 }					t_cat;
 
 typedef struct s_tds

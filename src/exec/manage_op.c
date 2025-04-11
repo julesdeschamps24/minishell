@@ -29,31 +29,16 @@ void manage_and(t_tds *tds, t_data *data)
 }
 void manage_infile(t_tds *tds, t_data *data)
 {
-    pid_t pid;
-    pid = fork();
-    if(pid == -1)
-        exit(-1);
-        exec_exit();
-    tds_exec(tds->right_root, data);
-        exec_exit();
-    tds_exec(tds->right_root, data);
-    if(!pid)
-    {
-        tds->left_root->fd_r = tds->cmd;
-    }
+    tds->left_root->fd_r = tds->cmd;
+    tds->left_root->fd_w = tds->fd_w;
+    tds_exec(tds->left_root, data);       
 }
 void manage_outfile(t_tds *tds, t_data *data)
 {
-    pid_t pid;
-    pid = fork();
-    if(pid == -1)
-        exit(-1);
-    if(!pid)
-        tds->left_root->fd_w = tds->cmd;
+    tds->left_root->fd_w = tds->cmd;
+    tds->left_root->fd_r = tds->fd_r;
+    tds_exec(tds->left_root, data);       
 }
-void manage_heredoc(t_tds *tds, t_data *data)
-{
-    
-}
+
 
 //SI PAS UN OP, CHECK SI LE NODE D'AVANT EST UN REDIR ET DONC IL FAUT PAS FORK

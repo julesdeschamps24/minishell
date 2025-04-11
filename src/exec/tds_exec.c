@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 17:56:10 by Code              #+#    #+#             */
-/*   Updated: 2025/04/09 19:21:20 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/11 12:15:31 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,11 @@ void treeprint(t_tds *root, int level)
 
 int tds_exec(t_tds *tds, t_data *data) 
 {
-        static manager_func managers[7]= {
+        static manager_func managers[6]= {
                 manage_cmd,
                 manage_pipe,
                 manage_or,
                 manage_and,
-                manage_heredoc,
                 manage_infile,
                 manage_outfile
         };
