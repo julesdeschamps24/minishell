@@ -29,11 +29,27 @@ void manage_and(t_tds *tds, t_data *data)
 }
 void manage_infile(t_tds *tds, t_data *data)
 {
-     //check le droit
+    pid_t pid;
+    pid = fork();
+    if(pid == -1)
+        exit(-1);
+        exec_exit();
+    tds_exec(tds->right_root, data);
+        exec_exit();
+    tds_exec(tds->right_root, data);
+    if(!pid)
+    {
+        tds->left_root->fd_r = tds->cmd;
+    }
 }
 void manage_outfile(t_tds *tds, t_data *data)
 {
-    
+    pid_t pid;
+    pid = fork();
+    if(pid == -1)
+        exit(-1);
+    if(!pid)
+        tds->left_root->fd_w = tds->cmd;
 }
 void manage_heredoc(t_tds *tds, t_data *data)
 {

@@ -1,6 +1,8 @@
 #include "minishell.h"
 
-static char *check_data_path(char *cmd, t_data *data)
+
+//Null si erreur malloc || -1 si pas de chemin || char *path si chemin valide
+static char *check_data_path(char *cmd, t_data *data, int *error)
 {
     char **part_path;
     char *path;
@@ -9,6 +11,9 @@ static char *check_data_path(char *cmd, t_data *data)
     i = 0;
     part_path = ft_split(data->path+5, ':');
     if(!part_path)
+    {
+        data->
+    }
         return(NULL);
     cmd = ft_strjoin(cmd, "/");
     if(!cmd)
@@ -26,7 +31,7 @@ static char *check_data_path(char *cmd, t_data *data)
         free(path);
         i++;
     }
-    return(-1);
+    (*error) = 1;
 }
 
 
@@ -34,17 +39,19 @@ static char *check_path(char *cmd, t_data *data)
 {
     int i;
     char *path;
+    int end;
     char pwd[PATH_MAX];
 
     i = 0;
+    end = 0;
     if(ft_strchr(cmd, '/') != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
         return(cmd);
     if(data->path != NULL) //CHECK AVEC LE PATH_ENV
     {
-        path = check_data_path(cmd, data);
-        if(!path)
+        path = check_data_path(cmd, data, &end);
+        if(!path && error != 1)
             return(NULL); //EXIT_EXEC
-        if (path != -1)
+        if ()
             return(path);
     }
     if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
