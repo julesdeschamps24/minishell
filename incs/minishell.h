@@ -35,6 +35,8 @@ typedef struct s_tds
 	char *cmd;
 	char **arg;
 	int fd_r;
+	char *fd_rr;
+	char *fd_ww;
 	int fd_w;
 	t_cat	cat;
 	struct s_tds *right_root;
@@ -52,6 +54,7 @@ typedef struct s_data
 }					t_data;
 
 typedef void (*manager_func)(t_tds *, t_data *);
+
 void init_fake_tds(t_data *data);
 t_tds *create_node(const char *cmd, const char *arg, t_cat cat);
 

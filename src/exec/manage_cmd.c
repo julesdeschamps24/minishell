@@ -2,7 +2,7 @@
 
 
 //Null si erreur malloc || -1 si pas de chemin || char *path si chemin valide
-static char *check_data_path(char *cmd, t_data *data, int *error)
+static char *check_data_path(char *cmd, t_data *data, int *no_path)
 {
     char **part_path;
     char *path;
@@ -12,7 +12,7 @@ static char *check_data_path(char *cmd, t_data *data, int *error)
     part_path = ft_split(data->path+5, ':');
     if(!part_path)
     {
-        data->
+        
     }
         return(NULL);
     cmd = ft_strjoin(cmd, "/");
@@ -31,7 +31,8 @@ static char *check_data_path(char *cmd, t_data *data, int *error)
         free(path);
         i++;
     }
-
+    no_path = 1;
+    return(NULL);
 }
 
 
@@ -39,40 +40,42 @@ static char *check_path(char *cmd, t_data *data)
 {
     int i;
     char *path;
-    int end;
+    int no_path;
     char pwd[PATH_MAX];
 
     i = 0;
-    end = 0;
-    if(ft_strchr(cmd, '/') != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
+    no_path = 0;
+    if(ft_strchr(cmd, "/") != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
         return(cmd);
     if(data->path != NULL) //CHECK AVEC LE PATH_ENV
     {
-        path = check_data_path(cmd, data, &end);
-        if(!path && end != 0)
-            return(NULL); //EXIT_EXEC
-        
+        path = check_data_path(cmd, data, &no_path);
+        if(!path && no_path != 1)
+            return(NULL);
+        if(no_path == 0)
+            return(path);
     }
     if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
-        return(NULL); //EXIT_EXEC
+        return(NULL); 
     cmd = ft_strjoin(cmd, '/');
     if(!cmd)
-        return(NULL); //EXIT_EXEC
+        return(NULL);
     path = ft_strjoin(pwd, cmd);
     if(!path)
-        return(NULL); //EXIT_EXEC
+        return(NULL);
     return(path);
 }
 
-static void do_access(char *path, char *cmd)
+static int do_access(char *path, char *cmd)
 {
     if(!path)
-        exit_exec(1, "%s: No such file or directory", cmd);
+    {
+        printf("%s: No such file or directory", cmd);
+        return(0);
+    }
     if(access(path, X_OK))
-        return;
- 
-        exit_exec(1, "%s: No such file or directory", cmd);
-
+        return(1);
+    return(0);
         //OPEN SPECIAL POUR HEREDOC ET APPEND
 }
 
@@ -99,7 +102,7 @@ void manage_cmd(t_tds *tds, t_data *data)
         }
         path = check_path(tds->cmd, data);
         //TODO Check si path est a null et protect sinon SEGFAULT
-        do_access(path, tds->cmd);
-        execve(data->path, tds->arg, data->env);
+        if(do_access(path, tds->cmd)== 1)
+            execve(data->path, tds->arg, data->env);
     }
 }

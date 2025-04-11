@@ -15,6 +15,7 @@ PARSING = init_env.c \
 
 EXEC = tds_exec.c \
 	manage_op.c \
+	manage_cmd.c \
 	init_fake_tds.c \
 
 
