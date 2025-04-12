@@ -23,7 +23,6 @@ SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 
 
 OBJ = main.o \
-		init_fake_tds.o \
 	$(PARSING:.c=.o) \
 	$(EXEC:.c=.o) \
 
