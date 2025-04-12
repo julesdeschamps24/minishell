@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-
+//Prend la taille du char **env
 static int ft_size_env(char **env)
 {
     int i;
@@ -11,7 +11,7 @@ static int ft_size_env(char **env)
     return(i);
 }
 
-
+//Initialise les variables env et le bool
 int init_env(t_data *data, char **env)
 {
     int i;

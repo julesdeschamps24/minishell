@@ -55,11 +55,7 @@ typedef struct s_data
 
 typedef void (*manager_func)(t_tds *, t_data *);
 
-void init_fake_tds(t_data *data);
-t_tds *create_node(const char *cmd, const char *arg, t_cat cat);
-
-
-int					prompt_display(t_data *data, char **env);
+int					prompt_display(t_data *data);
 
 int				parsing(char *prompt, t_data *data);
 

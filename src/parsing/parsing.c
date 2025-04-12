@@ -8,6 +8,15 @@
 #include <string.h>
 #include <unistd.h>
 
+void                            exit_msg(char *msg, void *ptr, int floor, int under_floor)
+{
+	(void)msg;
+	(void)ptr;
+	(void)floor;
+	(void)under_floor;
+	exit(0);
+}
+
 static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 {
 	int	first;

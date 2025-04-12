@@ -11,6 +11,6 @@ int	main(int ac, char **av, char **env)
 		return(0); //TODO /**Un bon retour d'erreur */ 
 	if(!init_env(data, env))
 		return(-1);
-	tds_exec(data->tds, data);
+	prompt_display(data);
 	return (0);
 }

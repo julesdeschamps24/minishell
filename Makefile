@@ -8,19 +8,39 @@ LIBFT_DIR = libft/
 SRC_DIR = src/
 PARSING_DIR = parsing/
 EXEC_DIR = exec/
+FREE_DIR = free/
+BUILT_IN_DIR = built_in/
 OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
 PARSING = init_env.c \
+	binary_tree.c \
+	free_struct.c \
+	ll_token.c \
+	parsing_error.c \
+	parsing_utils.c \
+	parsing.c \
+	prompt.c \
 
 EXEC = tds_exec.c \
 	manage_op.c \
 	manage_cmd.c \
 
+FREE = exit_free.c \
+	free_struct.c \
+
+BUILT_IN = cd_cmd.c \
+	echo_cmd.c \
+	env_cmd.c \
+	exit_cmd.c \
+	export_cmd.c \
+	pwd.c \
+	unset_cmd.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
-
+	$(addprefix $(FREE_DIR), $(FREE)) \
+	$(addprefix $(BUILT_IN_DIR), $(BUILT_IN)) \
 
 OBJ = main.o \
 	$(PARSING:.c=.o) \
