@@ -29,7 +29,6 @@ OBJ = main.o \
 
 
 SRCS += src/main.c \
-		src/init_fake_tds.c \
 	$(addprefix $(SRC_DIR), $(SRC)) 
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
@@ -40,9 +39,6 @@ $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(OBJ_DIR)init_fake_tds.o: $(SRC_DIR)init_fake_tds.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
