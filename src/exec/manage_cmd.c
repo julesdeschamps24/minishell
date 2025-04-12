@@ -15,7 +15,7 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
         
     }
         return(NULL);
-    cmd = ft_strjoin(cmd, "/");
+    cmd = ft_strjoin(cmd, (const char *)'/');
     if(!cmd)
         return(NULL);
     while(part_path[i])
@@ -31,7 +31,7 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
         free(path);
         i++;
     }
-    no_path = 1;
+    (*no_path) = 1;
     return(NULL);
 }
 
@@ -45,7 +45,7 @@ static char *check_path(char *cmd, t_data *data)
 
     i = 0;
     no_path = 0;
-    if(ft_strchr(cmd, "/") != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
+    if(ft_strchr(cmd, (int)'/') != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
         return(cmd);
     if(data->path != NULL) //CHECK AVEC LE PATH_ENV
     {
@@ -57,7 +57,7 @@ static char *check_path(char *cmd, t_data *data)
     }
     if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
         return(NULL); 
-    cmd = ft_strjoin(cmd, '/');
+    cmd = ft_strjoin(cmd, (const char *)'/');
     if(!cmd)
         return(NULL);
     path = ft_strjoin(pwd, cmd);
