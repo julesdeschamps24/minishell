@@ -81,24 +81,6 @@ static t_tok_data	token_data(char *prompt, int *i)
 	return (data);
 }
 
-// void add_fd(t_token *tok)
-// {
-// if(tok->prev->type == REDIRECTION)
-// {
-// si infile
-// on ajoute char
-// }
-// }
-
-// void add_fd(t_token *tok)
-// {
-	// while(tok != NULL)
-	// {
-		// if(tok->type != REDIRECTION && )
-	// }
-// }
-
-
 int	parsing(char *prompt, t_data *tree)
 {
 	int			i;
@@ -122,27 +104,17 @@ int	parsing(char *prompt, t_data *tree)
 		if (!tok)
 			free(str);
 		tok = last_token(tok);
-		// printf("content: %s\n", tok->content);
-		// printf("type: %d |  ", tok->type);
-		// printf("state: %d\n", tok->state);
 	}
 	if(tok != NULL)
 	{
-		if(error_msg(tok->head, tree) == 0)
-		{
-			i = 1;
-		}
-		else
-		{
-			free_tok(tok);
-			return (1);
-		}
+		error_msg(tok->head, tree);
+		tree_setup(tok->head, tree);
 			// add_fd(tok->head);
 	}
 
 		// add_fd(tok);
 		// exec();
-	tree_setup(tok->head, tree);
+	// tree_setup(tok->head, tree);
 	// free_tok(tok);
 	return (0);
 	// print_tok(tok->head);

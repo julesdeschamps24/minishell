@@ -21,6 +21,7 @@ PARSING = init_env.c \
 	parsing_utils.c \
 	parsing.c \
 	prompt.c \
+	# tds.c \
 
 EXEC = tds_exec.c \
 	manage_op.c \
@@ -61,6 +62,9 @@ $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)

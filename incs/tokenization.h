@@ -67,6 +67,7 @@ typedef struct s_token
 	int				fd_in;
 	int 			fd_out;
 	char 			*heredoc;
+	int priority;
 	/* peut avoir plusieurs heredoc*/
 	bool 			close;
 	t_state			state;
