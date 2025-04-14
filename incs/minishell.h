@@ -75,6 +75,7 @@ int 				error_msg(t_token *tok, t_data *data);
 int					check_first_tok(t_token *tok, int valid);
 int					assign_sub(t_token *tok, int valid);
 void 				tree_setup(t_token *args, t_data *data);
+int init_tds(t_data *data, t_token *tok);
 // void printTree(t_token *root, int level);
 t_token 			*built_tree(t_token *head, t_token *tail);
 t_token 			*duplicate_operat(t_token *oper);

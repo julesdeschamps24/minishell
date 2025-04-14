@@ -1,156 +1,185 @@
+#include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include <stdio.h>
-
-// int	ft_lstsize(t_token *lst)
-// {
-	// int	size;
-// 
-	// size = 0;
-	// while (lst)
-	// {
-		// size++;
-		// lst = lst->next;
-	// }
-	// return (size);
-// }
-// 
-// int	get_type(t_token *node)
-// {
-	// if (!node)
-		// return (10);
-	// if (node->type == REDIRECTION) /** >> <<*/
-		// return (1);
-	// if (node->subtype == ELSE) /** | */
-		// return (2);
-	// if (node->subtype == AND) /** && */
-		// return (3);
-	// if (node->subtype == PIPE) /** || ? */
-		// return (4);
-	// return (10);
-// }
-// 
-// t_token	*lowest_token(t_token *node, t_token *tail, int min, t_token *lowest)
-// {
-	// int	current_priority;
-// 
-	// if (node == tail)
-		// return (lowest);
-	// current_priority = get_type(node);
-	// if (current_priority <= min)
-	// {
-		// lowest = node;
-		// min = current_priority;
-	// }
-	// return (lowest_token(node->next, tail, min, lowest));
-// }
-// 
-// t_token	*duplicate_operat(t_token *oper)
-// {
-	// t_token	*node;
-// 
-	// node = malloc(sizeof(t_token));
-	// if (!oper)
-		// return (NULL);
-	// node->content = oper->content;
-	// node->root_left = NULL;
-	// node->root_right = NULL;
-	// return (node);
-// }
-// 
-// t_token	*built_tree(t_token *head, t_token *tail)
-// {
-	// t_token	*operat;
-	// t_token	*copy;
-// 
-	// if (head == NULL || head == tail)
-		// return (NULL);
-	// operat = lowest_token(head, tail, 10, NULL);
-	// copy = duplicate_operat(operat);
-	// copy->root_left = built_tree(head, operat);
-	// copy->root_right = built_tree(operat->next, tail);
-	// return (copy);
-// }
-// 
-// t_cat	give_cat(t_token *node)
-// {
-	// if (!node)
-		// return (IS_CMD);
-	// if (node->type == REDIRECTION) /** >> <<*/
-		// return (1);
-	// if (node->subtype == ELSE) /** | */
-		// return (IS_PIPE);
-	// if (node->subtype == AND) /** && */
-		// return (IS_AND);
-	// if (node->subtype == PIPE) /** || ? */
-		// return (IS_PIPE);
-	// return (IS_CMD);
-// }
-// 
-// t_tds	*duplicate_tree(t_token *tree)
-// {
-	// t_tds	*node;
-// 
-	// if (!tree)
-		// return (0);
-	// node = malloc(sizeof(t_tds));
-	// if (!node)
-		// return (0);
-	// node->cmd = ft_strdup(tree->content);
-	// node->cat = give_cat(tree);
-	// node->left_root = duplicate_tree(tree->root_left);
-	// node->right_root = duplicate_tree(tree->root_right);
-	// return (node);
-// }
-// 
-// void	free_tree(t_token *tree)
-// {
-	// if (!tree)
-		// return ;
-	// free(tree->content);
-	// free_tree(tree->root_left);
-	// free_tree(tree->root_right);
-	// free(tree);
-// }
-// 
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
 
 static void priority(t_token *args)
 {
-	if(args->type == OPERATOR)
+	if(args->priority == -1)
 	{
-		if(args->subtype == ELSE)
-			args->priority = 0;
-		if(args->subtype == AND)
-			args->priority = 1;
-		if(args->subtype == PIPE)
-			args->priority = 2;
+		if(args->type == OPERATOR)
+		{
+			if(args->subtype == ELSE)
+				args->priority = 0;
+			if(args->subtype == AND)
+				args->priority = 1;
+			if(args->subtype == PIPE)
+				args->priority = 2;
+		}
+		else if(args->type == REDIRECTION)
+		{
+			args->priority = 3;
+			args->next->priority = 3;
+		}
+		else
+			args->priority = 4;
 	}
-	else if(args->type == REDIRECTION)
-		args->priority = 3;
-	else
-		args->priority = 4;
-	printf("%d | ", args->priority);
 }
 
-static t_tds *init_tree(t_token *args)
+static t_token *remove_token(t_token *args, int i)
 {
-	t_tds *tree;
+	int j;
 
-	tree = NULL;
-	// while(args != NULL)
+	j = 0;
+	while(j < i && args->prev != NULL)
+	{
+		args->prev->next = NULL;
+		args = args->prev;
+		free(args->next);
+	}
+	return (args);
 }
+
+static t_token *add_cmd(t_tds *new, t_token *args)
+{
+	int i;
+	int j;
+
+	i = 0;
+	j = 0;
+	while(args != NULL && args->priority == 4)
+	{
+		i++;
+		if(args->prev == NULL)
+			break;
+		if(args->prev->priority != 4)
+			break;
+		args = args->prev;
+	}
+	new->arg = malloc(sizeof(char *) * i + 1);
+	if(!new->arg)
+	{
+		write(2, "ERROR TO MANAGE\n", 16);
+		exit(1);
+	}
+	new->cmd = args->content;
+	new->cat = IS_CMD;
+	while(j < i)
+	{
+		new->arg[j] = args->content;
+		if(args->next == NULL)
+			break;
+		args = args->next;
+		j++;
+	}
+	return(remove_token(args, i));
+}
+
+static t_token *add_operator(t_tds *new, t_token *args, t_cat op)
+{
+	new->cat = op;
+	new->arg = NULL;
+	new->cmd = NULL;
+	return (args = remove_token(args, 1));
+}
+
+static t_token *add_redir(t_tds *new, t_token *args, t_subtype sub)
+{
+	if(sub == HEREDOC)
+		new->cat = IS_HEREDOC;
+	if(sub == R_IN)
+	{
+		new->cat = IS_INFILE;
+		new->fd_rr = args->content;
+	}
+	if(sub == R_OUT)
+	{
+		new->cat = IS_OUTFILE;
+		new->fd_ww = args->content;
+	}
+	if(sub == APPEND)		
+	{
+		new->cat = IS_OUTFILE;
+		new->fd_ww = args->content;
+	}
+	return (remove_token(args, 2));
+}
+
+static t_tds	*new_tds(t_token *args)
+{
+	t_tds	*new;
+
+	new = malloc(sizeof(t_tds) * 1);
+	while(args->prev != NULL)
+	{
+		if (!new)
+			return (NULL);
+		if(args->priority == 0)
+			args = add_operator(new, args, IS_OR);
+		else if(args->priority == 1)
+			args = add_operator(new, args, IS_AND);
+		else if(args->priority == 2)
+			args = add_operator(new, args, IS_PIPE);
+		else if(args->priority == 3)
+			args = add_redir(new, args, args->prev->subtype);
+		else 
+			args = add_cmd(new, args);
+	}
+	// new->cmd;
+	// new->fd_r;
+	// new->fd_rr;
+	// new->fd_w;
+	// new->fd_ww;
+	// new->left_root = NULL;
+	// new->right_root = NULL;
+	return (new);
+}
+
+// void	append_token(char *content, t_token **tok, t_tok_data data)
+// {
+	// t_token	*new;
+	// t_token	*it;
+// 
+	// if (*tok == NULL)
+	// {
+		// *tok = new_token(content, data, NULL);
+		// if (!(*tok))
+		// {
+			// free(content);
+			// exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
+		// }
+	// }
+	// else
+	// {
+		// it = last_token(*tok);
+		// new = new_token(content, data, (*tok)->head);
+		// if (!new)
+		// {
+			// free(content);
+			// exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
+		// }
+		// it->next = new;
+		// new->prev = it;
+	// }
+// }
 
 void	tree_setup(t_token *args, t_data *data)
 {
-	t_token	*tree;
 	t_tds *tds;
 
 	while(args != NULL)
 	{
 		priority(args);
+		if(args->next == NULL)
+			break;
 		args = args->next;
 	}
-	init_tree(args->head);
+	tds = new_tds(args);
+	// printf("%s\n", last->content);
+	// init_tree(args->head);
 	// tree = built_tree(start, NULL);
 	// data->tds = duplicate_tree(tree);
 	// free_tree(tree);

@@ -2,7 +2,6 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
-// #include <readline>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -107,9 +106,10 @@ int	parsing(char *prompt, t_data *tree)
 	}
 	if(tok != NULL)
 	{
-		error_msg(tok->head, tree);
-		tree_setup(tok->head, tree);
-			// add_fd(tok->head);
+		if(error_msg(tok->head, tree) == 0)
+			tree_setup(tok->head, tree);
+		else
+			write(2, "ERROR (RM THIS MSG)\n", 20);
 	}
 
 		// add_fd(tok);

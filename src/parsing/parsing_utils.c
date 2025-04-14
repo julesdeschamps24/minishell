@@ -1,6 +1,7 @@
 #include "error.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 int	check_first_tok(t_token *tok, int valid)
 {

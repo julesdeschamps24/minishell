@@ -92,8 +92,6 @@ int	assign_sub(t_token *tok, int valid)
 	return (valid);
 }
 
-// a revoir toujours error
-
 int	error_msg(t_token *tok, t_data *data)
 {
 	int	valid;
