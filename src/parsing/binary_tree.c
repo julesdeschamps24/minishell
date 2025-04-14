@@ -1,5 +1,6 @@
 #include "libft.h"
 #include "minishell.h"
+#include "error.h"
 #include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -108,15 +109,65 @@ static t_token *add_redir(t_tds *new, t_token *args, t_subtype sub)
 	return (remove_token(args, 2));
 }
 
-static t_tds	*new_tds(t_token *args)
+static t_tds *new_tds()
+{
+	t_tds *new;
+
+	new = malloc(sizeof(t_tds) * 1);	
+	if(!new)
+	{
+		//TODO MANAGE ERROR
+		_exit(1);
+	}
+	new->arg = NULL;
+	new->cat = NULL;
+	new->cmd = NULL;
+	new->fd_r = -2;
+	new->fd_rr = NULL;
+	new->fd_w = -2;
+	new->fd_ww = NULL;
+	new->left_root = NULL;
+	new->right_root = NULL;
+	return (new);
+}
+
+void	append_tds(t_tds *new)
+{
+
+	if (new == NULL)
+	{
+		new = new_tds();
+		if (!new)
+		{
+			exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
+		}
+	}
+	else
+	{
+		it = last_token(*tok);
+		new = new_token(content, data, (*tok)->head);
+		if (!new)
+		{
+			free(content);
+			exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
+		}
+		it->next = new;
+		new->prev = it;
+	}
+}
+
+static t_tds	*start_tds(t_token *args)
 {
 	t_tds	*new;
 
-	new = malloc(sizeof(t_tds) * 1);
+	new = NULL;
+	// new = malloc(sizeof(t_tds) * 1);
+	// if (!new)
+		// return (NULL);
 	while(args->prev != NULL)
 	{
-		if (!new)
-			return (NULL);
+		//recursive pour division des roots
+		append_tds(new);
 		if(args->priority == 0)
 			args = add_operator(new, args, IS_OR);
 		else if(args->priority == 1)
@@ -127,6 +178,10 @@ static t_tds	*new_tds(t_token *args)
 			args = add_redir(new, args, args->prev->subtype);
 		else 
 			args = add_cmd(new, args);
+		// if(new->left_root == NULL && new->right_root == NULL)
+		// {
+			// 
+		// }
 	}
 	// new->cmd;
 	// new->fd_r;
@@ -138,33 +193,6 @@ static t_tds	*new_tds(t_token *args)
 	return (new);
 }
 
-// void	append_token(char *content, t_token **tok, t_tok_data data)
-// {
-	// t_token	*new;
-	// t_token	*it;
-// 
-	// if (*tok == NULL)
-	// {
-		// *tok = new_token(content, data, NULL);
-		// if (!(*tok))
-		// {
-			// free(content);
-			// exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
-		// }
-	// }
-	// else
-	// {
-		// it = last_token(*tok);
-		// new = new_token(content, data, (*tok)->head);
-		// if (!new)
-		// {
-			// free(content);
-			// exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
-		// }
-		// it->next = new;
-		// new->prev = it;
-	// }
-// }
 
 void	tree_setup(t_token *args, t_data *data)
 {
@@ -177,7 +205,7 @@ void	tree_setup(t_token *args, t_data *data)
 			break;
 		args = args->next;
 	}
-	tds = new_tds(args);
+	tds = start_tds(args);
 	// printf("%s\n", last->content);
 	// init_tree(args->head);
 	// tree = built_tree(start, NULL);
