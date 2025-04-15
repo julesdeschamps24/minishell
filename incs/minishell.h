@@ -27,7 +27,8 @@ typedef enum s_cat
 	IS_INFILE,
 	IS_OUTFILE,
 	IS_HEREDOC,
-	IS_APPEND
+	IS_APPEND,
+	IS_UNINIT
 }					t_cat;
 
 typedef struct s_tds

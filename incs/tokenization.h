@@ -49,6 +49,7 @@ typedef struct s_token
 	char			*content;
 	int				priority;
 	bool			close;
+	bool			transformed;
 	t_state			state;
 	t_type			type;
 	t_subtype		subtype;
