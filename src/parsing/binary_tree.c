@@ -7,6 +7,31 @@
 #include <string.h>
 #include <unistd.h>
 
+// void	append_tds(t_tds *new)
+// {
+// 
+	// if (new == NULL)
+	// {
+		// new = new_tds();
+		// if (!new)
+		// {
+			// exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
+		// }
+	// }
+	// else
+	// {
+		// it = last_token(*tok);
+		// new = new_token(content, data, (*tok)->head);
+		// if (!new)
+		// {
+			// free(content);
+			// exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
+		// }
+		// it->next = new;
+		// new->prev = it;
+	// }
+// }
+
 static void priority(t_token *args)
 {
 	if(args->priority == -1)
@@ -37,10 +62,8 @@ static t_token *remove_token(t_token *args, int i)
 	j = 1;
 	while(j < i && args->prev != NULL)
 	{
-		// args->prev->next = NULL;
 		args = args->prev;
 		args->transformed = true;
-		// free(args->next);
 	}
 	args->transformed = true;
 	return (args);
@@ -135,31 +158,6 @@ static t_tds *new_tds()
 	return (new);
 }
 
-// void	append_tds(t_tds *new)
-// {
-// 
-	// if (new == NULL)
-	// {
-		// new = new_tds();
-		// if (!new)
-		// {
-			// exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
-		// }
-	// }
-	// else
-	// {
-		// it = last_token(*tok);
-		// new = new_token(content, data, (*tok)->head);
-		// if (!new)
-		// {
-			// free(content);
-			// exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
-		// }
-		// it->next = new;
-		// new->prev = it;
-	// }
-// }
-
 static t_tds	*start_tds(t_token *args)
 {
 	t_tds	*new;
@@ -204,16 +202,13 @@ void create_tds(t_tds *tds, t_token *start , t_token *end)
 	begin = start;
 	new_left = new_tds();
 	new_right = new_tds();
-	tds->left_root = new_left;
-	tds->right_root = new_right;
 	while(start != end && start != NULL)
 	{
 		if(start->priority == 0 && start->transformed == false)
 		{
 			start = add_operator(tds, start, IS_OR);
-			printf("start prev: %s\n", start->prev->content);
-			printf("start begin: %s\n", begin->content);
-			printf("end next: %s\n", start->next->content);
+			tds->left_root = new_left;
+			tds->right_root = new_right;
 			create_tds(new_left, start->prev, NULL);
 			create_tds(new_right, begin, start->next);
 			is_pass = true;
@@ -226,22 +221,41 @@ void create_tds(t_tds *tds, t_token *start , t_token *end)
 		if(start->priority == 4 && start->transformed == false)
 		{
 			start = add_cmd(tds, start);
-			printf("%s\n", start->content);
-			if(start->prev != NULL)
-				create_tds(new_left, start->prev, NULL);
-			if(start->next != NULL)
-				create_tds(new_right, begin, start->next);
+			if(start->prev != NULL && start->next != NULL)
+			{
+				if(start->prev->transformed == false)
+				{
+					tds->left_root = new_left;
+					create_tds(new_left, start->prev, NULL);
+				}
+			}
+			if(start->prev != NULL && start->next != NULL)
+			{
+				if(start->next->transformed == false)
+				{
+					tds->right_root = new_right;
+					create_tds(new_right, begin, start->next);
+				}
+			}
 			is_pass = true;
 		}
 		start = start->prev;
 	}
 }
 
-void print_tds(t_tds **tds)
+void print_tds(t_tds *tds)
 {
-	printf("%d\n", (*tds)->cat);
-	printf("left: %s\n", (*tds)->left_root->cmd);
-	printf("right: %s\n", (*tds)->right_root->cmd);
+	printf("   cat: %d | cmd: %s\n", tds->cat, tds->cmd);
+	if(tds->left_root != NULL)
+	{
+		printf("  //");
+		print_tds(tds->left_root);
+	}
+	if(tds->right_root != NULL)
+	{
+		printf("   \\\\");
+		print_tds(tds->right_root);
+	}
 }
 
 void	tree_setup(t_token *args, t_data *data)
@@ -257,5 +271,6 @@ void	tree_setup(t_token *args, t_data *data)
 	}
 	head = new_tds();
 	create_tds(head, args, NULL);
-	print_tds(&head);
+	// printf("%s\n", head->left_root->right_root->cmd);
+	print_tds(head);
 }
