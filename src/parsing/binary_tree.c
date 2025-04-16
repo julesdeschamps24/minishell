@@ -219,6 +219,36 @@ void create_tds(t_tds *tds, t_token *start , t_token *end)
 	start = begin;
 	while(start != NULL && is_pass == false)
 	{
+		if(start->priority == 1 && start->transformed == false)
+		{
+			start = add_operator(tds, start, IS_AND);
+			tds->left_root = new_left;
+			tds->right_root = new_right;
+			create_tds(new_left, start->prev, NULL);
+			create_tds(new_right, begin, start->next);
+			is_pass = true;
+		}
+		start = start->prev;
+	}
+	start = begin;
+	while(start != NULL && is_pass == false)
+	{
+		if(start->priority == 2 && start->transformed == false)
+		{
+			start = add_operator(tds, start, IS_PIPE);
+			tds->left_root = new_left;
+			tds->right_root = new_right;
+			create_tds(new_left, start->prev, NULL);
+			create_tds(new_right, begin, start->next);
+			is_pass = true;
+		}
+		start = start->prev;
+	}
+	// start = begin;
+	// while(start != NULL && is_pass == false)
+	start = begin;
+	while(start != NULL && is_pass == false)
+	{
 		if(start->priority == 4 && start->transformed == false)
 		{
 			start = add_cmd(tds, start);
