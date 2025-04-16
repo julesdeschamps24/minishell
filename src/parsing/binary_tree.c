@@ -96,13 +96,14 @@ static t_token *add_cmd(t_tds *new, t_token *args)
 	while(j < i)
 	{
 		new->arg[j] = args->content;
+		j++;
 		if(args->next == NULL)
 			break;
 		if(args->next->priority != 4)
 			break;
 		args = args->next;
-		j++;
 	}
+	new->arg[j] = NULL;
 	return(remove_token(args, i));
 }
 
@@ -245,7 +246,19 @@ void create_tds(t_tds *tds, t_token *start , t_token *end)
 
 void print_tds(t_tds *tds)
 {
-	printf("   cat: %d | cmd: %s\n", tds->cat, tds->cmd);
+	int i;
+
+	i = 0;
+	if(tds->cat == IS_CMD)
+	{
+		while (tds->arg[i])
+		{
+			printf("   cat: %d | cmd: %s\n", tds->cat, tds->arg[i]);
+			i++;
+		}
+	}
+	else
+		printf("   cat: %d | cmd: %s\n", tds->cat, tds->cmd);
 	if(tds->left_root != NULL)
 	{
 		printf("  //");
