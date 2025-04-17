@@ -49,6 +49,7 @@ static void priority(t_token *args)
 		{
 			args->priority = 3;
 			args->next->priority = 3;
+			args->next->subtype = args->subtype;
 		}
 		else
 			args->priority = 4;
@@ -117,6 +118,7 @@ static t_token *add_operator(t_tds *new, t_token *args, t_cat op)
 
 static t_token *add_redir(t_tds *new, t_token *args, t_subtype sub)
 {
+	new->cmd = args->content;
 	if(sub == HEREDOC)
 		new->cat = IS_HEREDOC;
 	else if(sub == R_IN)
@@ -129,13 +131,11 @@ static t_token *add_redir(t_tds *new, t_token *args, t_subtype sub)
 		new->cat = IS_OUTFILE;
 		new->fd_ww = args->content;
 	}
-	else if(sub == APPEND)		
+	else 
 	{
-		new->cat = IS_OUTFILE;
+		new->cat = IS_APPEND;
 		new->fd_ww = args->content;
 	}
-	else 
-		printf("%s\nJules tu dois ajouter le subtype dans le infile outfile ect de args->content\n", args->content);
 	return (remove_token(args, 2));
 }
 
@@ -252,14 +252,26 @@ void create_tds(t_tds *tds, t_token *start , t_token *end)
 		if(start->priority == 3 && start->transformed == false)
 		{
 			start = add_redir(tds, start, start->subtype);
-			tds->left_root = new_left;
-			tds->right_root = new_right;
-			create_tds(new_left, start->prev, NULL);
-			create_tds(new_right, begin, start->next);
+			if(start->prev != NULL && start->next != NULL)
+			{
+				if(start->prev->transformed == false)
+				{
+					tds->left_root = new_left;
+					create_tds(new_left, start->prev, NULL);
+				}
+			}
+			if(start->prev != NULL && start->next != NULL)
+			{
+				if(start->next->transformed == false)
+				{
+					tds->right_root = new_right;
+					create_tds(new_right, begin, start->next);
+				}
+			}
 			is_pass = true;
 		}
 		start = start->prev;
-	}
+	}	
 	start = begin;
 	while(start != NULL && is_pass == false)
 	{
@@ -302,7 +314,10 @@ void print_tds(t_tds *tds)
 		}
 	}
 	else
+	{
+
 		printf("   cat: %d | cmd: %s\n", tds->cat, tds->cmd);
+	}
 	if(tds->left_root != NULL)
 	{
 		printf("  //");
