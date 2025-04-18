@@ -28,6 +28,9 @@ static void	priority(t_token *args)
 		}
 		else
 			args->priority = 4;
+		if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
+			&& ft_isspace(args->content[1]) == 0 && args->content[1] != '?')
+			args->content = getenv(&args->content[1]);
 	}
 }
 
@@ -285,7 +288,7 @@ void	tree_setup(t_token *args, t_data *data)
 	head = new_tds();
 	create_tds(head, args, NULL);
 	// printf("%s\n", head->left_root->right_root->cmd);
-	// print_tds(head);
-	tds_exec(head, data);
-	// manage_cmd(head, data);
+	print_tds(head);
+	// tds_exec(head, data);
+	manage_cmd(head, data);
 }
