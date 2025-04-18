@@ -14,3 +14,10 @@ int	main(int ac, char **av, char **env)
 	prompt_display(data);
 	return (0);
 }
+
+
+//Norm
+//Exec qui fonctionne 
+//Parentheses
+//gerer variable env ''
+//Refaire les buit in et les mettre dans l'exec

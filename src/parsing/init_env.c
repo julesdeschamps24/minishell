@@ -1,5 +1,24 @@
 #include "minishell.h"
 
+
+
+//Initialise le ptr sur le path
+void init_path(t_data *data)
+{
+    int i;
+
+    i = 0;
+    while(data->env[i])
+    {
+        if (strncmp(data->env[i], "PATH=", 5) == 0)
+        {
+            data->path = data->env[i];
+            return;
+        }
+        i++;
+    }
+}
+
 //Prend la taille du char **env
 static int ft_size_env(char **env)
 {
@@ -31,6 +50,7 @@ int init_env(t_data *data, char **env)
         data->env[i] = ft_strdup(env[i]);
         i++;
     }
+    init_path(data);
     data->is_env = TRUE;
     return(1);
 }

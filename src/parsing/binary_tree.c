@@ -285,7 +285,7 @@ void	tree_setup(t_token *args, t_data *data)
 	head = new_tds();
 	create_tds(head, args, NULL);
 	// printf("%s\n", head->left_root->right_root->cmd);
-	print_tds(head);
-	// tds_exec(head, data);
-	manage_cmd(head, data);
+	// print_tds(head);
+	tds_exec(head, data);
+	// manage_cmd(head, data);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 21:28:27 by judescha          #+#    #+#             */
-/*   Updated: 2025/03/25 18:48:43 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/18 03:04:40 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void		*ft_memset(void *s, int c, size_t n);
 int			ft_memcmp(const void *s1, const void *s2, size_t n);
 void		ft_putstr_fd(char *s, int fd);
 int			ft_isascii(int c);
-char		*ft_strjoin(char const *s1, char const *s2);
+char		*ft_strjoin(char *s1, char *s2);
 char		*ft_strjoin_with_size(char const *s1, size_t s1_len, char const *s2,
 				size_t s2_len);
 int			ft_strncmp(const char *s1, const char *s2, size_t n);

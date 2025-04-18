@@ -1,7 +1,19 @@
 #include "minishell.h"
 
 
-//Null si erreur malloc || -1 si pas de chemin || char *path si chemin valide
+void print_char_array(char **array) {
+    if (!array) {
+        printf("(null)\n");
+        return;
+    }
+
+    int i = 0;
+    while (array[i]) {
+        printf("[%d]: %s\n", i, array[i]);
+        i++;
+    }
+}
+
 static char *check_data_path(char *cmd, t_data *data, int *no_path)
 {
     char **part_path;
@@ -12,20 +24,27 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
     part_path = ft_split(data->path+5, ':');
     if(!part_path)
     {
-        
+        (*no_path) = -1;
+        return(NULL);
     }
-        return(NULL);
-    cmd = ft_strjoin(cmd, (const char *)'/');
+    cmd = ft_strjoin("/", cmd);
     if(!cmd)
+    {
+        (*no_path) = -1;
         return(NULL);
+    }
     while(part_path[i])
     {
         path = ft_strjoin(part_path[i], cmd);
         if(!path)
+        {
+            (*no_path) = -1;
             return(NULL);
-        if(access(path, X_OK))
+        }
+        if(access(path, X_OK) == 0)
         {
             // free_array(part_path);
+            (*no_path) = 0;
             return(path);
         }
         free(path);
@@ -34,7 +53,9 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
     (*no_path) = 1;
     return(NULL);
 }
-
+//no_path = 1 ->Chemin trouvé et pas de probleme
+//no_path = 0 -> Pas trouvé le chemin mais pas de probleme
+//no_path = -1 probleme
 
 static char *check_path(char *cmd, t_data *data)
 {
@@ -50,14 +71,16 @@ static char *check_path(char *cmd, t_data *data)
     if(data->path != NULL) //CHECK AVEC LE PATH_ENV
     {
         path = check_data_path(cmd, data, &no_path);
-        if(!path && no_path != 1)
+        if(no_path == -1)
+            return(NULL);
+        if(!path && no_path == 1)
             return(NULL);
         if(no_path == 0)
             return(path);
     }
     if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
         return(NULL); 
-    cmd = ft_strjoin(cmd, (const char *)'/');
+    cmd = ft_strjoin(cmd, "/");
     if(!cmd)
         return(NULL);
     path = ft_strjoin(pwd, cmd);
@@ -73,7 +96,7 @@ static int do_access(char *path, char *cmd)
         printf("%s: No such file or directory", cmd);
         return(0);
     }
-    if(access(path, X_OK))
+    if(access(path, X_OK) == 0)
         return(1);
     return(0);
         //OPEN SPECIAL POUR HEREDOC ET APPEND
@@ -88,21 +111,21 @@ void manage_cmd(t_tds *tds, t_data *data)
     pid = fork();
     if(pid == -1)
         exit(-1);
-    if(!pid)
+    if(pid == 0)
     {
-        if(tds->fd_r != -1)
+        if(tds->fd_r != -2)
         {
             dup2(1, tds->fd_r);
             close(1);
         }
-        if(tds->fd_w != -1)
+        if(tds->fd_w != -2)
         {
             dup2(0, tds->fd_w);
             close(0);
         }
         path = check_path(tds->cmd, data);
         //TODO Check si path est a null et protect sinon SEGFAULT
-        if(do_access(path, tds->cmd)== 1)
-            execve(data->path, tds->arg, data->env);
+        if(do_access(path, tds->cmd) == 1)    
+            execve(path, tds->arg, data->env);
     }
 }

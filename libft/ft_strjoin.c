@@ -3,40 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/16 00:47:12 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/25 01:36:49 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/18 03:03:18 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
-	size_t	i;
-	size_t	j;
-	char	*str;
+	char	*tab;
+	int		len_s1;
+	int		len_s2;
 
-	i = 0;
-	j = 0;
-	str = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!str)
+	if (!s1 && !s2)
 		return (NULL);
-	while (s1[i])
-	{
-		str[i] = s1[i];
-		++i;
-	}
-	while (s2[j])
-	{
-		str[i] = s2[j];
-		++i;
-		++j;
-	}
-	str[i] = '\0';
-	return (str);
+	if (!s1)
+		return (ft_strdup(s2));
+	if (!s2)
+		return (ft_strdup(s1));
+	len_s1 = ft_strlen(s1);
+	len_s2 = ft_strlen(s2);
+	tab = ft_calloc(sizeof(char), (len_s1 + len_s2 + 1));
+	if (!tab)
+		return (NULL);
+	ft_memcpy(tab, s1, len_s1);
+	ft_memcpy(tab + len_s1, s2, len_s2);
+	return (tab);
 }
+
 
 char	*ft_strjoin_with_size(char const *s1, size_t s1_len, char const *s2,
 		size_t s2_len)
