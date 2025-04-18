@@ -49,6 +49,8 @@ typedef struct s_data
 	char **env;
 	char *path;
 	int exit_code;
+	char *old_pdw;
+	char *pwd;
 	bool is_error_exec;
 	bool is_env;
 	t_tds *tds;
