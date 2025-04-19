@@ -97,5 +97,11 @@ void manage_infile(t_tds *tds, t_data *data);
 void manage_outfile(t_tds *tds, t_data *data);
 void manage_heredoc(t_tds *tds, t_data *data);
 
+//built_in
+void pwd_cmd(void);
+void unset_cmd(t_data *data);
+void env_cmd(t_tds *tds, t_data *data);
+void echo_cmd(t_tds *tds);
+void cd_cmd(t_data *data, t_tds *tds);
 
 #endif

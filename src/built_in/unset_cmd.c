@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/15 12:23:57 by adrouin           #+#    #+#             */
-/*   Updated: 2025/03/15 12:45:02 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/19 18:59:55 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void unset_cmd(t_data *data)
 {
-    if(data->is_env_set == FALSE)
+    if(data->is_env == FALSE)
         return;
     else
-        data->is_env_set = FALSE;
+        data->is_env = FALSE;
 }
