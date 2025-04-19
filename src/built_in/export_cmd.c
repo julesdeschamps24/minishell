@@ -6,12 +6,39 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 19:18:09 by adrouin           #+#    #+#             */
-/*   Updated: 2025/03/19 17:01:55 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/20 00:46:50 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./minishell.h"
 
+//Insert str dans le char** env si elle n'y est pas deja
+int insert_str(t_data *data, char *str)
+{
+    int i;
+    char **temp;
+    
+    i = 0;
+    while(data->env[i])
+        i++;
+    temp = malloc(sizeof(char *) * i+1);
+    if(!temp)
+        return(NULL);
+    i = 0;
+    while(data->env[i])
+    {
+        temp[i] = ft_strdup(data->env[i]);
+        if(temp[i] == NULL)
+            return(NULL);
+        i++;
+    }
+    temp[i+1] = ft_strdup(str);
+    if(temp[i+1] == NULL)
+        return(NULL);
+    return(TRUE);
+}
+
+//Check si la string est ok 
 bool check_str(char *str, int *nb_equal)
 {
     int i;
@@ -32,53 +59,52 @@ bool check_str(char *str, int *nb_equal)
     return(1);
 }
 
-void replace_str(t_list *env, char *str, t_data *data)
-{
-    t_list *temp;
-    
-    size_t i;
+//Remplace la variable pour sa nouvelle valeur
+int replace_str(t_data *data, char *str)
+{   
+    int i;
+    int j;
 
+    j = 0;
     i = 0;
-    temp = env;
     while(str[i]!= '=')
         i++;
-    while(env)
+    while(data->env[j])
     {
-        // printf("env->str : %s\n", env->str);
-        if(!ft_strncmp(str, env->str, i) && env->str[i] == '=')
+        if(!ft_strncmp(str, data->env[j], i) && data->env[j][i] == '=')
         {
-            env->str = ft_strdup(str);
-            if(env->str == NULL)
-                exit_msg("Error during malloc allocation\n", data, 0, 0);
+            data->env[j] = ft_strdup(str);
+            if(data->env[j] == NULL)
+                return(NULL);
             break;
-        }
-        env = env->next;
+        }  
+    j++;
     }
-    env = temp;
+    
+    return(TRUE);
 }
 
-
-bool is_in_list(t_list *env, char *str)
+//Check si la variable existe deja
+bool is_already_in(char **env, char *str)
 {
-    t_list *temp;
-    size_t i;
+    int i;
+    int j;
 
+    j = 0;
     i = 0;
-    temp = env;
     while(str[i]!= '=')
         i++;
-    while(temp)
+    while(env[j])
     {
-        if(!ft_strncmp(str, temp->str, i) && temp->str[i] == '=')
+        if(!ft_strncmp(str, env[j], i) && env[j] == '=')
             return(TRUE);
-        temp = temp->next;
+        j++;
     }
     return(FALSE);
 }
 
-void export_cmd(t_data *data, char *str)
+void do_export(char *str, t_data *data)
 {
-    t_list *new;
     int nb_equal;
     
     nb_equal = 0;
@@ -89,37 +115,33 @@ void export_cmd(t_data *data, char *str)
         return;
     }
     
-    if(str && data->is_env_set == TRUE && nb_equal != 0)
+    if(str && data->is_env == TRUE && nb_equal != 0)
     {
-        if(!is_in_list(data->env, str))
+        if(!is_already_in(data->env, str))
         {
-            new = ft_lstnew(str);
-            ft_lstaddback(&data->env, new);
+            if(insert_str(data, str) == NULL)
+                return(NULL);
         }
         else
-            replace_str(data->env, str, data);
+        {
+            if(replace_str(data, str)== NULL)
+                return(NULL);
+        }
     }
     data->exit_code = 0;
     return;
 }
 
-void pre_export_cmd(t_data *data, char *str)
-{
-    char **args;
-    int i;
 
-    i = 0;
-    args = ft_split(str, ' ');
-    while(args[i])
+void export_cmd(t_tds *tds, t_data *data)
+{
+    int i;
+    
+    i = 1;
+    while(tds->arg[i])
     {
-        export_cmd(data, args[i]);
+        do_export(tds->arg[i], data);
         i++;
     }
-    i = 0;
-    while(args[i])
-    {
-        free(args[i]);
-        i++;
-    }
-    free(args);
 }
+
