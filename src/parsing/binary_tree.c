@@ -7,7 +7,47 @@
 #include <string.h>
 #include <unistd.h>
 
-static void	priority(t_token *args)
+static void	expand_var(char **content, t_data *data)
+{
+	int	i;
+	int	size;
+	int env_size;
+
+	i = 0;
+	size = ft_strlen(&(*content)[1]);
+	if (data->is_env == true)
+	{
+		// printf("%s\n", getenv(&content[1]));
+		while (data->env[i] != NULL)
+		{
+			// printf("1: %s\n", (&(*content)[1]));
+			// printf("2: %s\n", data->env[i]);
+			// printf("3: %zu\n", ft_strlen((&(*content)[1])));
+			// printf("4: %u\n", strncmp((&(*content)[1]), data->env[i],
+					if (ft_strncmp((&(*content)[1]), data->env[i], size) == 0
+						&& data->env[i][size] == '=')
+					{
+						*content = &data->env[i][size + 1];
+						return ;
+					}
+					i++;
+		}
+		env_size = 0;
+		while(ft_isspace((*content)[env_size]) == 0 && (*content)[env_size])
+			env_size++;
+		// printf("env: %d\n", env_size);
+		// if(size == env_size)
+		// {
+			// (*content)[0] = '\n';
+			// (*content)[1] = '\0';
+		// }
+		// else
+			// ft_memmove(*content, (*content) + env_size, size - env_size);
+		// problematique
+	}
+}
+
+static void	priority(t_token *args, t_data *data)
 {
 	if (args->priority == -1)
 	{
@@ -29,8 +69,9 @@ static void	priority(t_token *args)
 		else
 			args->priority = 4;
 		if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
-			&& ft_isspace(args->content[1]) == 0 && args->content[1] != '?')
-			args->content = getenv(&args->content[1]);
+			&& ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
+			&& args->content[1] != '?')
+			expand_var(&args->content, data);
 	}
 }
 
@@ -280,7 +321,7 @@ void	tree_setup(t_token *args, t_data *data)
 
 	while (args != NULL)
 	{
-		priority(args);
+		priority(args, data);
 		if (args->next == NULL)
 			break ;
 		args = args->next;
@@ -290,5 +331,5 @@ void	tree_setup(t_token *args, t_data *data)
 	// printf("%s\n", head->left_root->right_root->cmd);
 	print_tds(head);
 	// tds_exec(head, data);
-	manage_cmd(head, data);
+	// manage_cmd(head, data);
 }
