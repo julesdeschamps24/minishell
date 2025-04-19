@@ -12,21 +12,27 @@
 
 #include "./minishell.h"
 
-void env_cmd(t_list *env, bool is_env_unset)
+void env_cmd(t_tds *tds, t_data *data)
 {
-    if (is_env_unset == FALSE)
+    if (data->is_env_ == FALSE)
     {
         printf("No such file or directory");
         return;
     }
     else
-    print_list(env);
+    print_array(data->env);
 }
-void print_list(t_list *env) {
-    t_list *current = env;
-    while (current != NULL) {
-        printf("%s\n", current->str);
-        current = current->next;
-	}
+
+
+void print_array(char **env)
+{
+    int i;
+
+    i = 0;
+    while(env[i])
+    {
+        printf("%s", env[i]);
+        i++;
+    }
 }
 
