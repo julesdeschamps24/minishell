@@ -46,6 +46,7 @@ SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 OBJ = main.o \
 	$(PARSING:.c=.o) \
 	$(EXEC:.c=.o) \
+	$(BUILT_IN:.c=.o) \
 
 
 SRCS += src/main.c \

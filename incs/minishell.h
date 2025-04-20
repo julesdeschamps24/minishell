@@ -1,4 +1,4 @@
-#ifndef MINISHELL_H
+# ifndef MINISHELL_H
 # define MINISHELL_H
 
 # include "libft.h"
@@ -98,10 +98,11 @@ void manage_outfile(t_tds *tds, t_data *data);
 void manage_heredoc(t_tds *tds, t_data *data);
 
 //built_in
-void pwd_cmd(void);
-void unset_cmd(t_data *data);
-void env_cmd(t_tds *tds, t_data *data);
-void echo_cmd(t_tds *tds);
-void cd_cmd(t_data *data, t_tds *tds);
+bool pwd_cmd(void);
+bool unset_cmd(t_data *data);
+bool env_cmd(t_tds *tds, t_data *data);
+bool echo_cmd(t_tds *tds);
+bool cd_cmd(t_data *data, t_tds *tds);
+bool export_cmd(t_tds *tds, t_data *data);
 
 #endif
