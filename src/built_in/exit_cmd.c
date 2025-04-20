@@ -1,7 +1,6 @@
 #include "./minishell.h"
 
-
-int check_overflow(char *nptr, int sign)
+static int check_overflow(char *nptr, int sign)
 {
 	size_t len;
 
@@ -23,31 +22,7 @@ int check_overflow(char *nptr, int sign)
 	return (0);
 }
 
-int	count_args(char *nptr)
-{
-	int	i;
-
-	i = 0;
-	if (!nptr || !nptr[i])
-		return (0);
-	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == 32)
-		i++;
-	if (!nptr[i])
-		return (0);
-	if (nptr[i] == '+' || nptr[i] == '-')
-		i++;
-	if (!nptr[i])
-		return (0);
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-		i++;
-	while ((9 <= nptr[i] && nptr[i] <= 13) || nptr[i] == 32)
-		i++;
-	if (nptr[i])
-		return (2);
-	return (1);
-}
-
-int convert_nb(char *nptr, int *i, long long *nb)
+static int convert_nb(char *nptr, int *i, long long *nb)
 {
 	while (nptr[*i] >= '0' && nptr[*i] <= '9')
 	{
@@ -56,8 +31,8 @@ int convert_nb(char *nptr, int *i, long long *nb)
 	}
 	return(*i);
 }
-
-int	check_value(char *nptr, int *error)
+//Check si l'arg donné est valid
+static int	check_value(char *nptr, int *error)
 {
 	int		i;
 	long long	nb;
@@ -67,7 +42,7 @@ int	check_value(char *nptr, int *error)
 	nb = 0;
 	i = 0;
 	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == 32)
-	i++;
+		i++;
 	if (nptr[i] == '+' || nptr[i] == '-')
 	{
 		if (nptr[i] == '-')
@@ -86,15 +61,13 @@ int	check_value(char *nptr, int *error)
 		return(-257);
 	return (int)(nb % 256);
 }
-
-void too_many_args(t_data *data, char *code, int *error)
+//Agit pour exit avec plsu que 1 arg
+static void too_many_args(t_data *data, char **args, int *error)
 {
-	char **args;
 	int err;
 
 	err = 0;
-	args = ft_split_space(code);
-	if(check_value(args[0], &err) == -257 || err != 0)
+	if(check_value(args[1], &err) == -257 || err != 0)
 	{
 		printf("exit: %s : numeric argument required\n", args[0]);
 		data->exit_code = 2;
@@ -105,59 +78,52 @@ void too_many_args(t_data *data, char *code, int *error)
 	(*error) = -1;
 	return;
 }
-
-void one_arg(t_data *data,  char *code)
+//Agit pour seulement exit
+static void one_arg(t_data *data,  char *str)
 {
 	int err;
 
 	err = 0;
-	data->exit_code = check_value(code, &err);
+	data->exit_code = check_value(str, &err);
 	if(data->exit_code < 0 && data->exit_code > -256)
 		data->exit_code = 256 + data->exit_code;
 	if (err != 0 || data->exit_code < 0 || data->exit_code > 255 )
 	{
-		printf("exit: %s : numeric argument required\n", code);
+		printf("exit: %s : numeric argument required\n", str);
 		data->exit_code = 2;
 	}
 	else
 		printf("exit\n");
 }
-
-void	exit_cmd(t_data *data, char *code)
-{
-	int	nb_args;
-	int error;
-	
-	error = 0;
-	nb_args = count_args(code);
-	if (nb_args == 0)
-	{
-		data->exit_code = 0;
-		printf("exit\n");
-	}
-	else if (nb_args == 1)
-		one_arg(data, code);
-	else if (nb_args > 1)
-		too_many_args(data, code, &error);
-	if(error == -1)
-		return;
-	exit(data->exit_code);
-}
-
-int count_arg(char **args)
+//Compte le nb arg
+static int count_arg(char **args)
 {
 	int i;
 	
 	i = 0;
 	while(args[i])
-		i++;
+	i++;
 	return(i);
 }
-
 //Exit en fonction de l'arg donné
-void exit_cmd(tds *tds, t_data *data)
+bool exit_cmd(t_tds *tds, t_data *data)
 {
-	int nb_arg;
+	int nb_args;
+	int error;
 
-	nb_arg =  count_arg(tds->args);
+	error = 0;
+	nb_args =  count_arg(tds->arg);
+	if (nb_args == 1)
+	{
+		data->exit_code = 0;
+		printf("exit\n");
+	}
+	else if (nb_args == 2)
+		one_arg(data, tds->arg[1]);
+	else if (nb_args > 2)
+		too_many_args(data, tds->arg, &error);
+	if(error == -1)
+		return(FALSE);
+	exit(data->exit_code);
+	return(TRUE);
 }
