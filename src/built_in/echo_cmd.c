@@ -1,6 +1,7 @@
 #include "./minishell.h"
 
-void write_str(char **arg, int nb_flag)
+//Ecrit la str en fonction des flags
+static void write_str(char **arg, int nb_flag)
 {
     int i;
 
@@ -16,8 +17,8 @@ void write_str(char **arg, int nb_flag)
         printf("\n");
 }
 
-
-int count_flag(char **arg, int *nb_arg)
+//Compte le nb de flag et arg
+static int count_flag(char **arg, int *nb_arg)
 {
     int i;
     int nb_flag;
@@ -34,6 +35,7 @@ int count_flag(char **arg, int *nb_arg)
     return(nb_flag);
 }
 
+//ecrit les str
 void echo_cmd(t_tds *tds)
 {
     int nb_flag;
@@ -41,12 +43,7 @@ void echo_cmd(t_tds *tds)
     
     nb_flag = count_flag(tds->arg, nb_arg);
     if(nb_arg == 1) //il y a uniquement "echo"
-    {
         write(1, '\n', 1);
-        return;
-    }
-    else if(nb_arg == nb_flag +1) //echo et seulement les flags -n
-        return;
-    else if(nb_flag == 0) // pas de -n mais str
+    else // echo les args avec et sans flag
         write_str(tds->arg, nb_flag);
 }

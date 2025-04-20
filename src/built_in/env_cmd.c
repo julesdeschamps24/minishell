@@ -1,19 +1,17 @@
 
 #include "./minishell.h"
 
+//Check si env est dispo et fait print ou non
 void env_cmd(t_tds *tds, t_data *data)
 {
     if (data->is_env == FALSE)
-    {
         printf("No such file or directory");
-        return;
-    }
     else
-    print_array(data->env);
+        print_array(data->env);
 }
 
-
-void print_array(char **env)
+//Print char **env
+static void print_array(char **env)
 {
     int i;
 

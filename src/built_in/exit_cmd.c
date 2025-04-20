@@ -143,3 +143,21 @@ void	exit_cmd(t_data *data, char *code)
 		return;
 	exit(data->exit_code);
 }
+
+int count_arg(char **args)
+{
+	int i;
+	
+	i = 0;
+	while(args[i])
+		i++;
+	return(i);
+}
+
+//Exit en fonction de l'arg donné
+void exit_cmd(tds *tds, t_data *data)
+{
+	int nb_arg;
+
+	nb_arg =  count_arg(tds->args);
+}
