@@ -9,42 +9,56 @@
 
 static void	expand_var(char **content, t_data *data)
 {
-	int	i;
-	int	size;
-	int env_size;
+	char	*tmp;
+	int		i;
+	int		size;
+	int		env_size;
+	int		f_size;
 
 	i = 0;
-	size = ft_strlen(&(*content)[1]);
+	env_size = 0;
+	while (ft_isspace((*content)[env_size]) == 0
+		&& (*content)[env_size] != '\0')
+		env_size++;
+	size = ft_strlen(&(*content)[1]) - env_size + 1;
 	if (data->is_env == true)
 	{
-		// printf("%s\n", getenv(&content[1]));
+		// f_size =
 		while (data->env[i] != NULL)
 		{
-			// printf("1: %s\n", (&(*content)[1]));
-			// printf("2: %s\n", data->env[i]);
-			// printf("3: %zu\n", ft_strlen((&(*content)[1])));
-			// printf("4: %u\n", strncmp((&(*content)[1]), data->env[i],
-					if (ft_strncmp((&(*content)[1]), data->env[i], size) == 0
-						&& data->env[i][size] == '=')
-					{
-						*content = &data->env[i][size + 1];
-						return ;
-					}
-					i++;
+			if (ft_strncmp((&(*content)[1]), data->env[i], env_size - 1) == 0
+				&& data->env[i][env_size - 1] == '=')
+			{
+				f_size = (ft_strlen(data->env[i]) - env_size);
+				printf("%d\n", f_size);
+				tmp = malloc(sizeof(char) * f_size + size + 1);
+				tmp = ft_strdup(&data->env[i][env_size]);
+				while ((*content)[env_size] != '\0')
+				{
+					tmp[f_size] = (*content)[env_size];
+					env_size++;
+					f_size++;
+				}
+				tmp[f_size] = '\0';
+				free(*content);
+				*content = tmp;
+				return ;
+			}
+			i++;
 		}
-		env_size = 0;
-		while(ft_isspace((*content)[env_size]) == 0 && (*content)[env_size])
-			env_size++;
-		// printf("env: %d\n", env_size);
-		// if(size == env_size)
-		// {
-			// (*content)[0] = '\n';
-			// (*content)[1] = '\0';
-		// }
-		// else
-			// ft_memmove(*content, (*content) + env_size, size - env_size);
-		// problematique
 	}
+	tmp = malloc(sizeof(char) * size + 1);
+	size = 0;
+	while ((*content)[env_size] != '\0')
+	{
+		tmp[size] = (*content)[env_size];
+		env_size++;
+		size++;
+	}
+	tmp[size] = '\0';
+	free(*content);
+	*content = tmp;
+	//PROTECT MALLOC:
 }
 
 static void	priority(t_token *args, t_data *data)
