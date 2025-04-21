@@ -5,7 +5,7 @@
 bool cd_cmd(t_data *data, t_tds *tds)
 {
 	int dir;
-	char *path[PATH_MAX];
+	char path[PATH_MAX];
 
 	getcwd(data->old_pdw, PATH_MAX);
 	if(data->old_pdw == NULL)

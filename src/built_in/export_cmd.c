@@ -87,7 +87,7 @@ bool is_already_in(char **env, char *str)
         i++;
     while(env[j])
     {
-        if(!ft_strncmp(str, env[j], i) && env[j] == '=')
+        if(!ft_strncmp(str, env[j], i) && env[j][i] == '=')
             return(TRUE);
         j++;
     }
@@ -112,12 +112,12 @@ bool do_export(char *str, t_data *data)
     {
         if(!is_already_in(data->env, str))
         {
-            if(insert_str(data, str) == NULL)
+            if(insert_str(data, str) == FALSE)
                 return(FALSE);
         }
         else
         {
-            if(replace_str(data, str)== NULL)
+            if(replace_str(data, str)== FALSE)
                 return(FALSE);
         }
     }
@@ -127,7 +127,7 @@ bool do_export(char *str, t_data *data)
 
 //Separe les differentes str pour les export un a la fois
     //FALSE = Erreur TRUE = Success
-void export_cmd(t_tds *tds, t_data *data)
+bool export_cmd(t_tds *tds, t_data *data)
 {
     int i;
     

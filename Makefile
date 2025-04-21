@@ -27,6 +27,7 @@ PARSING = init_env.c \
 EXEC = tds_exec.c \
 	manage_op.c \
 	manage_cmd.c \
+	manage_built_in.c \
 
 FREE = exit_free.c \
 	free_struct.c \
@@ -36,7 +37,7 @@ BUILT_IN = cd_cmd.c \
 	env_cmd.c \
 	exit_cmd.c \
 	export_cmd.c \
-	pwd.c \
+	pwd_cmd.c \
 	unset_cmd.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \

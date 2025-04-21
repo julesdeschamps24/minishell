@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 21:28:27 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/18 03:04:40 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/21 06:06:30 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ char		*ft_strjoin(char *s1, char *s2);
 char		*ft_strjoin_with_size(char const *s1, size_t s1_len, char const *s2,
 				size_t s2_len);
 int			ft_strncmp(const char *s1, const char *s2, size_t n);
+int ft_strcmp(char *s1, char *s2);
 void		ft_putchar_fd(char c, int fd);
 char		*ft_strrchr(const char *s, int c);
 char		**ft_split(char const *s, char c);

@@ -60,6 +60,12 @@ typedef struct s_data
 typedef void (*manager_func)(t_tds *, t_data *);
 typedef void (*manager_built_in)(t_tds *, t_data *);
 
+//Init
+int 				init_env(t_data *data, char **env);
+bool				init_data(t_data *data);
+
+
+
 int					prompt_display(t_data *data);
 
 int				parsing(char *prompt, t_data *data);
@@ -69,8 +75,6 @@ void				exit_msg(char *msg, void *ptr, int floor, int under_floor);
 void				free_tok(t_token *tok);
 
 // utils
-int 				init_env(t_data *data, char **env);
-bool init_data(t_data *data);
 t_token				*last_token(t_token *tok);
 void				append_token(char *content, t_token **tok, t_tok_data data);
 t_token				*first_token(t_token *tok);
@@ -99,12 +103,14 @@ void manage_and(t_tds *tds, t_data *data);
 void manage_infile(t_tds *tds, t_data *data);
 void manage_outfile(t_tds *tds, t_data *data);
 void manage_heredoc(t_tds *tds, t_data *data);
+void manage_built_in(t_tds *tds, t_data *data);
 
 //built_in
-bool pwd_cmd(void);
-bool unset_cmd(t_data *data);
-bool env_cmd(t_tds *tds, t_data *data);
-bool echo_cmd(t_tds *tds);
+bool is_built_in(t_tds *tds, t_data *data);
+void pwd_cmd(void);
+void unset_cmd(t_data *data);
+void env_cmd(t_data *data);
+void echo_cmd(t_tds *tds);
 bool cd_cmd(t_data *data, t_tds *tds);
 bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);

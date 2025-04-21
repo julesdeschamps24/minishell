@@ -22,7 +22,7 @@ void manage_built_in(t_tds *tds, t_data *data)
 	else if (ft_strcmp(tds->cmd, "echo") == 0)
 		echo_cmd(tds);
 	else if (ft_strcmp(tds->cmd, "env") == 0)
-		env_cmd(tds, data);
+		env_cmd(data);
 	else if (ft_strcmp(tds->cmd, "exit") == 0)
 		exit_cmd(tds, data);
 	else if (ft_strcmp(tds->cmd, "export") == 0)

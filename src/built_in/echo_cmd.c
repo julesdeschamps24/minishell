@@ -27,7 +27,7 @@ static int count_flag(char **arg, int *nb_arg)
     i = 1;
     while(arg[i])
     {
-        if(ft_strlen(arg[i])== 2 && arg[i][0] == "-" && arg[i][1] == "n")
+        if(ft_strlen(arg[i])== 2 && arg[i][0] == '-' && arg[i][1] == 'n')
             nb_flag += 1;
         i++;
     }
@@ -41,9 +41,9 @@ void echo_cmd(t_tds *tds)
     int nb_flag;
     int nb_arg;
     
-    nb_flag = count_flag(tds->arg, nb_arg);
+    nb_flag = count_flag(tds->arg, &nb_arg);
     if(nb_arg == 1) //il y a uniquement "echo"
-        write(1, '\n', 1);
+        write(1, "\n", 1);
     else // echo les args avec et sans flag
         write_str(tds->arg, nb_flag);
 }
