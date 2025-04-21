@@ -22,4 +22,3 @@ int	main(int ac, char **av, char **env)
 //Exec qui fonctionne 
 //Parentheses
 //gerer variable env ''
-//Refaire les buit in et les mettre dans l'exec

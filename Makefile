@@ -10,6 +10,7 @@ PARSING_DIR = parsing/
 EXEC_DIR = exec/
 FREE_DIR = free/
 BUILT_IN_DIR = built_in/
+SIGNAL_DIR = signal/
 OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
@@ -39,6 +40,8 @@ BUILT_IN = cd_cmd.c \
 	export_cmd.c \
 	pwd_cmd.c \
 	unset_cmd.c \
+
+SIGNAL = signal_handler.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
