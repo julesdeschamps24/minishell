@@ -1,18 +1,6 @@
 #include "minishell.h"
 
 
-void print_char_array(char **array) {
-    if (!array) {
-        printf("(null)\n");
-        return;
-    }
-
-    int i = 0;
-    while (array[i]) {
-        printf("[%d]: %s\n", i, array[i]);
-        i++;
-    }
-}
 
 static char *check_data_path(char *cmd, t_data *data, int *no_path)
 {
@@ -123,9 +111,14 @@ void manage_cmd(t_tds *tds, t_data *data)
             dup2(0, tds->fd_w);
             close(0);
         }
-        path = check_path(tds->cmd, data);
-        //TODO Check si path est a null et protect sinon SEGFAULT
-        if(do_access(path, tds->cmd) == 1)    
-            execve(path, tds->arg, data->env);
+        if(!is_built_in(tds, data) == TRUE)
+            manage_built_in(tds, data);
+        else
+        {
+            //TODO Check si path est a null et protect sinon SEGFAULT
+            path = check_path(tds->cmd, data);
+            if(do_access(path, tds->cmd) == 1)
+                execve(path, tds->arg, data->env);
+        }
     }
 }

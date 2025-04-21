@@ -14,6 +14,7 @@ OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
 PARSING = init_env.c \
+	init_data.c \
 	binary_tree.c \
 	free_struct.c \
 	ll_token.c \

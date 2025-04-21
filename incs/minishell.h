@@ -48,6 +48,7 @@ typedef struct s_data
 {
 	char **env;
 	char *path;
+	char **built_in_name;
 	int exit_code;
 	char *old_pdw;
 	char *pwd;
@@ -57,6 +58,7 @@ typedef struct s_data
 }					t_data;
 
 typedef void (*manager_func)(t_tds *, t_data *);
+typedef void (*manager_built_in)(t_tds *, t_data *);
 
 int					prompt_display(t_data *data);
 
@@ -68,6 +70,7 @@ void				free_tok(t_token *tok);
 
 // utils
 int 				init_env(t_data *data, char **env);
+bool init_data(t_data *data);
 t_token				*last_token(t_token *tok);
 void				append_token(char *content, t_token **tok, t_tok_data data);
 t_token				*first_token(t_token *tok);
@@ -104,5 +107,6 @@ bool env_cmd(t_tds *tds, t_data *data);
 bool echo_cmd(t_tds *tds);
 bool cd_cmd(t_data *data, t_tds *tds);
 bool export_cmd(t_tds *tds, t_data *data);
+bool exit_cmd(t_tds *tds, t_data *data);
 
 #endif

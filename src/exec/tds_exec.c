@@ -6,32 +6,11 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 17:56:10 by Code              #+#    #+#             */
-/*   Updated: 2025/04/18 04:40:17 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/20 17:20:23 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void treeprint(t_tds *root, int level)
-{
-        static char *greg[7]= {
-                "IS_CMD",
-	"|",
-	"||",
-	"&&",
-	"<<",
-	"<",
-	">" 
-        };
-        if (root == NULL)
-                return;
-        for (int i = 0; i < level; i++)
-                printf(i == level - 1 ? "|-" : "  ");
-        printf("type = %s\n", greg[root->cat]);
-        treeprint(root->left_root, level + 1);
-        treeprint(root->right_root, level + 1);
-}
-
 
 int tds_exec(t_tds *tds, t_data *data) 
 {
