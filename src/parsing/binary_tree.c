@@ -23,16 +23,14 @@ static void	expand_var(char **content, t_data *data)
 	size = ft_strlen(&(*content)[1]) - env_size + 1;
 	if (data->is_env == true)
 	{
-		// f_size =
 		while (data->env[i] != NULL)
 		{
 			if (ft_strncmp((&(*content)[1]), data->env[i], env_size - 1) == 0
 				&& data->env[i][env_size - 1] == '=')
 			{
 				f_size = (ft_strlen(data->env[i]) - env_size);
-				printf("%d\n", f_size);
 				tmp = malloc(sizeof(char) * f_size + size + 1);
-				tmp = ft_strdup(&data->env[i][env_size]);
+				ft_strlcpy(tmp, &data->env[i][env_size], f_size + 1);
 				while ((*content)[env_size] != '\0')
 				{
 					tmp[f_size] = (*content)[env_size];
@@ -343,8 +341,8 @@ void	tree_setup(t_token *args, t_data *data)
 	head = new_tds();
 	create_tds(head, args, NULL);
 	// printf("%s\n", head->left_root->right_root->cmd);
+	// data->tds = head;
 	print_tds(head);
-	data->tds = head;
 	// tds_exec(head, data);
 	// manage_cmd(head, data);
 }
