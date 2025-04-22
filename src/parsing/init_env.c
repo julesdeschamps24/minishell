@@ -1,4 +1,6 @@
+#include "error.h"
 #include "minishell.h"
+#include <stdlib.h>
 
 
 
@@ -42,16 +44,18 @@ int init_env(t_data *data, char **env)
         return(1);
     }
     i=0;
-    data->env = malloc(sizeof(char *) * ft_size_env(env));
+    data->env = malloc(sizeof(char *) * (ft_size_env(env) + 1));
     if (!data->env)
-        return(0);
+		return (err_msg(MEM_ALLOC_MSG, data, 1, 1));
     while(env[i])
     {
         data->env[i] = ft_strdup(env[i]);
+		if(!data->env[i])
+			return (err_msg(MEM_ALLOC_MSG, data, 1, 2));
         i++;
     }
 	data->env[i] = NULL;
     init_path(data);
     data->is_env = TRUE;
-    return(1);
+    return(0);
 }

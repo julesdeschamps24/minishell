@@ -17,7 +17,6 @@ LIBFT = $(LIBFT_DIR)libft.a
 PARSING = init_env.c \
 	init_data.c \
 	binary_tree.c \
-	free_struct.c \
 	ll_token.c \
 	parsing_error.c \
 	parsing_utils.c \
@@ -51,6 +50,7 @@ SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 OBJ = main.o \
 	$(PARSING:.c=.o) \
 	$(EXEC:.c=.o) \
+	$(FREE:.c=.o) \
 	$(BUILT_IN:.c=.o) \
 
 
@@ -68,6 +68,9 @@ $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)

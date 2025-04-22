@@ -83,6 +83,7 @@ t_type				define_type(char c);
 int					check_unclosed(t_token *tok, int valid);
 int 				error_msg(t_token *tok, t_data *data);
 int					check_first_tok(t_token *tok, int valid);
+int err_msg(char *msg, void *ptr, int floor, int under_floor);
 int					assign_sub(t_token *tok, int valid);
 void 				tree_setup(t_token *args, t_data *data);
 int init_tds(t_data *data, t_token *tok);
@@ -114,5 +115,8 @@ void echo_cmd(t_tds *tds);
 bool cd_cmd(t_data *data, t_tds *tds);
 bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);
+
+//free
+void end_data(t_data *data);
 
 #endif
