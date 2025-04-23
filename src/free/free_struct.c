@@ -19,17 +19,3 @@ void	free_tok(t_token *tok)
 		tok = tmp;
 	}
 }
-
-void end_data(t_data *data)
-{
-	int i;
-
-	i = 0;
-	while(data->env[i] != NULL)
-	{
-		free(data->env[i]);
-		i++;
-	}
-	free(data->env);
-	free(data);
-}

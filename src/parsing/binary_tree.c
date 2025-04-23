@@ -118,7 +118,7 @@ static t_token	*add_cmd(t_tds *new, t_token *args)
 			break ;
 		args = args->prev;
 	}
-	new->arg = malloc(sizeof(char *) * i + 1);
+	new->arg = malloc(sizeof(char *) * (i + 1));
 	if (!new->arg)
 	{
 		write(2, "ERROR TO MANAGE\n", 16);
@@ -341,8 +341,8 @@ void	tree_setup(t_token *args, t_data *data)
 	head = new_tds();
 	create_tds(head, args, NULL);
 	// printf("%s\n", head->left_root->right_root->cmd);
-	// data->tds = head;
-	print_tds(head);
+	data->tds = head;
+	// print_tds(head);
 	// tds_exec(head, data);
 	// manage_cmd(head, data);
 }
