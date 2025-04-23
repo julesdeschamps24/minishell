@@ -111,7 +111,7 @@ void manage_cmd(t_tds *tds, t_data *data)
             dup2(0, tds->fd_w);
             close(0);
         }
-        if(!is_built_in(tds, data) == TRUE)
+        if(is_built_in(tds, data) == TRUE)
             manage_built_in(tds, data);
         else
         {
