@@ -3,19 +3,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	free_tok(t_token *tok)
+void	free_token(t_token *token)
 {
 	t_token	*tmp;
 
-	if (tok != NULL)
-		tok = tok->head;
-	tmp = tok;
+	if (token != NULL)
+		token = token->head;
+	tmp = token;
 	while (tmp != NULL)
 	{
-		tmp = tok->next;
-		if (tok->content != NULL)
-			free(tok->content);
-		free(tok);
-		tok = tmp;
+		tmp = token->next;
+		if (token->content != NULL)
+			free(token->content);
+		free(token);
+		token = tmp;
 	}
 }

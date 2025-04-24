@@ -1,6 +1,7 @@
 #include "error.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 t_token	*last_token(t_token *tok)
@@ -23,7 +24,6 @@ t_token	*first_token(t_token *tok)
 	return (it);
 }
 
-
 static t_token	*new_token(char *content, t_tok_data data, t_token *head)
 {
 	t_token	*new;
@@ -40,14 +40,14 @@ static t_token	*new_token(char *content, t_tok_data data, t_token *head)
 	new->priority = -1;
 	new->next = NULL;
 	new->prev = NULL;
-	if(head == NULL)
+	if (head == NULL)
 		new->head = new;
 	else
 		new->head = head;
 	return (new);
 }
 
-void	append_token(char *content, t_token **tok, t_tok_data data)
+int	append_token(char *content, t_token **tok, t_tok_data data)
 {
 	t_token	*new;
 	t_token	*it;
@@ -56,21 +56,16 @@ void	append_token(char *content, t_token **tok, t_tok_data data)
 	{
 		*tok = new_token(content, data, NULL);
 		if (!(*tok))
-		{
-			free(content);
-			exit_msg(MEM_ALLOC_MSG, NULL, 0, 0);
-		}
+			return (1);
 	}
 	else
 	{
 		it = last_token(*tok);
 		new = new_token(content, data, (*tok)->head);
 		if (!new)
-		{
-			free(content);
-			exit_msg(MEM_ALLOC_MSG, (&(**tok)), 1, 1);
-		}
+			return (err_msg(NULL, it->head, 3, 1));
 		it->next = new;
 		new->prev = it;
 	}
+	return (0);
 }

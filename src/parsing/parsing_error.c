@@ -97,6 +97,9 @@ int	error_msg(t_token *tok, t_data *data)
 	int	valid;
 
 	valid = 0;
+	if (tok == NULL)
+		return (1);
+	tok = tok->head;
 	if (tok != NULL)
 		valid = check_first_tok(tok, valid);
 	while (tok != NULL && valid == 0)

@@ -14,8 +14,6 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 
 	first = 0;
 	last = 0;
-	if (data.state != PARENTHESES)
-		return (data);
 	data.type = PAR;
 	while (prompt[**i])
 	{
@@ -38,19 +36,23 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 	return (data);
 }
 
-
+static void	init_token_data(t_tok_data *data, int i, char c)
+{
+	(*data).len = 0;
+	(*data).start = (i);
+	(*data).close = false;
+	(*data).type = define_type(c);
+	(*data).state = define_state(c, 1);
+}
 
 static t_tok_data	token_data(char *prompt, int *i)
 {
 	t_tok_data	data;
 	t_type		now_type;
 
-	data.len = 0;
-	data.start = (*i);
-	data.close = false;
-	data.type = define_type(prompt[*i]);
-	data.state = define_state(prompt[*i], 1);
-	data = manage_par(prompt, &i, data);
+	init_token_data(&data, *i, prompt[*i]);
+	if (data.state == PARENTHESES)
+		data = manage_par(prompt, &i, data);
 	while (prompt[*i] && data.type != PAR)
 	{
 		(*i)++;
@@ -89,24 +91,12 @@ int	parsing(char *prompt, t_data *tree)
 		data = token_data(prompt, &i);
 		str = ft_substr(prompt, data.start, data.len);
 		if (!str)
-			exit_msg(MEM_ALLOC_MSG, &tok, 0, 0);
-		append_token(str, &tok, data);
-		if (!tok)
-			free(str);
+			return (err_msg(MEM_ALLOC_MSG, NULL, 0, 0));
+		if (append_token(str, &tok, data) == 1)
+			return (err_msg(MEM_ALLOC_MSG, str, 2, 0));
 		tok = last_token(tok);
 	}
-	if(tok != NULL)
-	{
-		if(error_msg(tok->head, tree) == 0)
-			tree_setup(tok->head, tree);
-		else
-			write(2, "ERROR (RM THIS MSG)\n", 20);
-	}
-
-		// add_fd(tok);
-		// exec();
-	// tree_setup(tok->head, tree);
-	// free_tok(tok);
+	if (error_msg(tok, tree) == 0)
+		tree_setup(tok->head, tree);
 	return (0);
-	// print_tok(tok->head);
 }

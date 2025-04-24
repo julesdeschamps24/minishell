@@ -72,11 +72,11 @@ int				parsing(char *prompt, t_data *data);
 
 // free
 void				exit_msg(char *msg, void *ptr, int floor, int under_floor);
-void				free_tok(t_token *tok);
+void				free_token(t_token *tok);
 
 // utils
 t_token				*last_token(t_token *tok);
-void				append_token(char *content, t_token **tok, t_tok_data data);
+int				append_token(char *content, t_token **tok, t_tok_data data);
 t_token				*first_token(t_token *tok);
 t_state				define_state(char c, int state);
 t_type				define_type(char c);
@@ -117,6 +117,6 @@ bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);
 
 //free
-void end_data(t_data *data);
+void	free_data(t_data *data, int floor);
 
 #endif
