@@ -1,7 +1,5 @@
 #include "minishell.h"
 
-
-
 static char *check_data_path(char *cmd, t_data *data, int *no_path)
 {
     char **part_path;
@@ -41,9 +39,7 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
     (*no_path) = 1;
     return(NULL);
 }
-//no_path = 1 ->Chemin trouvé et pas de probleme
-//no_path = 0 -> Pas trouvé le chemin mais pas de probleme
-//no_path = -1 probleme
+
 
 static char *check_path(char *cmd, t_data *data)
 {
@@ -103,13 +99,13 @@ void manage_cmd(t_tds *tds, t_data *data)
     {
         if(tds->fd_r != -2)
         {
-            dup2(1, tds->fd_r);
-            close(1);
+            dup2(tds->fd_r, STDIN_FILENO);
+            close(tds->fd_r);
         }
         if(tds->fd_w != -2)
         {
-            dup2(0, tds->fd_w);
-            close(0);
+            dup2(tds->fd_w, STDOUT_FILENO);
+            close(tds->fd_w);
         }
         if(is_built_in(tds, data) == TRUE)
             manage_built_in(tds, data);
