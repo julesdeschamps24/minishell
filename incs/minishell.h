@@ -13,6 +13,7 @@
 # include <unistd.h>
 # include <linux/limits.h>
 # include <sys/wait.h>
+#include <sys/types.h>
 
 # define TRUE 1
 # define FALSE 0
@@ -38,6 +39,7 @@ typedef struct s_tds
 	int fd_r;
 	char *fd_rr;
 	char *fd_ww;
+	pid_t pid;
 	int fd_w;
 	t_cat	cat;
 	struct s_tds *right_root;
@@ -87,6 +89,7 @@ int					assign_sub(t_token *tok, int valid);
 void 				tree_setup(t_token *args, t_data *data);
 int init_tds(t_data *data, t_token *tok);
 // void printTree(t_token *root, int level);
+void ft_wait_pid(t_tds* tds);
 t_token 			*built_tree(t_token *head, t_token *tail);
 t_token 			*duplicate_operat(t_token *oper);
 t_token 			*lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
@@ -114,5 +117,7 @@ void echo_cmd(t_tds *tds);
 bool cd_cmd(t_data *data, t_tds *tds);
 bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);
+
+void debug(t_tds* tds, t_data *data);
 
 #endif

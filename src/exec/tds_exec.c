@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 17:56:10 by Code              #+#    #+#             */
-/*   Updated: 2025/04/20 17:20:23 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/24 05:51:58 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,7 @@ int tds_exec(t_tds *tds, t_data *data)
         };
         // treeprint(tds, 0);
         managers[tds->cat](tds, data);
+        debug(tds, data);
+        ft_wait_pid(tds);
         return(0);
 } 

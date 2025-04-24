@@ -184,6 +184,7 @@ static t_tds	*new_tds(void)
 	new->arg = NULL;
 	new->cmd = NULL;
 	new->fd_r = -2;
+	new->pid = 0;
 	new->fd_rr = NULL;
 	new->fd_w = -2;
 	new->fd_ww = NULL;

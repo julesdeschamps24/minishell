@@ -11,6 +11,7 @@ int	prompt_display(t_data *data)
 		if(!prompt)
 			break;
 		parsing(prompt, data);
+		debug(data->tds, data);
 		tds_exec(data->tds, data);
 		add_history(prompt);
 		free(prompt);

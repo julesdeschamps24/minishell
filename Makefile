@@ -29,6 +29,7 @@ EXEC = tds_exec.c \
 	manage_op.c \
 	manage_cmd.c \
 	manage_built_in.c \
+	ft_wait_pid.c \
 
 FREE = exit_free.c \
 	free_struct.c \
@@ -40,6 +41,7 @@ BUILT_IN = cd_cmd.c \
 	export_cmd.c \
 	pwd_cmd.c \
 	unset_cmd.c \
+	debug.c \
 
 SIGNAL = signal_handler.c \
 

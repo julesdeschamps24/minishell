@@ -95,6 +95,7 @@ void manage_cmd(t_tds *tds, t_data *data)
     pid = fork();
     if(pid == -1)
         exit(-1);
+    tds->pid = pid;
     if(pid == 0)
     {
         if(tds->fd_r != -2)
