@@ -6,6 +6,7 @@ int	prompt_display(t_data *data)
 
 	while(1)
 	{
+		usleep(8000);
 		prompt = readline("[minishell] > ");
 		if(!prompt)
 			break;
