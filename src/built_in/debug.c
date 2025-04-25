@@ -20,6 +20,7 @@ static void treeprint(t_tds *root, int level)
         printf("Fd_r = %d\n", root->fd_r);
         printf("Fd_w = %d\n", root->fd_w);
         printf("pid process : %d\n", root->pid);
+        printf("-----------------------------------------------\n");
         treeprint(root->left_root, level + 1);
         treeprint(root->right_root, level + 1);
 }

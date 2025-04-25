@@ -18,7 +18,9 @@ bool	is_built_in(t_tds *tds, t_data *data)
 void manage_built_in(t_tds *tds, t_data *data)
 {
 	if (ft_strcmp(tds->cmd, "cd") == 0)
+	{
 		cd_cmd(data, tds);
+	}
 	else if (ft_strcmp(tds->cmd, "echo") == 0)
 		echo_cmd(tds);
 	else if (ft_strcmp(tds->cmd, "env") == 0)

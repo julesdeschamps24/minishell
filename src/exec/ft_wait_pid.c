@@ -1,10 +1,12 @@
 #include "minishell.h"
 
-void ft_wait_pid(t_tds* tds)
+void ft_wait_pid(t_tds* tds, t_data *data)
 {
     if(tds == NULL)
         return;
-    // waitpid(tds->pid, 0, 0);
-    ft_wait_pid(tds->left_root);
-    ft_wait_pid(tds->right_root);
+
+    ft_wait_pid(tds->right_root, data);
+    ft_wait_pid(tds->left_root, data);
+    if(tds->pid != 0)
+        waitpid(tds->pid, 0, 0);
 }

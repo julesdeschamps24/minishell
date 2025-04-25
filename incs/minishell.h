@@ -52,7 +52,7 @@ typedef struct s_data
 	char *path;
 	char **built_in_name;
 	int exit_code;
-	char *old_pdw;
+	char *old_pwd;
 	char *pwd;
 	bool is_error_exec;
 	bool is_env;
@@ -89,7 +89,7 @@ int					assign_sub(t_token *tok, int valid);
 void 				tree_setup(t_token *args, t_data *data);
 int init_tds(t_data *data, t_token *tok);
 // void printTree(t_token *root, int level);
-void ft_wait_pid(t_tds* tds);
+void ft_wait_pid(t_tds* tds, t_data *data);
 t_token 			*built_tree(t_token *head, t_token *tail);
 t_token 			*duplicate_operat(t_token *oper);
 t_token 			*lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
@@ -119,5 +119,6 @@ bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);
 
 void debug(t_tds* tds, t_data *data);
+void ft_wait_pid(t_tds* tds, t_data *data);
 
 #endif
