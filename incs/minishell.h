@@ -85,7 +85,7 @@ int 				error_msg(t_token *tok, t_data *data);
 int					check_first_tok(t_token *tok, int valid);
 int err_msg(char *msg, void *ptr, int floor, int under_floor);
 int					assign_sub(t_token *tok, int valid);
-void 				tree_setup(t_token *args, t_data *data);
+int 				tree_setup(t_token *args, t_data *data);
 int init_tds(t_data *data, t_token *tok);
 // void printTree(t_token *root, int level);
 t_token 			*built_tree(t_token *head, t_token *tail);
@@ -118,5 +118,12 @@ bool exit_cmd(t_tds *tds, t_data *data);
 
 //free
 void	free_data(t_data *data, int floor);
+
+//ll_tds
+t_tds	*new_tds(void);
+void	create_tds(t_tds *tds, t_token *start, t_token *end);
+t_token	*add_cmd(t_tds *new, t_token *args);
+t_token	*add_operator(t_tds *new, t_token *args, t_cat op);
+t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub);
 
 #endif
