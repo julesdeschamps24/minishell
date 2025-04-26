@@ -42,7 +42,7 @@ static int	catch_env(t_data *data, char ***content, int env_size, int size)
 		}
 		i++;
 	}
-	return (1);
+	return (2);
 }
 
 static int	expand_var(char **content, t_data *data)
@@ -143,8 +143,15 @@ int	tree_setup(t_token *args, t_data *data)
 		args = args->next;
 	}
 	head = new_tds();
+	if(!head)
+		return (err_msg(MEM_ALLOC_MSG, data, 3, 0));
 	create_tds(head, args, NULL);
+	// if(create_tds(head, args, NULL) == 1)
+	// {
+		// free_token(args);
+		// return (err_msg(MEM_ALLOC_MSG, head, 4, 0));
+	// }
 	data->tds = head;
-	print_tds(head);
+	// print_tds(head);
 	return (0);
 }
