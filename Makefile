@@ -17,7 +17,6 @@ LIBFT = $(LIBFT_DIR)libft.a
 PARSING = init_env.c \
 	init_data.c \
 	binary_tree.c \
-	free_struct.c \
 	ll_token.c \
 	parsing_error.c \
 	parsing_utils.c \
@@ -43,18 +42,20 @@ BUILT_IN = cd_cmd.c \
 	unset_cmd.c \
 	debug.c \
 
-SIGNAL = signal_handler.c \
+SIGNAL = signal.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
 	$(addprefix $(FREE_DIR), $(FREE)) \
 	$(addprefix $(BUILT_IN_DIR), $(BUILT_IN)) \
+	$(addprefix $(SIGNAL_DIR), $(SIGNAL)) \
 
 OBJ = main.o \
 	$(PARSING:.c=.o) \
 	$(EXEC:.c=.o) \
 	$(BUILT_IN:.c=.o) \
-
+	$(FREE:.c=.o) \
+	$(SIGNAL:.c=.o) \
 
 SRCS += src/main.c \
 	$(addprefix $(SRC_DIR), $(SRC)) 
@@ -77,6 +78,13 @@ $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(SIGNAL_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
 
 $(OBJ_DIR):
 	mkdir -p obj
