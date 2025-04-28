@@ -17,6 +17,8 @@ bool	is_built_in(t_tds *tds, t_data *data)
 
 void manage_built_in(t_tds *tds, t_data *data)
 {
+	if(tds->fd_w != -2 || tds->fd_r != -2) 
+		close(STDIN_FILENO);
 	if (ft_strcmp(tds->cmd, "cd") == 0)
 		cd_cmd(data, tds);
 	else if (ft_strcmp(tds->cmd, "echo") == 0)

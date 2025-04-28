@@ -12,7 +12,8 @@ void manage_pipe(t_tds *tds, t_data *data)
     tds_exec(tds->left_root, data);
     tds->right_root->fd_r = fd[0];
     tds_exec(tds->right_root, data);
-    //Close les pipes
+    close(fd[0]);
+    close(fd[1]);
 }
 void manage_or(t_tds *tds, t_data *data)
 {

@@ -1,5 +1,18 @@
 #include "minishell.h"
 
+void free_array(char **part_path)
+{
+    int i;
+
+    i = 0;
+    while(part_path[i])
+    {
+        free(part_path[i]);
+        i++;
+    }
+    free(part_path);
+}
+
 static char *check_data_path(char *cmd, t_data *data, int *no_path)
 {
     char **part_path;
@@ -29,7 +42,7 @@ static char *check_data_path(char *cmd, t_data *data, int *no_path)
         }
         if(access(path, X_OK) == 0)
         {
-            // free_array(part_path);
+            free_array(part_path);
             (*no_path) = 0;
             return(path);
         }
@@ -50,9 +63,9 @@ static char *check_path(char *cmd, t_data *data)
 
     i = 0;
     no_path = 0;
-    if(ft_strchr(cmd, (int)'/') != NULL) //CHECK SI LE CHEMIN EST AVEC LA COMMANDE 
+    if(ft_strchr(cmd, (int)'/') != NULL)
         return(cmd);
-    if(data->path != NULL) //CHECK AVEC LE PATH_ENV
+    if(data->path != NULL)
     {
         path = check_data_path(cmd, data, &no_path);
         if(no_path == -1)
@@ -62,7 +75,7 @@ static char *check_path(char *cmd, t_data *data)
         if(no_path == 0)
             return(path);
     }
-    if(!getcwd(pwd, PATH_MAX)) //CHECK DANS LE REPERTOIRE COMMUN
+    if(!getcwd(pwd, PATH_MAX))
         return(NULL); 
     cmd = ft_strjoin(cmd, "/");
     if(!cmd)
@@ -77,7 +90,8 @@ static int do_access(char *path, char *cmd)
 {
     if(!path)
     {
-        printf("%s: No such file or directory", cmd);
+        printf("%s: No such file or directory\n", cmd);
+        close(STDIN_FILENO);
         return(0);
     }
     if(access(path, X_OK) == 0)

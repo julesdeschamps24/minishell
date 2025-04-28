@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 17:56:10 by Code              #+#    #+#             */
-/*   Updated: 2025/04/25 04:44:51 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/04/26 05:46:40 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int tds_exec(t_tds *tds, t_data *data) 
 {
-        static manager_func managers[6]= {
+        const manager_func managers[6]= {
                 manage_cmd,
                 manage_pipe,
                 manage_or,

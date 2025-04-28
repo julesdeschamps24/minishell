@@ -30,12 +30,18 @@ static int ft_size_env(char **env)
     return(i);
 }
 
+
+
+
 //Initialise les variables env et le bool
 int init_env(t_data *data, char **env)
 {
     int i;
 
-    if(!env)
+    i = 0;
+    while(env[i])
+        i++;
+    if(i == 0)
     {
         data->env = NULL;
         data->is_env = FALSE;
