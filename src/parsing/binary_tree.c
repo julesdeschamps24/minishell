@@ -153,5 +153,6 @@ int	tree_setup(t_token *args, t_data *data)
 	// }
 	data->tds = head;
 	print_tds(head);
+	printf("ERROR\n");
 	return (0);
 }

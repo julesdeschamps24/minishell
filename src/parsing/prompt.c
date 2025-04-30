@@ -1,4 +1,5 @@
 #include "minishell.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 // void free_tds(t_tds *tds)

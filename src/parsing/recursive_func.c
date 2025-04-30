@@ -13,7 +13,11 @@ void	tds_for_operator(t_tds *tds, t_token *start, t_token *begin, t_cat type)
 	t_tds	*new_right;
 
 	new_left = new_tds();
+	if(new_left == NULL)
+		return;
 	new_right = new_tds();
+	if(new_right == NULL)
+		return;
 	start = add_operator(tds, start, type);
 	tds->left_root = new_left;
 	tds->right_root = new_right;
@@ -81,6 +85,14 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end)
 				{
 					tds->right_root = new_right;
 					create_tds(new_right, begin, start->next);
+				}
+				else if(start->next->next != NULL)
+				{
+					if (start->next->next->transformed == false)
+					{
+						tds->left_root = new_left;
+						create_tds(new_left, begin, start->next);
+					}
 				}
 			}
 			is_pass = true;
