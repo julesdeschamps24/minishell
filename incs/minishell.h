@@ -13,13 +13,11 @@
 # include <unistd.h>
 # include <linux/limits.h>
 # include <sys/wait.h>
+#include <sys/stat.h> 
 # include <sys/types.h>
 # include <signal.h>
 
-
-# define TRUE 1
-# define FALSE 0
-
+extern int status_signal;
 
 typedef enum s_cat
 {
@@ -39,6 +37,7 @@ typedef struct s_tds
 	char *cmd;
 	char **arg;
 	int fd_r;
+	bool in_redir;
 	char *fd_rr;
 	char *fd_ww;
 	pid_t pid;
@@ -120,7 +119,6 @@ bool cd_cmd(t_data *data, t_tds *tds);
 bool export_cmd(t_tds *tds, t_data *data);
 bool exit_cmd(t_tds *tds, t_data *data);
 
-void debug(t_tds* tds, t_data *data);
 void ft_wait_pid(t_tds* tds, t_data *data);
 
 void signal_init(t_data *data);

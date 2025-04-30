@@ -3,8 +3,8 @@
 //unset le PATH et donc env
 void unset_cmd(t_data *data)
 {
-    if(data->is_env == FALSE)
+    if(data->is_env == false)
         return;
     else
-        data->is_env = FALSE;
+        data->is_env = false;
 }

@@ -1,7 +1,5 @@
 #include "minishell.h"
 
-//Prend le dir actuel, update le old et l'actuel pwd
-	//FALSE = Erreur TRUE = Success
 bool cd_cmd(t_data *data, t_tds *tds)
 {
 	int dir;

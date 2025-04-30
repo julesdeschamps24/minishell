@@ -30,27 +30,28 @@ void	manage_and(t_tds *tds, t_data *data)
 		return ;
 	tds_exec(tds->right_root, data);
 }
-
+//<
 void	manage_infile(t_tds *tds, t_data *data)
 {
 	tds->left_root->fd_r = -2;
-	tds->left_root->fd_rr = tds->cmd;
+	tds->left_root->fd_rr = ft_strdup(tds->cmd);
 	if (tds->fd_w == -2)
 	{
 		tds->left_root->fd_w = tds->fd_w;
-		tds->left_root->fd_ww = tds->fd_ww;
+		if(tds->fd_ww)
+			tds->left_root->fd_ww = ft_strdup(tds->fd_ww);
 	}
 	tds_exec(tds->left_root, data);
 }
-
+//>
 void	manage_outfile(t_tds *tds, t_data *data)
 {
 	tds->left_root->fd_w = -2;
-	tds->left_root->fd_ww = tds->cmd;
-	if (tds->fd_r == -2)
+	tds->left_root->fd_ww = ft_strdup(tds->cmd);
+	if (tds->fd_r != -2)
 	{
 		tds->left_root->fd_r = tds->fd_r;
-		tds->left_root->fd_rr = tds->fd_rr;
+		tds->left_root->fd_rr =  ft_strdup(tds->fd_rr);
 	}
 	tds_exec(tds->left_root, data);
 }

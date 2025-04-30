@@ -16,7 +16,6 @@ static void write_str(char **arg)
 static void write_flag_str(char **arg)
 {
     int i;
-    int j;
 
     i = 1;
     while(arg[i])

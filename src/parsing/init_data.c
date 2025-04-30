@@ -5,12 +5,12 @@ static bool init_built_in(t_data *data)
 {
     data->built_in_name = ft_split("cd/echo/env/exit/export/unset", '/');
     if(data->built_in_name == NULL)
-        return(FALSE);
-    return(TRUE);
+        return(false);
+    return(true);
 }
 bool init_data(t_data *data)
 {
-    if(init_built_in(data) == FALSE)
-        return(FALSE);
-    return(TRUE);
+    if(init_built_in(data) == false)
+        return(false);
+    return(true);
 }

@@ -187,6 +187,7 @@ static t_tds	*new_tds(void)
 	new->pid = 0;
 	new->fd_rr = NULL;
 	new->fd_w = -2;
+	new->in_redir = false;
 	new->fd_ww = NULL;
 	new->left_root = NULL;
 	new->right_root = NULL;

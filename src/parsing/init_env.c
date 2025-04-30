@@ -44,7 +44,7 @@ int init_env(t_data *data, char **env)
     if(i == 0)
     {
         data->env = NULL;
-        data->is_env = FALSE;
+        data->is_env = false;
         return(1);
     }
     i=0;
@@ -58,6 +58,6 @@ int init_env(t_data *data, char **env)
     }
 	data->env[i] = NULL;
     init_path(data);
-    data->is_env = TRUE;
+    data->is_env = true;
     return(1);
 }

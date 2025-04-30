@@ -1,7 +1,5 @@
 #include "./minishell.h"
 
-//Insert str dans le char** env si elle n'y est pas deja
-    //FALSE = Erreur  TRUE = Success
 bool insert_str(t_data *data, char *str)
 {
     int i;
@@ -12,45 +10,41 @@ bool insert_str(t_data *data, char *str)
         i++;
     temp = malloc(sizeof(char *) * i+1);
     if(!temp)
-        return(FALSE);
+        return(false);
     i = 0;
     while(data->env[i])
     {
         temp[i] = ft_strdup(data->env[i]);
         if(temp[i] == NULL)
-            return(FALSE);
+            return(false);
         i++;
     }
     temp[i+1] = ft_strdup(str);
     if(temp[i+1] == NULL)
-        return(FALSE);
-    return(TRUE);
+        return(false);
+    return(true);
 }
 
-//Check si la string est ok
-    //FALSE = invalid format TRUE = valid format
 bool check_str(char *str, int *nb_equal)
 {
     int i;
 
     i = 0;
     if((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_')
-        return(FALSE);
+        return(false);
     i++;
     while(str[i])
     {
         if(str[i] == '=')
             (*nb_equal)++;
-        //Erreur si le carac est pas une lettre, pas un chiffre, Pas un egal et pas un underscore
         if((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_' && (str[i] < '0' || str[i] > '9') && str[i] != '=')
-            return(FALSE);
+            return(false);
         i++;
     }
-    return(TRUE);
+    return(true);
 }
 
-//Remplace la variable pour sa nouvelle valeur
-    //FALSE = Erreur TRUE = Success
+
 bool replace_str(t_data *data, char *str)
 {   
     int i;
@@ -71,11 +65,9 @@ bool replace_str(t_data *data, char *str)
         }  
     j++;
     }
-    return(TRUE);
+    return(true);
 }
 
-//Check si la variable existe deja
-    //FALSE = existe pas deja TRUE = existe deja 
 bool is_already_in(char **env, char *str)
 {
     int i;
@@ -88,14 +80,12 @@ bool is_already_in(char **env, char *str)
     while(env[j])
     {
         if(!ft_strncmp(str, env[j], i) && env[j][i] == '=')
-            return(TRUE);
+            return(true);
         j++;
     }
-    return(FALSE);
+    return(false);
 }
 
-//Fait l'export pour une seul string
-    //FALSE = Erreur TRUE = Success
 bool do_export(char *str, t_data *data)
 {
     int nb_equal;
@@ -105,28 +95,26 @@ bool do_export(char *str, t_data *data)
     {
         printf("export: \'%s\': not a valid identifier\n", str);
         data->exit_code = 1;
-        return(TRUE);
+        return(true);
     }
     
-    if(str && data->is_env == TRUE && nb_equal != 0)
+    if(str && data->is_env == true && nb_equal != 0)
     {
         if(!is_already_in(data->env, str))
         {
-            if(insert_str(data, str) == FALSE)
-                return(FALSE);
+            if(insert_str(data, str) == false)
+                return(false);
         }
         else
         {
-            if(replace_str(data, str)== FALSE)
-                return(FALSE);
+            if(replace_str(data, str)== false)
+                return(false);
         }
     }
     data->exit_code = 0;
-    return(TRUE);
+    return(true);
 }
 
-//Separe les differentes str pour les export un a la fois
-    //FALSE = Erreur TRUE = Success
 bool export_cmd(t_tds *tds, t_data *data)
 {
     int i;
@@ -134,10 +122,10 @@ bool export_cmd(t_tds *tds, t_data *data)
     i = 1;
     while(tds->arg[i])
     {
-        if(do_export(tds->arg[i], data) == FALSE)
-            return(FALSE);
+        if(do_export(tds->arg[i], data) == false)
+            return(false);
         i++;
     }
-    return(TRUE);
+    return(true);
 }
 
