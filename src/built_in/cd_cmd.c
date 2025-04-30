@@ -7,20 +7,25 @@ bool cd_cmd(t_data *data, t_tds *tds)
 	int dir;
 	char path[PATH_MAX];
 
-	getcwd(data->old_pdw, PATH_MAX);
-	if(data->old_pdw == NULL)
-		return(FALSE);
+	if(getcwd(path, PATH_MAX) == NULL)
+		return(false);
+	data->old_pwd = ft_strdup(path);
+	if(data->old_pwd == NULL)
+		return(false);
 	dir = chdir(tds->arg[1]);
 	if(dir == -1)
+	{
 		data->exit_code = 1;
+		return(false);
+	}
 	else if(dir == 0)
 	{
 		data->exit_code = 0;
 		if(getcwd(path, PATH_MAX) == NULL)
-			return(FALSE);
+			return(false);
 		data->pwd = ft_strdup(path);
 		if(data->pwd == NULL)
-			return(FALSE);
+			return(false);
 	}
-	return(TRUE);
+	return(true);
 }

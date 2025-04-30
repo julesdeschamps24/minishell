@@ -98,7 +98,7 @@ static int	priority(t_token *args, t_data *data)
 			&& args->content[1] != '?')
 			return (expand_var(&args->content, data) == 1);
 	}
-	return (0);
+	return(0);
 }
 
 void	print_tds(t_tds *tds)

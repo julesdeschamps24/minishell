@@ -22,13 +22,13 @@ PARSING = init_env.c \
 	parsing_utils.c \
 	parsing.c \
 	prompt.c \
-	ll_tds.c \
-	recursive_func.c \
+	# tds.c \
 
 EXEC = tds_exec.c \
 	manage_op.c \
 	manage_cmd.c \
 	manage_built_in.c \
+	ft_wait_pid.c \
 
 FREE = exit_free.c \
 	free_struct.c \
@@ -40,20 +40,22 @@ BUILT_IN = cd_cmd.c \
 	export_cmd.c \
 	pwd_cmd.c \
 	unset_cmd.c \
+	debug.c \
 
-SIGNAL = signal_handler.c \
+SIGNAL = signal.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
 	$(addprefix $(FREE_DIR), $(FREE)) \
 	$(addprefix $(BUILT_IN_DIR), $(BUILT_IN)) \
+	$(addprefix $(SIGNAL_DIR), $(SIGNAL)) \
 
 OBJ = main.o \
 	$(PARSING:.c=.o) \
 	$(EXEC:.c=.o) \
-	$(FREE:.c=.o) \
 	$(BUILT_IN:.c=.o) \
-
+	$(FREE:.c=.o) \
+	$(SIGNAL:.c=.o) \
 
 SRCS += src/main.c \
 	$(addprefix $(SRC_DIR), $(SRC)) 
@@ -71,14 +73,18 @@ $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
 
-$(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) $< -c -o $@
-
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(SIGNAL_DIR)%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $< -c -o $@
+
 
 $(OBJ_DIR):
 	mkdir -p obj

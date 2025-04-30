@@ -13,6 +13,9 @@
 # include <unistd.h>
 # include <linux/limits.h>
 # include <sys/wait.h>
+# include <sys/types.h>
+# include <signal.h>
+
 
 # define TRUE 1
 # define FALSE 0
@@ -38,6 +41,7 @@ typedef struct s_tds
 	int fd_r;
 	char *fd_rr;
 	char *fd_ww;
+	pid_t pid;
 	int fd_w;
 	t_cat	cat;
 	struct s_tds *right_root;
@@ -50,7 +54,7 @@ typedef struct s_data
 	char *path;
 	char **built_in_name;
 	int exit_code;
-	char *old_pdw;
+	char *old_pwd;
 	char *pwd;
 	bool is_error_exec;
 	bool is_env;
@@ -88,6 +92,7 @@ int					assign_sub(t_token *tok, int valid);
 int 				tree_setup(t_token *args, t_data *data);
 int init_tds(t_data *data, t_token *tok);
 // void printTree(t_token *root, int level);
+void ft_wait_pid(t_tds* tds, t_data *data);
 t_token 			*built_tree(t_token *head, t_token *tail);
 t_token 			*duplicate_operat(t_token *oper);
 t_token 			*lowest_token(t_token *node, t_token *tail, int min, t_token *lowest);
@@ -125,5 +130,13 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token	*add_cmd(t_tds *new, t_token *args);
 t_token	*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub);
+void debug(t_tds* tds, t_data *data);
+void ft_wait_pid(t_tds* tds, t_data *data);
+
+void signal_init(t_data *data);
+void free_array(char **array);
+void exec_free(t_data *data);
+
+
 
 #endif

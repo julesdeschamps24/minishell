@@ -9,7 +9,7 @@ static void print_array(char **env)
     i = 0;
     while(env[i])
     {
-        printf("%s", env[i]);
+        printf("%s\n", env[i]);
         i++;
     }
 }
@@ -17,7 +17,7 @@ static void print_array(char **env)
 void env_cmd(t_data *data)
 {
     if (data->is_env == FALSE)
-        printf("No such file or directory");
+        printf("No such file or directory\n");
     else
         print_array(data->env);
 }
