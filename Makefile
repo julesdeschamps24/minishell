@@ -63,48 +63,67 @@ SRCS += src/main.c \
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-all:$(NAME)
+all: print-logo $(NAME)
+
+print-logo:
+	@echo " 		            ##                ##"
+	@echo "  			                                 "
+	@echo "      ___   		##  ##    ###     #####     ###    #=ooO=========Ooo=#" 
+	@echo "     /\#/\  		#######    ##     ##  ##     ##    #  \\  (o o)  //   #" 
+	@echo "    /(o o)\    		## # ##    ##     ##  ##     ##   --------(_)---------" 
+	@echo " ooO--(_)--Ooo-		##   ##    ##     ##  ##     ##  	 JULES"
+	@echo "    AMAURY	  	##   ##   ####    ##  ##    ####  "
+	@echo "  			                                 "
+
+
 
 $(NAME): $(OBJS) $(LIBFT)
+	@echo "🔧 Linking objects..."
 	@$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+	@echo "✅ Compilation réussie : $(NAME)"
 
 $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
-	@printf "\033[34mmain compilating\033[0m\n"
-	@$(CC) $(CFLAGS) -c $< -o $@
+	@if [ ! -f $(OBJ_DIR)main.done ]; then echo "📦 Compiling: main"; touch $(OBJ_DIR)main.done; fi
+	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)parsing.done ]; then printf "\033[34mparsing compilating\033[0m\n"; touch $(OBJ_DIR)parsing.done; fi
+	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: parsing"; touch $(OBJ_DIR)parsing.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)built_in.done ]; then printf "\033[34mbuilt_in compilating\033[0m\n"; touch $(OBJ_DIR)built_in.done; fi
+	@if [ ! -f $(OBJ_DIR)built_in.done ]; then echo "📦 Compiling: built_in"; touch $(OBJ_DIR)built_in.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)exec.done ]; then printf "\033[34mexec compilating\033[0m\n"; touch $(OBJ_DIR)exec.done; fi
+	@if [ ! -f $(OBJ_DIR)exec.done ]; then echo "📦 Compiling: exec"; touch $(OBJ_DIR)exec.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)free.done ]; then printf "\033[34mfree compilating\033[0m\n"; touch $(OBJ_DIR)free.done; fi
+	@if [ ! -f $(OBJ_DIR)free.done ]; then echo "📦 Compiling: free"; touch $(OBJ_DIR)free.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(SIGNAL_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)signal.done ]; then printf "\033[34msignal compilating\033[0m\n"; touch $(OBJ_DIR)signal.done; fi
+	@if [ ! -f $(OBJ_DIR)signal.done ]; then echo "📦 Compiling: signal"; touch $(OBJ_DIR)signal.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR):
-	@mkdir -p obj
+	@mkdir -p $(OBJ_DIR)
 
 $(LIBFT):
-	@make -sC libft -j
+	@echo "📚 Building libft..."
+	@make -sC $(LIBFT_DIR) -j > /dev/null 2>&1
 
 clean:
+	@echo "🧹 Cleaning object files..."
 	@rm -rf $(OBJ_DIR)
 	@make fclean -sC $(LIBFT_DIR)
 	@rm -f $(OBJ_DIR)/*.done
+	@echo "✅ Clean finished!"
 
 fclean: clean
+	@make fclean -sC $(LIBFT_DIR)
 	@rm -f $(NAME)
+	@echo "✅ Fclean finished!"
 
 run: all
 	@./$(NAME) $(ARGS)
@@ -114,4 +133,4 @@ run2: all
 
 re: fclean all
 
-.PHONY: all fclean clean run run2 re
+.PHONY: all fclean clean run run2 re print-logo
