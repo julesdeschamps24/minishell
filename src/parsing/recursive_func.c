@@ -7,43 +7,19 @@
 #include <string.h>
 #include <unistd.h>
 
-// int tds_for_operator(t_tds *tds, t_token *start, t_token *end, int situation)
-// {
-	// t_tds	*new_left;
-	// t_tds	*new_right;
-	// t_token	*begin;
-	// t_cat type;
-	// 
-	// begin = start;
-	// if(situation == 0)
-		// type = IS_OR;
-	// if(situation == 1)
-		// type = IS_AND;
-	// if(situation == 2)
-		// type = IS_PIPE;
-	// new_left = new_tds();
-	// if(!new_left)
-		// return (err_msg(MEM_ALLOC_MSG, NULL, 0, 0));
-	// new_right = new_tds();
-	// if(!new_right)
-		// return (err_msg(MEM_ALLOC_MSG, NULL, 0, 0));
-	// while (start != end && start != NULL)
-	// {
-		// if (start->priority == 0 && start->transformed == false)
-		// {
-			// start = add_operator(tds, start, IS_OR);
-			// tds->left_root = new_left;
-			// tds->right_root = new_right;
-			// create_tds(new_left, start->prev, NULL);
-			// create_tds(new_right, begin, start->next);
-			// return (0);
-			// is_pass = true;
-		// }
-		// start = start->prev;
-	// }
-	// return (2);
-// }
+void	tds_for_operator(t_tds *tds, t_token *start, t_token *begin, t_cat type)
+{
+	t_tds	*new_left;
+	t_tds	*new_right;
 
+	new_left = new_tds();
+	new_right = new_tds();
+	start = add_operator(tds, start, type);
+	tds->left_root = new_left;
+	tds->right_root = new_right;
+	create_tds(new_left, start->prev, NULL);
+	create_tds(new_right, begin, start->next);
+}
 
 void	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
@@ -60,12 +36,8 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end)
 	{
 		if (start->priority == 0 && start->transformed == false)
 		{
-			start = add_operator(tds, start, IS_OR);
-			tds->left_root = new_left;
-			tds->right_root = new_right;
-			create_tds(new_left, start->prev, NULL);
-			create_tds(new_right, begin, start->next);
-			is_pass = true;
+			tds_for_operator(tds, start, begin, IS_OR);
+				is_pass = true;
 		}
 		start = start->prev;
 	}
@@ -74,11 +46,7 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end)
 	{
 		if (start->priority == 1 && start->transformed == false)
 		{
-			start = add_operator(tds, start, IS_AND);
-			tds->left_root = new_left;
-			tds->right_root = new_right;
-			create_tds(new_left, start->prev, NULL);
-			create_tds(new_right, begin, start->next);
+			tds_for_operator(tds, start, begin, IS_AND);
 			is_pass = true;
 		}
 		start = start->prev;
@@ -88,11 +56,7 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end)
 	{
 		if (start->priority == 2 && start->transformed == false)
 		{
-			start = add_operator(tds, start, IS_PIPE);
-			tds->left_root = new_left;
-			tds->right_root = new_right;
-			create_tds(new_left, start->prev, NULL);
-			create_tds(new_right, begin, start->next);
+			tds_for_operator(tds, start, begin, IS_PIPE);
 			is_pass = true;
 		}
 		start = start->prev;

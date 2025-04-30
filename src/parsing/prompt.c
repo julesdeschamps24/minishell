@@ -1,4 +1,17 @@
 #include "minishell.h"
+#include <stdlib.h>
+
+// void free_tds(t_tds *tds)
+// {
+	// t_tds *head;
+	// t_tds *left_root;
+	// t_tds *right_root;
+// 
+	// head = tds;
+	// right_root = tds;
+	// left_root = tds;
+	// if(tds->left_root)
+		// free_tds(tds->left_root)
 
 int	prompt_display(t_data *data)
 {
@@ -10,8 +23,10 @@ int	prompt_display(t_data *data)
 		prompt = readline("[minishell] > ");
 		if(!prompt)
 			break;
-		parsing(prompt, data);
-		tds_exec(data->tds, data);
+		if(parsing(prompt, data) == 0)
+			tds_exec(data->tds, data);
+		// if(data->tds != NULL)
+			// free_tds(data->tds);
 		add_history(prompt);
 		free(prompt);
 	}
