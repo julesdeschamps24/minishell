@@ -4,28 +4,22 @@
 
 static void signal_handler(int signal , siginfo_t *info, void *data)
 {
-    // (void)data;
-    // (void)info;
-    // if(signal == SIGINT)
-    // {
-    //     printf("salut mon gars\n");
-    //     // exit(0);
-    //     // free_exec(data);
-
-    // }
-    // else if(signal == SIGQUIT)
-    // {
-
-    // }
-
+    (void)data;
+    (void)info;
+    if(signal == SIGINT) //Ctrl+C
+    {
+        status_signal = 1;
+        printf("\n");
+    }
+    else if(signal == SIGQUIT)
+        status_signal = 2;
 }
 
-void signal_init(t_data *data)
+void signal_init()
 {
     struct sigaction signal;
-
     signal.sa_sigaction = signal_handler;
-	sigaction(SIGINT, &signal, data);
-	// sigaction(SIGQUIT, &signal, data);
+	sigaction(SIGINT, &signal, NULL);
+	sigaction(SIGQUIT, &signal, NULL);
 
 }

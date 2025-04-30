@@ -20,18 +20,22 @@ int	prompt_display(t_data *data)
 	while(1)
 	{
 		prompt = readline("[minishell] > ");
-		if(!prompt)
+		if(!prompt || prompt == NULL)
+		{
+			if(prompt == NULL)
+				printf("exit\n");
 			break;
-		if(parsing(prompt, data) == 0)
-			tds_exec(data->tds, data);
+		}
+		if(ft_strcmp(prompt, ""))
+		{
+			if(parsing(prompt, data) == 0)
+				tds_exec(data->tds, data);
+			ft_wait_pid(data->tds, data);
+			add_history(prompt);
 		// if(data->tds != NULL)
 			// free_tds(data->tds);
-		parsing(prompt, data);
-		// debug(data->tds, data);
-		tds_exec(data->tds, data);
-		ft_wait_pid(data->tds, data);
-		add_history(prompt);
-		free(prompt);
+			free(prompt);
+		}
 	}
 	return (0);
 }

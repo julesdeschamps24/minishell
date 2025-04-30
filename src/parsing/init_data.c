@@ -9,13 +9,13 @@ static bool init_built_in(t_data *data)
     if(data->built_in_name == NULL)
 	{
 		err_msg(MEM_ALLOC_MSG, data, 1, 2);
-        return(FALSE);
+        return(false);
 	}
-    return(TRUE);
+    return(true);
 }
 bool init_data(t_data *data)
 {
-    if(init_built_in(data) == FALSE)
-        return(FALSE);
-    return(TRUE);
+    if(init_built_in(data) == false)
+        return(false);
+    return(true);
 }

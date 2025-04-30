@@ -24,10 +24,3 @@ static void treeprint(t_tds *root, int level)
         treeprint(root->left_root, level + 1);
         treeprint(root->right_root, level + 1);
 }
-
-
-
-void debug(t_tds* tds, t_data *data)
-{
-        treeprint(tds, 0);
-}

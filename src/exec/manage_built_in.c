@@ -9,10 +9,10 @@ bool	is_built_in(t_tds *tds, t_data *data)
 	while (data->built_in_name[i])
 	{
 		if (ft_strcmp(tds->cmd, data->built_in_name[i]) == 0)
-			return (TRUE);
+			return (true);
 		i++;
 	}
-	return (FALSE);
+	return (false);
 }
 
 void	manage_built_in(t_tds *tds, t_data *data)

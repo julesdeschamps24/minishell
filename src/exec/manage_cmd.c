@@ -30,7 +30,7 @@ static char *check_path_env(char *cmd, t_data *data, int *no_path)
         (*no_path) = -1;
         return NULL;
     }
-    path = find_valid_path(cmd, part_path); // Utilisation de la nouvelle fonction
+    path = find_valid_path(cmd, part_path);
     if (path)
     {
         free_array(part_path);
@@ -82,11 +82,30 @@ static int	do_access(char *path, char *cmd)
 	if (access(path, X_OK) == 0)
 		return (1);
 	return (0);
-	// OPEN SPECIAL POUR HEREDOC ET APPEND
 }
 
-static void change_fd(t_tds *tds)
+static bool change_fd(t_tds *tds, t_data *data)
 {
+	if(tds->fd_rr)
+	{
+		tds->fd_rr = ft_strjoin(data->pwd, tds->fd_rr);
+		tds->fd_r = open(tds->fd_rr, O_RDONLY | O_CREAT , S_IRUSR | S_IWUSR);
+		if(tds->fd_r == -1)
+		{
+			perror("open");
+			return(false);
+		}
+	}
+	if(tds->fd_ww)
+	{
+		tds->fd_ww = ft_strjoin(data->pwd, tds->fd_ww);
+		tds->fd_w = open(tds->fd_ww, O_WRONLY | O_CREAT , S_IRUSR | S_IWUSR);
+		if(tds->fd_w == -1)
+		{
+			perror("open");
+			return(false);
+		}
+	}
 	if (tds->fd_r != -2)
 	{
 		dup2(tds->fd_r, STDIN_FILENO);
@@ -97,6 +116,7 @@ static void change_fd(t_tds *tds)
 		dup2(tds->fd_w, STDOUT_FILENO);
 		close(tds->fd_w);
 	}
+	return(true);
 }
 
 void	manage_cmd(t_tds *tds, t_data *data)
@@ -110,8 +130,9 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	tds->pid = pid;
 	if (pid == 0)
 	{
-		change_fd(tds);
-		if (is_built_in(tds, data) == TRUE)
+		if(!change_fd(tds, data))
+			exit(0);
+		if (is_built_in(tds, data) == true)
 			manage_built_in(tds, data);
 		else
 		{

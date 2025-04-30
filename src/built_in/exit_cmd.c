@@ -123,7 +123,7 @@ bool exit_cmd(t_tds *tds, t_data *data)
 	else if (nb_args > 2)
 		too_many_args(data, tds->arg, &error);
 	if(error == -1)
-		return(FALSE);
+		return(false);
 	exit(data->exit_code);
-	return(TRUE);
+	return(true);
 }

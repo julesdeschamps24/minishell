@@ -1,5 +1,7 @@
 #include "minishell.h"
 
+int status_signal = 0;
+
 int	main(int ac, char **av, char **env)
 {
 	t_data	*data;
@@ -10,7 +12,7 @@ int	main(int ac, char **av, char **env)
 	if (!data)
 		return (0);
 	signal_init(data);
-	if (!init_env(data, env))
+	if (init_env(data, env) == 1)
 		return (-1);
 	if (!init_data(data))
 		return (-1);

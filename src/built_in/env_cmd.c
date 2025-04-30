@@ -16,7 +16,7 @@ static void print_array(char **env)
 //Check si env est dispo et fait print ou non
 void env_cmd(t_data *data)
 {
-    if (data->is_env == FALSE)
+    if (data->is_env == false)
         printf("No such file or directory\n");
     else
         print_array(data->env);
