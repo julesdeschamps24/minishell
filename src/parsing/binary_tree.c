@@ -152,6 +152,6 @@ int	tree_setup(t_token *args, t_data *data)
 		// return (err_msg(MEM_ALLOC_MSG, head, 4, 0));
 	// }
 	data->tds = head;
-	// print_tds(head);
+	print_tds(head);
 	return (0);
 }
