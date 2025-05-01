@@ -40,9 +40,9 @@ static void	init_token_data(t_tok_data *data, int i, char c)
 {
 	(*data).len = 0;
 	(*data).start = (i);
-	(*data).close = true;
+	(*data).close = false;
 	(*data).type = define_type(c);
-	(*data).state = define_state(c, NORMAL);
+	(*data).state = define_state(c, 1);
 }
 
 static t_tok_data	token_data(char *prompt, int *i)
@@ -57,9 +57,17 @@ static t_tok_data	token_data(char *prompt, int *i)
 	{
 		(*i)++;
 		now_type = define_type(prompt[*i]);
+		if (data.type == now_type && data.state != NORMAL)
+		{
+			data.close = true;
+			data.start += 1;
+			(*i)++;
+			break ;
+		}
 		data.len++;
-		if ((ft_strchr(" \t\n\v\f\r", prompt[*i]) || data.type != now_type)
-			|| (data.type == REDIRECTION || data.type == OPERATOR))
+		if (((ft_strchr(" \t\n\v\f\r", prompt[*i]) || data.type != now_type)
+				|| ((data.type == REDIRECTION || data.type == OPERATOR)
+					&& data.len >= 2)) && data.state == NORMAL)
 			break ;
 	}
 	return (data);
@@ -89,7 +97,6 @@ int	parsing(char *prompt, t_data *tree)
 		tok = last_token(tok);
 	}
 	if (error_msg(tok, tree) == 0)
-		printf("succes\n");
-	// return (tree_setup(tok->head, tree));
+		return (tree_setup(tok->head, tree));
 	return (1);
 }
