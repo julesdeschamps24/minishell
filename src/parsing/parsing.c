@@ -89,7 +89,7 @@ int	parsing(char *prompt, t_data *tree)
 		tok = last_token(tok);
 	}
 	if (error_msg(tok, tree) == 0)
-		printf("succes\n");
-	// return (tree_setup(tok->head, tree));
+		// printf("succes\n");
+		return (tree_setup(tok->head, tree));
 	return (1);
 }
