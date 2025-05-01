@@ -108,4 +108,3 @@ t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
 	}
 	return (remove_token(args, 2));
 }
-

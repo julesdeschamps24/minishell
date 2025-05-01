@@ -5,22 +5,20 @@
 
 typedef enum s_type
 {
-	T_NULL,
 	WORD,
 	OPERATOR,
 	REDIRECTION,
 	PAR,
-	SIMPLE_QUOTES,
-	DOUBLE_QUOTES
+	S_QUOTE,
+	D_QUOTE
 }					t_type;
 
 typedef enum s_state
 {
-	S_NULL,
 	NORMAL,
 	PARENTHESES,
-	SIMPLE_QUOTE,
-	DOUBLE_QUOTE
+	S_QUOTE_STATE,
+	D_QUOTE_STATE
 }					t_state;
 
 typedef enum s_subtype

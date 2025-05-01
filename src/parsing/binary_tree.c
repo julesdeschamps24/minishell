@@ -93,10 +93,10 @@ static int	priority(t_token *args, t_data *data)
 		}
 		else
 			args->priority = 4;
-		if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
-			&& ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
-			&& args->content[1] != '?')
-			return (expand_var(&args->content, data) == 1);
+		// if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
+			// && ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
+			// && args->content[1] != '?')
+			// return (expand_var(&args->content, data) == 1);
 	}
 	return(0);
 }
