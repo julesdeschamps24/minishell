@@ -50,6 +50,7 @@ int init_env(t_data *data, char **env)
         return(1);
     }
     i=0;
+	data->is_env = true;
     data->env = malloc(sizeof(char *) * (ft_size_env(env) + 1));
     if (!data->env)
 		return (err_msg(MEM_ALLOC_MSG, data, 1, 1));

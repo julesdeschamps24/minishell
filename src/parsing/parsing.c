@@ -120,7 +120,6 @@ int	parsing(char *prompt, t_data *tree)
 		if (append_token(str, &tok, data) == 1)
 			return (err_msg(MEM_ALLOC_MSG, str, 2, 0));
 		tok = last_token(tok);
-		printf("%s\n", tok->content);
 	}
 	if (error_msg(tok, tree) == 0)
 		return (tree_setup(tok->head, tree));

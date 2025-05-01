@@ -93,10 +93,10 @@ static int	priority(t_token *args, t_data *data)
 		}
 		else
 			args->priority = 4;
-		if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
-			&& ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
-			&& args->content[1] != '?')
-			return (expand_var(&args->content, data) == 1);
+		// if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
+			// && ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
+			// && args->content[1] != '?')
+			// return (expand_var(&args->content, data) == 1);
 	}
 	return(0);
 }
@@ -152,7 +152,6 @@ int	tree_setup(t_token *args, t_data *data)
 		// return (err_msg(MEM_ALLOC_MSG, head, 4, 0));
 	// }
 	data->tds = head;
-	print_tds(head);
-	printf("ERROR\n");
+	// print_tds(head);
 	return (0);
 }
