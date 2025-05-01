@@ -97,6 +97,7 @@ int	error_msg(t_token *tok, t_data *data)
 	int	valid;
 
 	valid = 0;
+	//manage unclosed quotes
 	if (tok == NULL)
 		return (1);
 	tok = tok->head;
