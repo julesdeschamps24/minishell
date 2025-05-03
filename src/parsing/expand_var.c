@@ -52,12 +52,38 @@ int size_full_str(char *str, t_data *data)
 	return (size + 1);
 }
 
-char *full_str_with_quotes(char *old_str, int size)
+void change_var(char **str, char *env, int start)
 {
+	printf("a: %s\n", (env));
+}
+
+char *full_str_with_quotes(char *old_str, int size, t_data *data)
+{
+	int i;
+	int j;
+	int v_size;
 	char *str;
+	t_state state;
 
+	i = 0;
+	j = 0;
+	state = NORMAL;
 	str = malloc(sizeof(char) * size);
-
+	if(str == NULL)
+		return (NULL);
+	while(i < (size + 1))
+	{
+		state = define_state(str[i], state);
+		if(old_str[j] == '$' && state != S_QUOTE_STATE)
+		{
+			v_size = var_size(&old_str[j], data, &j);
+			change_var(&str, &old_str[j], i);
+		}
+		str[i] = old_str[j];
+		i++;
+		j++;
+	}
+	return (str);
 }
 
 int convert_dollar_to_env(char **str, t_data *data)
@@ -66,8 +92,7 @@ int convert_dollar_to_env(char **str, t_data *data)
 	char *expand_str;
 
 	size_need = size_full_str((*str), data);
-	expand_str = full_str_with_quotes((*str), size_need);
-	printf("%d\n", size_need);
+	expand_str = full_str_with_quotes((*str), size_need, data);
 
 	// si S_QUOTE on bloque l'expand
 	//
