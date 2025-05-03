@@ -24,6 +24,7 @@ PARSING = init_env.c \
 	prompt.c \
 	ll_tds.c \
 	recursive_func.c \
+	expand_var.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \
