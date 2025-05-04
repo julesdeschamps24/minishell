@@ -19,6 +19,13 @@
 
 extern int status_signal;
 
+typedef struct s_env_expand
+{
+	char *str;
+	char *var;
+	int i;
+}		t_env_expand;
+
 typedef enum s_cat
 {
 	IS_CMD,
