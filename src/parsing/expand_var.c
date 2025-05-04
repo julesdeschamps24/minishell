@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-<<<<<<< HEAD
 static int name_size(char *str)
 {
 	int size;
@@ -61,7 +60,6 @@ int size_full_str(char *str, t_data *data)
 	return (size + 1);
 }
 
-<<<<<<< HEAD
 int which_var(char *name, t_data *data, int name_size)
 {
 	int i;
