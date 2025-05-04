@@ -32,34 +32,6 @@ static int content_size(char *env_name, t_data *data, int name_size, t_state sta
 	return (0);
 }
 
-// void add_var_content(char **str, char *env_str, t_data *data, int *k, int size)
-// {
-	// int env;
-	// int j;
-// 
-	// j = 0;
-	// env = 1;
-	// while(ft_strchr("$ \"\'", env_str[env]))
-		// env++;
-	// while(data->env[j])
-	// {
-		// if(ft_strncmp(&env_str[1], data->env[j], (env - 1)) == 0 && data->env[j][env - 1] == '=')
-		// {
-			// (*str)[(*k)] = '\0';
-			// (*k) += ft_strlcat(&(*str)[(*k)], &data->env[j][env], size);
-			// printf("%s\n", (*str));
-			// break;
-		// }
-		// j++;
-	// }
-// }
-
-void add_var_content(char **str, char *env, t_data *data, int i)
-{
-	
-}
-
-
 int size_full_str(char *str, t_data *data)
 {
 	int size;
@@ -85,8 +57,37 @@ int size_full_str(char *str, t_data *data)
 			size++;
 		}
 	}
-	printf("%d\n", size);
 	return (size + 1);
+}
+
+int which_var(char *name, t_data *data, int name_size)
+{
+	int i;
+
+	i = 0;
+	while(data->env[i])
+	{
+		if(ft_strncmp(name, data->env[i], (name_size - 1)) == 0 && data->env[i][name_size - 1] == '=')
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
+void add_var_content(char **str, t_env_expand env, t_data *data, t_state state)
+{
+	int i;
+	int j;
+
+	i = (name_size(env.var) + 1);
+	j = which_var(&env.var[1], data, (i - 1));
+	while(data->env[j][i])
+	{
+		(*str)[env.i] = data->env[j][i];
+		env.i++;
+		i++;
+	}
+	(*str)[env.i] = '\0';
 }
 
 char *full_str_with_quotes(char *old_str, int size, t_data *data)
@@ -94,6 +95,7 @@ char *full_str_with_quotes(char *old_str, int size, t_data *data)
 	int i;
 	int j;
 	char *str;
+	t_env_expand env;
 	t_state state;
 
 	i = 0;
@@ -106,7 +108,13 @@ char *full_str_with_quotes(char *old_str, int size, t_data *data)
 	{
 		state = define_state(str[i], state);
 		if(old_str[j] == '$' && state != S_QUOTE_STATE)
-			add_var_content(&str, &old_str[j], data, size);
+		{
+			env.var = &old_str[j];
+			env.i = i;
+			add_var_content(&str, env, data, state);
+			i += content_size(&old_str[j + 1], data, (name_size(&old_str[j]) - 1), state);
+			j += name_size(&old_str[j]);
+		}
 		else
 		{
 			str[i] = old_str[j];
@@ -114,28 +122,19 @@ char *full_str_with_quotes(char *old_str, int size, t_data *data)
 			j++;
 		}
 	}
+	str[i] = '\0';
 	return (str);
 }
-
-// soit dans premier fonction je renvoie une struct avec taille 
-
-
-typedef struct s_env_expand
-{
-	char **vars;
-	int nb_vars;
-	int full_size;
-}		t_env_expand;
 
 int convert_dollar_to_env(char **str, t_data *data)
 {
 
 	int size_need;
-	// char *expand_str;
+	char *expand_str;
 // 
 	size_need = size_full_str((*str), data);
-	// expand_str = full_str_with_quotes((*str), size_need, data);
-	// printf("%s\n", expand_str);
+	expand_str = full_str_with_quotes((*str), size_need, data);
+	printf("%s\n", expand_str);
 	// si S_QUOTE on bloque l'expand
 	//
 	//TODO: 1 func memmemove pour supprimer les quotes, prend en arg str, type de quote, a voir avec les index

@@ -74,6 +74,7 @@ void priority_for_redirection(t_tds *tds, t_token *start)
 		if (start->priority == 3 && start->transformed == false)
 		{
 			start = add_redir(tds, start, start->subtype);
+			printf("start: %s\n", start->next->content);
 			if (start->prev != NULL)
 			{
 				if (start->prev->transformed == false)
