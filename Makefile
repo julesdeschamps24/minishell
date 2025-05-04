@@ -67,14 +67,14 @@ OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 all: print-logo $(NAME)
 
 print-logo:
-	@echo " 		            ##                ##"
-	@echo "  			                                 "
-	@echo "      ___   		##  ##    ###     #####     ###    #=ooO=========Ooo=#" 
-	@echo "     /\#/\  		#######    ##     ##  ##     ##    #  \\  (o o)  //   #" 
-	@echo "    /(o o)\    		## # ##    ##     ##  ##     ##   --------(_)---------" 
-	@echo " ooO--(_)--Ooo-		##   ##    ##     ##  ##     ##  	 JULES"
-	@echo "    AMAURY	  	##   ##   ####    ##  ##    ####  "
-	@echo "  			                                 "
+	@echo '                            ##                ##'
+	@echo '                                      '
+	@echo '      ___        ##  ##    ###     #####     ###    #==ooO=====Ooo==#' 
+	@echo '     /\#/\       #######    ##     ##  ##     ##    #   \\(o o)//   #' 
+	@echo '    /(o o)\      ## # ##    ##     ##  ##     ##   --------(_)--------' 
+	@echo ' ooO--(_)--Ooo-  ##   ##    ##     ##  ##     ##          JULES'
+	@echo '    AMAURY       ##   ##   ####    ##  ##    ####  '
+	@echo '                                      '
 
 
 
