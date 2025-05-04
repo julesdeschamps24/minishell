@@ -152,6 +152,8 @@ void signal_init(t_data *data);
 void free_array(char **array);
 void exec_free(t_data *data);
 
+//expand_var
+int manage_env_expend(t_tds *head, t_data *data);
 
 
 #endif
