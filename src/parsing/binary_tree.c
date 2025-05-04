@@ -101,6 +101,27 @@ static int	priority(t_token *args, t_data *data)
 	return(0);
 }
 
+void print_cat(t_cat cat)
+{
+	if(cat == IS_OR)
+		printf("cat: is_or");
+	if(cat == IS_AND)
+		printf("cat: is_and");
+	if(cat == IS_CMD)
+		printf("cat: is_cmd");
+	if(cat == IS_PIPE)
+		printf("cat: is_pipe");
+	if(cat == IS_APPEND)
+		printf("cat: is_append");
+	if(cat == IS_HEREDOC)
+		printf("cat: is_heredoc");
+	if(cat == IS_OUTFILE)
+		printf("cat: is_outfile");
+	if(cat == IS_INFILE)
+		printf("cat: is_infile");
+
+}
+
 void	print_tds(t_tds *tds)
 {
 	int	i;
@@ -110,13 +131,15 @@ void	print_tds(t_tds *tds)
 	{
 		while (tds->arg[i])
 		{
-			printf("   cat: %d | cmd: %s\n", tds->cat, tds->arg[i]);
+			print_cat(tds->cat);
+			printf("   | cmd: %s\n", tds->arg[i]);
 			i++;
 		}
 	}
 	else
 	{
-		printf("   cat: %d | cmd: %s\n", tds->cat, tds->cmd);
+			print_cat(tds->cat);
+			printf("   | cmd: %s\n", tds->cmd);
 	}
 	if (tds->left_root != NULL)
 	{
@@ -152,7 +175,6 @@ int	tree_setup(t_token *args, t_data *data)
 		// return (err_msg(MEM_ALLOC_MSG, head, 4, 0));
 	// }
 	data->tds = head;
-	print_tds(head);
-	printf("ERROR\n");
+	// print_tds(head);
 	return (0);
 }
