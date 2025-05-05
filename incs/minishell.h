@@ -160,7 +160,11 @@ void free_array(char **array);
 void exec_free(t_data *data);
 
 //expand_var
+int name_size(char *str);
 int manage_env_expend(t_tds *head, t_data *data);
+int content_size(char *env_name, t_data *data, int name_size, t_state state);
+int size_full_str(char *str, t_data *data);
+int which_var(char *name, t_data *data, int name_size);
 
 
 #endif
