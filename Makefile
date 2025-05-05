@@ -25,6 +25,7 @@ PARSING = init_env.c \
 	ll_tds.c \
 	recursive_func.c \
 	expand_var.c \
+	size_for_env.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \
