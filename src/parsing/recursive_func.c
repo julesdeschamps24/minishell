@@ -55,12 +55,20 @@ void priority_for_redirection(t_tds *tds, t_token *start)
 {
 	t_tds	*new_left;
 	t_token *begin;
+	bool is_cmd;
 
-	//je renvoie n'importe comment 
+	is_cmd = false;
 	begin = start;
 	new_left = new_tds();
 	if (new_left == NULL)
 		return ;
+	while(start != NULL)
+	{
+		if(start->priority == 4)
+			is_cmd = true;
+		start = start->prev;
+	}
+	start = begin;
 	while (start != NULL)
 	{
 		if (start->priority == 3 && start->transformed == false)
@@ -76,12 +84,12 @@ void priority_for_redirection(t_tds *tds, t_token *start)
 			}
 			else if(start->prev == NULL)
 			{
-				if(start->type == REDIRECTION)
+				if(start->priority == 3)
 				{
 					start->transformed = false;
-					start->type = OPERATOR;
+					start->priority = -1;
 				}
-				if (start->transformed == false)
+				if (start->transformed == false && is_cmd == true)
 				{
 					start->transformed = true;
 					tds->left_root = new_left;
