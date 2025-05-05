@@ -33,7 +33,7 @@ void	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end,
 
 	if(i == 0)
 		cat = IS_OR;
-	if(i == 1)
+	else if(i == 1)
 		cat = IS_AND;
 	else 
 		cat = IS_PIPE;
@@ -54,55 +54,50 @@ void	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end,
 void priority_for_redirection(t_tds *tds, t_token *start)
 {
 	t_tds	*new_left;
-	t_tds	*new_right;
 	t_token *begin;
 
+	//je renvoie n'importe comment 
 	begin = start;
 	new_left = new_tds();
 	if (new_left == NULL)
-		return ;
-	new_right = new_tds();
-	if (new_right == NULL)
 		return ;
 	while (start != NULL)
 	{
 		if (start->priority == 3 && start->transformed == false)
 		{
 			start = add_redir(tds, start, start->subtype);
-			printf("start: %s\n", start->next->content);
 			if (start->prev != NULL)
 			{
 				if (start->prev->transformed == false)
 				{
 					tds->left_root = new_left;
-					create_tds(new_left, start->prev, NULL);
+					create_tds(new_left, begin, NULL);
 				}
 			}
-			start = start->next;
-			if (start->next != NULL)
+			else if(start->prev == NULL)
 			{
-				if (start->next->transformed == false)
+				if(start->type == REDIRECTION)
 				{
-					tds->right_root = new_right;
-					create_tds(new_right, begin, start);
+					start->transformed = false;
+					start->type = OPERATOR;
+				}
+				if (start->transformed == false)
+				{
+					start->transformed = true;
+					tds->left_root = new_left;
+					create_tds(new_left, begin, NULL);
 				}
 			}
-			start = start->prev;
 		}
 		start = start->prev;
 	}
-
 }
 
 void	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
-	t_tds	*new_left;
-	t_tds	*new_right;
 	t_token	*begin;
 
 	begin = start;
-	new_left = new_tds();
-	new_right = new_tds();
 	priority_loop_for_operator(tds, start, end, 0);
 	priority_for_redirection(tds, start);
 	while (start != NULL)
