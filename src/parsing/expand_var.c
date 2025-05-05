@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 void add_var_content(char **str, t_env_expand env, t_data *data, t_state state)
 {
 	int i;
