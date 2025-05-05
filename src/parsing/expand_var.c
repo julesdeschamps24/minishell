@@ -18,7 +18,7 @@ static int content_size(char *env_name, t_data *data, int name_size, t_state sta
 	int size;
 
 	i = 0;
-	if((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE)
+	if(((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE) || env_name[0] == '\0')
 		return (1);
 	while(data->env[i])
 	{
@@ -79,8 +79,14 @@ void add_var_content(char **str, t_env_expand env, t_data *data, t_state state)
 	int i;
 	int j;
 
-	i = (name_size(env.var) + 1);
-	j = which_var(&env.var[1], data, (i - 1));
+	i = name_size(env.var);
+	j = which_var(&env.var[1], data, i);
+	if(j < 0)
+	{
+		if((state == D_QUOTE_STATE && (size_t)ft_strchr("\"$ ", env.var[1]) != 0) || (state == NORMAL && env.var[1] == '\0'))
+			(*str)[env.i] = '$';
+		return;
+	}
 	while(data->env[j][i])
 	{
 		(*str)[env.i] = data->env[j][i];
@@ -104,16 +110,16 @@ char *full_str_with_quotes(char *old_str, int size, t_data *data)
 	str = malloc(sizeof(char) * size);
 	if(str == NULL)
 		return (NULL);
-	while(i < (size + 1))
+	while(old_str[j])
 	{
-		state = define_state(str[i], state);
+		state = define_state(old_str[j], state);
 		if(old_str[j] == '$' && state != S_QUOTE_STATE)
 		{
 			env.var = &old_str[j];
 			env.i = i;
 			add_var_content(&str, env, data, state);
-			i += content_size(&old_str[j + 1], data, (name_size(&old_str[j]) - 1), state);
-			j += name_size(&old_str[j]);
+			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j]) - 1), state));
+			j += (name_size(&old_str[j]));
 		}
 		else
 		{
@@ -133,7 +139,8 @@ int convert_dollar_to_env(char **str, t_data *data)
 // 
 	size_need = size_full_str((*str), data);
 	expand_str = full_str_with_quotes((*str), size_need, data);
-	printf("%s\n", expand_str);
+	// printf("%d\n", size_need);
+	printf("final: %s\n", expand_str);
 	// si S_QUOTE on bloque l'expand
 	//
 	//TODO: 1 func memmemove pour supprimer les quotes, prend en arg str, type de quote, a voir avec les index
