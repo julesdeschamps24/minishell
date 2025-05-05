@@ -31,6 +31,7 @@ int	prompt_display(t_data *data)
 		{
 			if(parsing(prompt, data) == 0)
 			{
+				printf("%d\n", data->tds->cat);
 				if(manage_env_expend(data->tds, data) == 0)
 					printf("succes\n");
 					// tds_exec(data->tds, data);

@@ -55,12 +55,15 @@ void priority_for_redirection(t_tds *tds, t_token *start)
 {
 	t_tds	*new_left;
 	t_token *begin;
+	bool is_cmd;
 
-	//je renvoie n'importe comment 
+	//pb si il n'y a aucun commande et unioquement des infiles
+	is_cmd = false;
 	begin = start;
 	new_left = new_tds();
 	if (new_left == NULL)
 		return ;
+	start = begin;
 	while (start != NULL)
 	{
 		if (start->priority == 3 && start->transformed == false)
