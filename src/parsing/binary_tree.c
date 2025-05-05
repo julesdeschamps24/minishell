@@ -72,7 +72,7 @@ static int	expand_var(char **content, t_data *data)
 	return (0);
 }
 
-static int	priority(t_token *args, t_data *data)
+static int	priority(t_token *args)
 {
 	if (args->priority == -1)
 	{
@@ -93,10 +93,6 @@ static int	priority(t_token *args, t_data *data)
 		}
 		else
 			args->priority = 4;
-		// if (args->state == DOUBLE_QUOTE && args->content[0] == '$'
-			// && ft_isspace(args->content[1]) == 0 && args->content[1] != '\0'
-			// && args->content[1] != '?')
-			// return (expand_var(&args->content, data) == 1);
 	}
 	return(0);
 }
@@ -159,7 +155,7 @@ int	tree_setup(t_token *args, t_data *data)
 
 	while (args != NULL)
 	{
-		if (priority(args, data) == 1)
+		if (priority(args) == 1)
 			return (err_msg(MEM_ALLOC_MSG, args, 3, 0));
 		if (args->next == NULL)
 			break ;
