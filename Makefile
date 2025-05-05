@@ -26,11 +26,13 @@ PARSING = init_env.c \
 	recursive_func.c \
 
 EXEC = tds_exec.c \
-	manage_op.c \
+	manage_l_or_and.c \
+	manage_redir.c \
 	manage_cmd.c \
 	manage_built_in.c \
 	ft_wait_pid.c \
 	here_doc.c \
+	check_path.c
 
 FREE = exit_free.c \
 	free_struct.c \

@@ -13,13 +13,18 @@ static void print_array(char **env)
         i++;
     }
 }
-//Check si env est dispo et fait print ou non
-void env_cmd(t_data *data)
+void env_cmd(t_tds *tds, t_data *data)
 {
     if (data->is_env == false)
+    {
         printf("No such file or directory\n");
+        tds->code_exit = 127;
+    }
     else
+    {
         print_array(data->env);
+        tds->code_exit = 0;
+    }
 }
 
 

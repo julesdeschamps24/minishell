@@ -24,12 +24,12 @@ void	manage_built_in(t_tds *tds, t_data *data)
 	else if (ft_strcmp(tds->cmd, "echo") == 0)
 		echo_cmd(tds);
 	else if (ft_strcmp(tds->cmd, "env") == 0)
-		env_cmd(data);
+		env_cmd(tds, data);
 	else if (ft_strcmp(tds->cmd, "exit") == 0)
 		exit_cmd(tds, data);
 	else if (ft_strcmp(tds->cmd, "export") == 0)
 		export_cmd(tds, data);
 	else if (ft_strcmp(tds->cmd, "unset") == 0)
-		unset_cmd(data);
-	exit(0);
+		unset_cmd(tds, data);
+	// exit(0);
 }

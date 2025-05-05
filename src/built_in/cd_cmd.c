@@ -1,29 +1,41 @@
 #include "minishell.h"
 
-bool cd_cmd(t_data *data, t_tds *tds)
+void cd_cmd(t_data *data, t_tds *tds)
 {
 	int dir;
 	char path[PATH_MAX];
 
 	if(getcwd(path, PATH_MAX) == NULL)
-		return(false);
+	{
+		tds->code_exit = 1;
+		return;
+	}
 	data->old_pwd = ft_strdup(path);
 	if(data->old_pwd == NULL)
-		return(false);
+	{
+		tds->code_exit = 1;
+		return;
+	}
 	dir = chdir(tds->arg[1]);
 	if(dir == -1)
 	{
-		data->exit_code = 1;
-		return(false);
+		tds->code_exit = 1;
+		return;
 	}
 	else if(dir == 0)
 	{
-		data->exit_code = 0;
 		if(getcwd(path, PATH_MAX) == NULL)
-			return(false);
+		{
+			tds->code_exit = 1;
+			return;
+		}
 		data->pwd = ft_strdup(path);
 		if(data->pwd == NULL)
-			return(false);
+		{
+			tds->code_exit = 1;
+			return;
+		}
+		tds->code_exit = 0;
+		return;
 	}
-	return(true);
 }
