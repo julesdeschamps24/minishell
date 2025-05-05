@@ -13,9 +13,17 @@
 # include <unistd.h>
 # include <linux/limits.h>
 # include <sys/wait.h>
-#include <sys/stat.h> 
+# include <sys/stat.h> 
 # include <sys/types.h>
 # include <signal.h>
+
+# include "libft.h"
+# include <errno.h>
+# include <fcntl.h>
+# include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <sys/wait.h>
 
 extern int status_signal;
 
@@ -44,6 +52,11 @@ typedef struct s_tds
 	char **arg;
 	int fd_r;
 	bool in_redir;
+	bool is_here_doc;
+	bool is_near_pipe;
+	bool is_in_outfile;
+	bool is_in_infile;
+	int code_exit;
 	char *fd_rr;
 	char *fd_ww;
 	pid_t pid;
@@ -107,24 +120,29 @@ int 				tds_exec(t_tds *node, t_data *data);
 
 
 //manage part
-void manage_cmd(t_tds *tds, t_data *data);
 void manage_pipe(t_tds *tds, t_data *data);
 void manage_or(t_tds *tds, t_data *data);
 void manage_and(t_tds *tds, t_data *data);
 void manage_infile(t_tds *tds, t_data *data);
 void manage_outfile(t_tds *tds, t_data *data);
-void manage_heredoc(t_tds *tds, t_data *data);
+void manage_here_doc(t_tds *tds, t_data *data);
 void manage_built_in(t_tds *tds, t_data *data);
+void manage_cmd(t_tds *tds, t_data *data);
+	//Check_path.c
+	char *check_path_env(char *cmd, t_data *data, int *no_path);
+	char *find_valid_path(char *cmd, char **part_path);
+	char	*check_path(char *cmd, t_data *data);
+	int	do_access(char *path, char *cmd);
 
 //built_in
 bool is_built_in(t_tds *tds, t_data *data);
 void pwd_cmd(void);
-void unset_cmd(t_data *data);
-void env_cmd(t_data *data);
-void echo_cmd(t_tds *tds);
-bool cd_cmd(t_data *data, t_tds *tds);
+void unset_cmd(t_tds *tds, t_data *data);
+void env_cmd(t_tds *tds, t_data *data); //ok
+void echo_cmd(t_tds *tds); //ok
+void cd_cmd(t_data *data, t_tds *tds); //ok
 bool export_cmd(t_tds *tds, t_data *data);
-bool exit_cmd(t_tds *tds, t_data *data);
+bool exit_cmd(t_tds *tds, t_data *data); //ok
 
 //free
 void	free_data(t_data *data, int floor);
@@ -135,7 +153,6 @@ void	create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token	*add_cmd(t_tds *new, t_token *args);
 t_token	*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub);
-void debug(t_tds* tds, t_data *data);
 void ft_wait_pid(t_tds* tds, t_data *data);
 
 void signal_init(t_data *data);

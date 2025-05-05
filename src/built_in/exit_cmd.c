@@ -79,18 +79,18 @@ static void too_many_args(t_data *data, char **args, int *error)
 	return;
 }
 //Agit pour seulement exit
-static void one_arg(t_data *data,  char *str)
+static void one_arg(t_tds *tds,  char *str)
 {
 	int err;
 
 	err = 0;
-	data->exit_code = check_value(str, &err);
-	if(data->exit_code < 0 && data->exit_code > -256)
-		data->exit_code = 256 + data->exit_code;
-	if (err != 0 || data->exit_code < 0 || data->exit_code > 255 )
+	tds->code_exit = check_value(str, &err);
+	if(tds->code_exit < 0 && tds->code_exit > -256)
+		tds->code_exit = 256 + tds->code_exit;
+	if (err != 0 || tds->code_exit < 0 || tds->code_exit > 255 )
 	{
 		printf("exit: %s : numeric argument required\n", str);
-		data->exit_code = 2;
+		tds->code_exit = 2;
 	}
 	else
 		printf("exit\n");
@@ -115,11 +115,11 @@ bool exit_cmd(t_tds *tds, t_data *data)
 	nb_args =  count_arg(tds->arg);
 	if (nb_args == 1)
 	{
-		data->exit_code = 0;
+		tds->code_exit = 0;
 		printf("exit\n");
 	}
 	else if (nb_args == 2)
-		one_arg(data, tds->arg[1]);
+		one_arg(tds, tds->arg[1]);
 	else if (nb_args > 2)
 		too_many_args(data, tds->arg, &error);
 	if(error == -1)

@@ -70,5 +70,6 @@ void echo_cmd(t_tds *tds)
         else
             write_flag_str(tds->arg);
     }
+    tds->code_exit = 0;
 }
     
