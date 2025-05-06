@@ -50,21 +50,19 @@ static void	init_token_data(t_tok_data *data, int **i, char c)
 		(*data).close = true;
 }
 
-// void print_type(t_type type)
-// {
-// if(type == WORD)
-// printf("WORD\n");
-// if(type == OPERATOR)
-// printf("OPERATOR\n");
-// if(type == REDIRECTION)
-// printf("REDIRECTION\n");
-// if(type == PAR)
-// printf("PAR\n");
-// if(type == S_QUOTE)
-// printf("S_QUOTE\n");
-// if(type == D_QUOTE)
-// printf("D_QUOTE\n");
-// }
+static int	break_conditions(char c, t_type now_type, t_tok_data data)
+{
+	if (ft_isspace(c))
+		return (1);
+	if ((now_type == PAR || now_type == OPERATOR || now_type == REDIRECTION)
+		&& data.state == NORMAL && (data.type == WORD || data.type == D_QUOTE
+			|| data.type == S_QUOTE))
+		return (1);
+	if ((data.type == OPERATOR || data.type == REDIRECTION) && (data.len >= 2
+			|| data.type != now_type))
+		return (1);
+	return (0);
+}
 
 static t_tok_data	token_data(char *prompt, int *i)
 {
@@ -83,13 +81,7 @@ static t_tok_data	token_data(char *prompt, int *i)
 		if (data.state == NORMAL && (now_type == S_QUOTE
 				|| now_type == D_QUOTE))
 			data.close = false;
-		if ((ft_isspace(prompt[*i]) || (now_type == PAR || now_type == OPERATOR
-					|| now_type == REDIRECTION)) && data.state == NORMAL
-			&& (data.type == WORD || data.type == D_QUOTE
-				|| data.type == S_QUOTE))
-			break ;
-		if ((data.type == OPERATOR || data.type == REDIRECTION)
-			&& (data.len >= 2 || data.type != now_type))
+		if (break_conditions(prompt[*i], now_type, data) == 1)
 			break ;
 		data.state = define_state(prompt[*i], data.state);
 		data.len++;
