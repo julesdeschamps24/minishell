@@ -10,13 +10,16 @@ void	free_data(t_data *data, int floor)
 	i = 0;
 	if(floor >= 3)
 	{
-		while(data->built_in_name[i]  != NULL)
+		if(data->built_in_name != NULL)
 		{
-			free(data->built_in_name[i]);
-			i++;
+			while(data->built_in_name[i] != NULL)
+			{
+				free(data->built_in_name[i]);
+				i++;
+			}
+			free(data->built_in_name);
+			i = 0;
 		}
-		free(data->built_in_name);
-		i = 0;
 	}
 	if (floor >= 2)
 	{

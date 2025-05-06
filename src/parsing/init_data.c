@@ -8,7 +8,7 @@ static bool init_built_in(t_data *data)
     data->built_in_name = ft_split("cd/echo/env/exit/export/unset/env", '/');
     if(data->built_in_name == NULL)
 	{
-		err_msg(MEM_ALLOC_MSG, data, 1, 2);
+		err_msg(MEM_ALLOC_MSG, data, 1, 3);
         return(false);
 	}
     return(true);
