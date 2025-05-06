@@ -21,6 +21,11 @@ void	tds_for_operator(t_tds *tds, t_token *start, t_token *begin, t_cat type)
 	start = add_operator(tds, start, type);
 	tds->left_root = new_left;
 	tds->right_root = new_right;
+	if(type == IS_PIPE)
+	{
+		tds->left_root->is_near_pipe = true;
+		tds->right_root->is_near_pipe = true;
+	}
 	create_tds(new_left, start->prev, NULL);
 	create_tds(new_right, begin, start->next);
 }

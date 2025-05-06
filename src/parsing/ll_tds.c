@@ -18,6 +18,7 @@ t_tds	*new_tds(void)
 	new->cmd = NULL;
 	new->fd_r = -2;
 	new->fd_rr = NULL;
+	new->is_near_pipe = false;
 	new->fd_w = -2;
 	new->fd_ww = NULL;
 	new->left_root = NULL;

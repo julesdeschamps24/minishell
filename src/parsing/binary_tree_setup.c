@@ -43,8 +43,6 @@ int	tree_setup(t_token *args, t_data *data)
 		args = args->next;
 	}
 	head = new_tds();
-	free(head);
-	head = NULL;
 	if(!head)
 		return (err_msg(NULL, data, 1, 3));
 	create_tds(head, args, NULL);
