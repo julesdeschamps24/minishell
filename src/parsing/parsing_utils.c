@@ -24,11 +24,11 @@ int	check_unclosed(t_token *tok, int valid)
 	{
 		if (tok->type == PAR)
 			ft_printf_err("%s", UNCLOSED_PAR);
-		if (tok->type == S_QUOTE || tok->type == D_QUOTE)
+		else
 			ft_printf_err("%s", UNCLOSED_QUOTE);
 		return (1);
 	}
-	if(tok->content != NULL && tok->state == PARENTHESES)
+	if (tok->content != NULL && tok->state == PARENTHESES)
 	{
 		ft_printf_err("syntax error near unexpected token ')'\n");
 		return (1);
@@ -66,10 +66,10 @@ t_state	define_state(char c, int state)
 	}
 	if (state == S_QUOTE_STATE && c == '\'')
 		return (NORMAL);
-	else if(state == S_QUOTE_STATE && c != '\'')
+	else if (state == S_QUOTE_STATE && c != '\'')
 		return (S_QUOTE_STATE);
 	else if (state == D_QUOTE_STATE && c == '"')
 		return (NORMAL);
-	else 
+	else
 		return (D_QUOTE_STATE);
 }

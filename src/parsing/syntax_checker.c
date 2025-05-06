@@ -92,7 +92,7 @@ int	assign_sub(t_token *tok, int valid)
 	return (valid);
 }
 
-int	error_msg(t_token *tok, t_data *data)
+int	syntax_checker(t_token *tok, t_data *data)
 {
 	int	valid;
 

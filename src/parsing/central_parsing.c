@@ -113,7 +113,7 @@ int	central_parsing(char *prompt, t_data *tree)
 			return (err_msg(MEM_ALLOC_MSG, str, 2, 0));
 		tok = last_token(tok);
 	}
-	if (error_msg(tok, tree) == 0)
+	if (syntax_checker(tok, tree) == 0)
 		return (tree_setup(tok->head, tree));
 	return (1);
 }
