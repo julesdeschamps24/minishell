@@ -166,5 +166,7 @@ int content_size(char *env_name, t_data *data, int name_size, t_state state);
 int size_full_str(char *str, t_data *data);
 int which_var(char *name, t_data *data, int name_size);
 
+//to rm 
+void	print_tds(t_tds *tds);
 
 #endif
