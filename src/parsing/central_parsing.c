@@ -90,7 +90,7 @@ static t_tok_data	token_data(char *prompt, int *i)
 	return (data);
 }
 
-int	parsing(char *prompt, t_data *tree)
+int	central_parsing(char *prompt, t_data *tree)
 {
 	int			i;
 	char		*str;

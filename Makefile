@@ -18,14 +18,15 @@ PARSING = init_env.c \
 	init_data.c \
 	binary_tree.c \
 	ll_token.c \
-	parsing_error.c \
+	syntax_checker.c \
 	parsing_utils.c \
-	parsing.c \
+	central_parsing.c \
 	prompt.c \
 	ll_tds.c \
 	recursive_func.c \
 	expand_var.c \
 	size_for_env.c \
+	to_rm.c\
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \
