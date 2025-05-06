@@ -86,7 +86,11 @@ typedef void (*manager_built_in)(t_tds *, t_data *);
 int 				init_env(t_data *data, char **env);
 bool				init_data(t_data *data);
 
+//central_parsing
+int	central_parsing(char *prompt, t_data *tree);
 
+//syntax_checker
+int	syntax_checker(t_token *tok, t_data *data);
 
 int					prompt_display(t_data *data);
 
@@ -149,7 +153,7 @@ void	free_data(t_data *data, int floor);
 
 //ll_tds
 t_tds	*new_tds(void);
-void	create_tds(t_tds *tds, t_token *start, t_token *end);
+int	create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token	*add_cmd(t_tds *new, t_token *args);
 t_token	*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub);
@@ -168,5 +172,7 @@ int which_var(char *name, t_data *data, int name_size);
 
 //to rm 
 void	print_tds(t_tds *tds);
+void	print_tds(t_tds *tds);
+void print_cat(t_cat cat);
 
 #endif

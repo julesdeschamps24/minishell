@@ -44,13 +44,9 @@ int	tree_setup(t_token *args, t_data *data)
 	}
 	head = new_tds();
 	if(!head)
-		return (err_msg(NULL, data, 1, 3));
-	create_tds(head, args, NULL);
-	// if(create_tds(head, args, NULL) == 1)
-	// {
-		// free_token(args);
-		// return (err_msg(MEM_ALLOC_MSG, head, 4, 0));
-	// }
+		return (err_msg(MEM_ALLOC_MSG, args->head, 3, 0));
+	if(create_tds(head, args, NULL) == 1)
+		return (err_msg(NULL, head, 4, 0));
 	data->tds = head;
 	// print_tds(head);
 	return (0);

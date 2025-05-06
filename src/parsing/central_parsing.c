@@ -116,6 +116,6 @@ int	central_parsing(char *prompt, t_data *tree)
 	if (syntax_checker(tok, tree) == 1)
 		return (1);
 	if (tree_setup(tok->head, tree) == 1)
-		return (err_msg(MEM_ALLOC_MSG, tok->head, 3, 0));
+		return (err_msg(NULL, tree, 1, 3));
 	return (0);
 }
