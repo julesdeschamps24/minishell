@@ -22,3 +22,55 @@ void	print_type(t_type type)
 	if (type == D_QUOTE)
 		printf("D_QUOTE\n");
 }
+
+void print_cat(t_cat cat)
+{
+	if(cat == IS_OR)
+		printf("cat: is_or");
+	if(cat == IS_AND)
+		printf("cat: is_and");
+	if(cat == IS_CMD)
+		printf("cat: is_cmd");
+	if(cat == IS_PIPE)
+		printf("cat: is_pipe");
+	if(cat == IS_APPEND)
+		printf("cat: is_append");
+	if(cat == IS_HEREDOC)
+		printf("cat: is_heredoc");
+	if(cat == IS_OUTFILE)
+		printf("cat: is_outfile");
+	if(cat == IS_INFILE)
+		printf("cat: is_infile");
+
+}
+
+void	print_tds(t_tds *tds)
+{
+	int	i;
+
+	i = 0;
+	if (tds->cat == IS_CMD)
+	{
+		while (tds->arg[i])
+		{
+			print_cat(tds->cat);
+			printf("   | cmd: %s\n", tds->arg[i]);
+			i++;
+		}
+	}
+	else
+	{
+			print_cat(tds->cat);
+			printf("   | cmd: %s\n", tds->cmd);
+	}
+	if (tds->left_root != NULL)
+	{
+		printf("  //");
+		print_tds(tds->left_root);
+	}
+	if (tds->right_root != NULL)
+	{
+		printf("   \\\\");
+		print_tds(tds->right_root);
+	}
+}
