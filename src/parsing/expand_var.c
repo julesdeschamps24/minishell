@@ -92,7 +92,6 @@ int	convert_dollar_to_env(char **str, t_data *data)
 	int		size_need;
 	char	*expand_str;
 
-	//
 	size_need = size_full_str((*str), data);
 	expand_str = full_str_with_quotes((*str), size_need, data);
 	remove_quotes(expand_str, NORMAL, 0, 0);
@@ -110,11 +109,11 @@ int	manage_env_expend(t_tds *head, t_data *data)
 		manage_env_expend(head->right_root, data);
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
-		if (head->cat != IS_CMD)
+		if (head->cat != IS_CMD && head->cat != IS_HEREDOC)
 		{
 			convert_dollar_to_env(&head->cmd, data);
 		}
-		else
+		else if(head->cat == IS_CMD)
 		{
 			i = 0;
 			while (head->arg[i])
@@ -123,6 +122,8 @@ int	manage_env_expend(t_tds *head, t_data *data)
 				i++;
 			}
 		}
+		else
+			remove_quotes(head->cmd, NORMAL, 0, 0);
 	}
 	else
 		printf("Not cmd\n");
