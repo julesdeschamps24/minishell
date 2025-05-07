@@ -88,14 +88,12 @@ static t_tok_data	token_data(char *prompt, int *i)
 	return (data);
 }
 
-int	central_parsing(char *prompt, t_data *tree)
+int	central_parsing(char *prompt, t_data *tree, int i)
 {
-	int			i;
 	char		*str;
 	t_token		*tok;
 	t_tok_data	data;
 
-	i = 0;
 	tok = NULL;
 	while (prompt[i])
 	{

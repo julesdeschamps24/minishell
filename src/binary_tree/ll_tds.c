@@ -19,7 +19,7 @@ t_tds	*new_tds(void)
 	return (new);
 }
 
-static t_token	*args_size(t_token *args, int *i)
+t_token	*args_size(t_token *args, int *i)
 {
 	while (args != NULL && args->priority == 4)
 	{
@@ -33,7 +33,7 @@ static t_token	*args_size(t_token *args, int *i)
 	return (args);
 }
 
-static int	init_new_cmd(t_token *args, t_tds *new, int size)
+int	init_new_cmd(t_token *args, t_tds *new, int size)
 {
 	new->cat = IS_CMD;
 	new->arg = malloc(sizeof(char *) * (size + 1));

@@ -7,8 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
-static int	tds_for_operator(t_tds *tds, t_token *start, t_token *begin,
-		t_cat type)
+int	tds_for_operator(t_tds *tds, t_token *start, t_token *begin, t_cat type)
 {
 	t_tds	*new_left;
 	t_tds	*new_right;
@@ -34,8 +33,7 @@ static int	tds_for_operator(t_tds *tds, t_token *start, t_token *begin,
 	return (0);
 }
 
-static int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end,
-		int i)
+int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 {
 	t_token	*begin;
 	t_cat	cat;
@@ -62,7 +60,7 @@ static int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end,
 	return (0);
 }
 
-static int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
+int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
 		t_tds *new_left)
 {
 	if (start->prev != NULL)
@@ -87,7 +85,7 @@ static int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
 	return (0);
 }
 
-static int	priority_for_redirection(t_tds *tds, t_token *start)
+int	priority_for_redirection(t_tds *tds, t_token *start)
 {
 	t_tds	*new_left;
 	t_token	*begin;
@@ -101,8 +99,6 @@ static int	priority_for_redirection(t_tds *tds, t_token *start)
 		if (start->priority == 3 && start->transformed == false)
 		{
 			start = add_redir(tds, start, start->subtype);
-			if (start == NULL)
-				return (1);
 			if (choose_redirection(tds, start, begin, new_left) == 1)
 				return (1);
 		}
@@ -123,11 +119,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 	while (start != NULL)
 	{
 		if (start->priority == 4 && start->transformed == false)
-		{
 			start = add_cmd(tds, start);
-			if (start == NULL)
-				return (1);
-		}
 		start = start->prev;
 	}
 	return (0);

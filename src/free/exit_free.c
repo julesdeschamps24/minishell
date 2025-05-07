@@ -3,25 +3,22 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-void	free_data(t_data *data, int floor)
+void	free_data(t_data *data)
 {
 	int i;
 
 	i = 0;
-	if(floor >= 3)
+	if(data->built_in_name != NULL)
 	{
-		if(data->built_in_name != NULL)
+		while(data->built_in_name[i] != NULL)
 		{
-			while(data->built_in_name[i] != NULL)
-			{
-				free(data->built_in_name[i]);
-				i++;
-			}
-			free(data->built_in_name);
-			i = 0;
+			free(data->built_in_name[i]);
+			i++;
 		}
+		free(data->built_in_name);
+		i = 0;
 	}
-	if (floor >= 2)
+	if (data->env != NULL)
 	{
 		while (data->env[i] != NULL)
 		{
@@ -30,20 +27,21 @@ void	free_data(t_data *data, int floor)
 		}
 		free(data->env);
 	}
-	if (floor >= 1)
-		free(data);
+	free(data);
 }
 
-int	err_msg(char *msg, void *ptr, int floor, int under_floor)
+int	err_msg(char *msg, void *ptr, int floor)
 {
 	if (msg != NULL)
 		write(2, msg, ft_strlen(msg));
 	if (floor == 1)
-		free_data((t_data *)ptr, under_floor);
+		free_data((t_data *)ptr);
 	if(floor == 2)
 		free((char *)ptr);
 	if(floor == 3)
 		free_token((t_token *)ptr);
+	if(floor == 4)
+		free_tds((t_tds *)ptr);
 	return (1);
 }
 

@@ -50,6 +50,9 @@ int	tree_setup(t_token *args, t_data *data)
 		free_token(args->head);
 		return (err_msg(MEM_ALLOC_MSG, head, 4));
 	}
-	data->tds = head;
+	free_token(args->head);
+	// data->tds = head;
+	if(manage_env_expend(head, data) == 0)
+		free_tds(head);
 	return (0);
 }

@@ -80,7 +80,7 @@ int					init_env(t_data *data, char **env);
 bool				init_data(t_data *data);
 
 // central_parsing
-int					central_parsing(char *prompt, t_data *tree);
+int					central_parsing(char *prompt, t_data *tree, int i);
 
 // syntax_checker
 int					syntax_checker(t_token *tok, t_data *data);
@@ -172,5 +172,6 @@ void				print_cat(t_cat cat);
 
 // binary_tree
 bool				cmd_in(t_token *start);
+t_token				*update_token(t_token *args, int i);
 
 #endif
