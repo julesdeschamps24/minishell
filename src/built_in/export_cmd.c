@@ -91,6 +91,7 @@ bool do_export(char *str, t_data *data)
     int nb_equal;
     
     nb_equal = 0;
+    printf("%s\n", str);
     if(!check_str(str, &nb_equal))
     {
         printf("export: \'%s\': not a valid identifier\n", str);
@@ -122,10 +123,15 @@ bool export_cmd(t_tds *tds, t_data *data)
     i = 1;
     while(tds->arg[i])
     {
+        if(data->is_env == true && ft_strncmp(data->path, tds->arg[i], ft_strlen(tds->arg[i])) == 0)
+        {
+            data->env = data->safe_env;
+            i++;
+            continue;
+        }
         if(do_export(tds->arg[i], data) == false)
             return(false);
         i++;
     }
     return(true);
 }
-

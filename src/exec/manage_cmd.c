@@ -45,7 +45,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	pid_t	pid;
 	char	*path;
 
-	if(is_built_in(tds, data) == true && tds->is_near_pipe == true)
+	if(is_built_in(tds, data) == true && tds->is_near_pipe == false)
 	{
 		if(!change_fd(tds, data))
 		{

@@ -21,9 +21,9 @@ static int is_args(char *arg, t_data *data)
     i = 0;
     if(data->is_env == true)
     {
-        j = 0;
         while(data->env[i])
         {
+            j = 0;
             while(data->env[i][j] != '=')
                 j++;
             if(strncmp(data->env[i], arg, j) == 0)
@@ -43,15 +43,19 @@ void unset_cmd(t_tds *tds, t_data *data)
     tds->code_exit = 0;
     if(data->is_env == true)
     {
-        while(tds->arg[i])
+        while(tds->arg[i]) //Fait tout les arguments un par un
         {
+            if(ft_strncmp("PATH", tds->arg[i], 5) == 0)
+            {
+                data->env = NULL;
+                data->is_env = false;
+                break;
+            }
             nb = is_args(tds->arg[i],data);
             if(nb != -1)
                 delete_str(data, nb);
             i++;
         }
-
     }
-
 }
 

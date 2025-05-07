@@ -63,6 +63,7 @@ typedef struct s_tds
 typedef struct s_data
 {
 	char **env;
+	char **safe_env;
 	char *path;
 	char **built_in_name;
 	int exit_code;
@@ -152,7 +153,5 @@ void ft_wait_pid(t_tds* tds, t_data *data);
 void signal_init(t_data *data);
 void free_array(char **array);
 void exec_free(t_data *data);
-
-
 
 #endif

@@ -32,9 +32,6 @@ static int ft_size_env(char **env)
     return(i);
 }
 
-
-
-
 //Initialise les variables env et le bool
 int init_env(t_data *data, char **env)
 {
@@ -62,6 +59,7 @@ int init_env(t_data *data, char **env)
     }
 	data->env[i] = NULL;
     init_path(data);
+    data->safe_env = data->env;
     data->is_env = true;
     return(0);
 }
