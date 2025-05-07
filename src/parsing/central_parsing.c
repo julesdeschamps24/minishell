@@ -52,11 +52,9 @@ static void	init_token_data(t_tok_data *data, int **i, char c)
 
 static int	break_conditions(char c, t_type now_type, t_tok_data data)
 {
-	if (ft_isspace(c))
-		return (1);
-	if ((now_type == PAR || now_type == OPERATOR || now_type == REDIRECTION)
-		&& data.state == NORMAL && (data.type == WORD || data.type == D_QUOTE
-			|| data.type == S_QUOTE))
+	if ((ft_isspace(c) || (now_type == PAR || now_type == OPERATOR
+				|| now_type == REDIRECTION)) && data.state == NORMAL
+		&& (data.type == WORD || data.type == D_QUOTE || data.type == S_QUOTE))
 		return (1);
 	if ((data.type == OPERATOR || data.type == REDIRECTION) && (data.len >= 2
 			|| data.type != now_type))

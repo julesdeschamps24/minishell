@@ -2,6 +2,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int add_quotes(char ***str, int i, char quote_type)
+{
+	char add_quote;
+
+	if(quote_type == '\"')
+		add_quote = '\'';
+	else
+		add_quote = '\"';
+	(**str)[i] = add_quote;
+	(**str)[i + 1] = quote_type;
+	(**str)[i + 2] = add_quote;
+	return (2);
+}
+
 void	add_var_content(char **str, t_env_expand env, t_data *data,
 		t_state state)
 {
@@ -20,7 +34,10 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	}
 	while (data->env[j][i])
 	{
-		(*str)[env.i] = data->env[j][i];
+		if(data->env[j][i] == '\'' || data->env[j][i] == '\"')
+			env.i += add_quotes(&str, env.i, data->env[j][i]);
+		else
+			(*str)[env.i] = data->env[j][i];
 		env.i++;
 		i++;
 	}

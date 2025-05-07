@@ -2,6 +2,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int strlen_for_var(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if(str[i] == '\'' || str[i] == '\"')
+			i += 2;
+		i++;
+	}
+	return (i);
+}
+
 int name_size(char *str)
 {
 	int size;
@@ -24,7 +38,7 @@ int content_size(char *env_name, t_data *data, int name_size, t_state state)
 	{
 		if(ft_strncmp(env_name, data->env[i], name_size) == 0 && data->env[i][name_size] == '=')
 		{
-			size = ft_strlen(&data->env[i][name_size + 1]);
+			size = strlen_for_var(&data->env[i][name_size + 1]);
 			return (size);
 		}
 		i++;

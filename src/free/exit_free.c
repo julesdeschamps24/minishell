@@ -62,21 +62,21 @@ void	free_array(char **array)
 		free(array);
 	}
 }
-void free_tds(t_tds *tds)
-{
-	if(!tds)
-		return;
-	free_tds(tds->left_root);
-	free_tds(tds->right_root);
-	if(tds->cmd)
-		free(tds->cmd);
-	free_array(tds->arg);
-	if(tds->fd_rr)
-		free(tds->fd_rr);
-	if(tds->fd_ww)
-		free(tds->fd_ww);
-	free(tds);
-}
+// void free_tds(t_tds *tds)
+// {
+	// if(!tds)
+		// return;
+	// free_tds(tds->left_root);
+	// free_tds(tds->right_root);
+	// if(tds->cmd)
+		// free(tds->cmd);
+	// free_array(tds->arg);
+	// if(tds->fd_rr)
+		// free(tds->fd_rr);
+	// if(tds->fd_ww)
+		// free(tds->fd_ww);
+	// free(tds);
+// }
 
 void exec_free(t_data *data)
 {
@@ -89,8 +89,8 @@ void exec_free(t_data *data)
 		free(data->old_pwd);
 	if(data->pwd)
 		free(data->pwd);
-	if(data->tds)
-		free_tds(data->tds);	
+	// if(data->tds)
+		// free_tds(data->tds);	
 }
 // void	free_array(char **array)
 // {
