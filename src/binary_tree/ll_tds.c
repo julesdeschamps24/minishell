@@ -19,19 +19,30 @@ t_tds	*new_tds(void)
 	return (new);
 }
 
-static t_token	*remove_token(t_token *args, int i)
+static t_token	*args_size(t_token *args, int *i)
 {
-	int	j;
-
-	j = 1;
-	while (j < i && args->prev != NULL)
+	while (args != NULL && args->priority == 4)
 	{
-		args->transformed = true;
+		(*i)++;
+		if (args->prev == NULL)
+			break ;
+		if (args->prev->priority != 4)
+			break ;
 		args = args->prev;
-		j++;
 	}
-	args->transformed = true;
 	return (args);
+}
+
+static int	init_new_cmd(t_token *args, t_tds *new, int size)
+{
+	new->cat = IS_CMD;
+	new->arg = malloc(sizeof(char *) * (size + 1));
+	if (!new->arg)
+		return (1);
+	new->cmd = ft_strdup(args->content);
+	if (!new->cmd)
+		return (1);
+	return (0);
 }
 
 t_token	*add_cmd(t_tds *new, t_token *args)
@@ -41,26 +52,14 @@ t_token	*add_cmd(t_tds *new, t_token *args)
 
 	i = 0;
 	j = 0;
-	while (args != NULL && args->priority == 4)
-	{
-		i++;
-		if (args->prev == NULL)
-			break ;
-		if (args->prev->priority != 4)
-			break ;
-		args = args->prev;
-	}
-	new->arg = malloc(sizeof(char *) * (i + 1));
-	if (!new->arg)
-	{
-		write(2, "ERROR TO MANAGE\n", 16);
-		exit(1);
-	}
-	new->cmd = args->content;
-	new->cat = IS_CMD;
+	args = args_size(args, &i);
+	if (init_new_cmd(args, new, i) == 1)
+		return (NULL);
 	while (j < i)
 	{
-		new->arg[j] = args->content;
+		new->arg[j] = ft_strdup(args->content);
+		if (!new->arg[j])
+			return (NULL);
 		j++;
 		if (args->next == NULL)
 			break ;
@@ -69,36 +68,30 @@ t_token	*add_cmd(t_tds *new, t_token *args)
 		args = args->next;
 	}
 	new->arg[j] = NULL;
-	return (remove_token(args, i));
-}
-
-t_token	*add_operator(t_tds *new, t_token *args, t_cat op)
-{
-	new->cat = op;
-	new->arg = NULL;
-	new->cmd = NULL;
-	return (remove_token(args, 1));
+	return (update_token(args, i));
 }
 
 t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
 {
-	new->cmd = args->content;
+	new->cmd = ft_strdup(args->content);
+	if (new->cmd == NULL)
+		return (NULL);
 	if (sub == HEREDOC)
 		new->cat = IS_HEREDOC;
 	else if (sub == R_IN)
 	{
 		new->cat = IS_INFILE;
-		new->fd_rr = args->content;
+		new->fd_rr = new->cmd;
 	}
 	else if (sub == R_OUT)
 	{
 		new->cat = IS_OUTFILE;
-		new->fd_ww = args->content;
+		new->fd_ww = new->cmd;
 	}
 	else
 	{
 		new->cat = IS_APPEND;
 		new->fd_ww = args->content;
 	}
-	return (remove_token(args, 2));
+	return (update_token(args, 2));
 }

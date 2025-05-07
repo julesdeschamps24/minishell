@@ -20,3 +20,26 @@ bool	cmd_in(t_token *start)
 	}
 	return (is_cmd);
 }
+
+t_token	*add_operator(t_tds *new, t_token *args, t_cat op)
+{
+	new->cat = op;
+	new->arg = NULL;
+	new->cmd = NULL;
+	return (update_token(args, 1));
+}
+
+t_token	*update_token(t_token *args, int i)
+{
+	int	j;
+
+	j = 1;
+	while (j < i && args->prev != NULL)
+	{
+		args->transformed = true;
+		args = args->prev;
+		j++;
+	}
+	args->transformed = true;
+	return (args);
+}
