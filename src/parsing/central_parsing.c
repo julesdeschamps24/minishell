@@ -27,7 +27,7 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 		{
 			data.close = true;
 			data.start += 1;
-			data.len -= 2;
+			data.len -= 3;
 			break ;
 		}
 		if (last > first)
@@ -36,13 +36,30 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 	return (data);
 }
 
-static void	init_token_data(t_tok_data *data, int i, char c)
+static void	init_token_data(t_tok_data *data, int **i, char c)
 {
-	(*data).len = 0;
-	(*data).start = (i);
-	(*data).close = false;
+	(*data).len = 1;
+	(*data).start = (**i);
 	(*data).type = define_type(c);
-	(*data).state = define_state(c, 1);
+	(*data).state = define_state(c, NORMAL);
+	if ((*data).state != PARENTHESES)
+		(**i)++;
+	if ((*data).state != NORMAL)
+		(*data).close = false;
+	else
+		(*data).close = true;
+}
+
+static int	break_conditions(char c, t_type now_type, t_tok_data data)
+{
+	if ((ft_isspace(c) || (now_type == PAR || now_type == OPERATOR
+				|| now_type == REDIRECTION)) && data.state == NORMAL
+		&& (data.type == WORD || data.type == D_QUOTE || data.type == S_QUOTE))
+		return (1);
+	if ((data.type == OPERATOR || data.type == REDIRECTION) && (data.len >= 2
+			|| data.type != now_type))
+		return (1);
+	return (0);
 }
 
 static t_tok_data	token_data(char *prompt, int *i)
@@ -50,30 +67,28 @@ static t_tok_data	token_data(char *prompt, int *i)
 	t_tok_data	data;
 	t_type		now_type;
 
-	init_token_data(&data, *i, prompt[*i]);
+	init_token_data(&data, &i, prompt[*i]);
 	if (data.state == PARENTHESES)
 		data = manage_par(prompt, &i, data);
 	while (prompt[*i] && data.type != PAR)
 	{
-		(*i)++;
 		now_type = define_type(prompt[*i]);
-		if (data.type == now_type && data.state != NORMAL)
-		{
+		if ((now_type == S_QUOTE && data.state == S_QUOTE_STATE)
+			|| (now_type == D_QUOTE && data.state == D_QUOTE_STATE))
 			data.close = true;
-			data.start += 1;
-			(*i)++;
+		if (data.state == NORMAL && (now_type == S_QUOTE
+				|| now_type == D_QUOTE))
+			data.close = false;
+		if (break_conditions(prompt[*i], now_type, data) == 1)
 			break ;
-		}
+		data.state = define_state(prompt[*i], data.state);
 		data.len++;
-		if (((ft_strchr(" \t\n\v\f\r", prompt[*i]) || data.type != now_type)
-				|| ((data.type == REDIRECTION || data.type == OPERATOR)
-					&& data.len >= 2)) && data.state == NORMAL)
-			break ;
+		(*i)++;
 	}
 	return (data);
 }
 
-int	parsing(char *prompt, t_data *tree)
+int	central_parsing(char *prompt, t_data *tree)
 {
 	int			i;
 	char		*str;
@@ -96,7 +111,9 @@ int	parsing(char *prompt, t_data *tree)
 			return (err_msg(MEM_ALLOC_MSG, str, 2, 0));
 		tok = last_token(tok);
 	}
-	if (error_msg(tok, tree) == 0)
-		return (tree_setup(tok->head, tree));
-	return (1);
+	if (syntax_checker(tok, tree) == 1)
+		return (1);
+	if (tree_setup(tok->head, tree) == 1)
+		return (err_msg(NULL, tree, 1, 3));
+	return (0);
 }

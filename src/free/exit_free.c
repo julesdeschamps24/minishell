@@ -10,13 +10,16 @@ void	free_data(t_data *data, int floor)
 	i = 0;
 	if(floor >= 3)
 	{
-		while(data->built_in_name[i]  != NULL)
+		if(data->built_in_name != NULL)
 		{
-			free(data->built_in_name[i]);
-			i++;
+			while(data->built_in_name[i] != NULL)
+			{
+				free(data->built_in_name[i]);
+				i++;
+			}
+			free(data->built_in_name);
+			i = 0;
 		}
-		free(data->built_in_name);
-		i = 0;
 	}
 	if (floor >= 2)
 	{
@@ -59,21 +62,21 @@ void	free_array(char **array)
 		free(array);
 	}
 }
-void free_tds(t_tds *tds)
-{
-	if(!tds)
-		return;
-	free_tds(tds->left_root);
-	free_tds(tds->right_root);
-	if(tds->cmd)
-		free(tds->cmd);
-	free_array(tds->arg);
-	if(tds->fd_rr)
-		free(tds->fd_rr);
-	if(tds->fd_ww)
-		free(tds->fd_ww);
-	free(tds);
-}
+// void free_tds(t_tds *tds)
+// {
+	// if(!tds)
+		// return;
+	// free_tds(tds->left_root);
+	// free_tds(tds->right_root);
+	// if(tds->cmd)
+		// free(tds->cmd);
+	// free_array(tds->arg);
+	// if(tds->fd_rr)
+		// free(tds->fd_rr);
+	// if(tds->fd_ww)
+		// free(tds->fd_ww);
+	// free(tds);
+// }
 
 void exec_free(t_data *data)
 {
@@ -86,8 +89,8 @@ void exec_free(t_data *data)
 		free(data->old_pwd);
 	if(data->pwd)
 		free(data->pwd);
-	if(data->tds)
-		free_tds(data->tds);	
+	// if(data->tds)
+		// free_tds(data->tds);	
 }
 // void	free_array(char **array)
 // {

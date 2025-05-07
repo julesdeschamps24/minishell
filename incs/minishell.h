@@ -27,6 +27,13 @@
 
 extern int status_signal;
 
+typedef struct s_env_expand
+{
+	char *str;
+	char *var;
+	int i;
+}		t_env_expand;
+
 typedef enum s_cat
 {
 	IS_CMD,
@@ -37,7 +44,6 @@ typedef enum s_cat
 	IS_OUTFILE,
 	IS_HEREDOC,
 	IS_APPEND,
-	IS_UNINIT
 }					t_cat;
 
 typedef struct s_tds
@@ -81,7 +87,11 @@ typedef void (*manager_built_in)(t_tds *, t_data *);
 int 				init_env(t_data *data, char **env);
 bool				init_data(t_data *data);
 
+//central_parsing
+int	central_parsing(char *prompt, t_data *tree);
 
+//syntax_checker
+int	syntax_checker(t_token *tok, t_data *data);
 
 int					prompt_display(t_data *data);
 
@@ -144,7 +154,7 @@ void	free_data(t_data *data, int floor);
 
 //ll_tds
 t_tds	*new_tds(void);
-void	create_tds(t_tds *tds, t_token *start, t_token *end);
+int	create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token	*add_cmd(t_tds *new, t_token *args);
 t_token	*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub);
@@ -153,5 +163,18 @@ void ft_wait_pid(t_tds* tds, t_data *data);
 void signal_init(t_data *data);
 void free_array(char **array);
 void exec_free(t_data *data);
+
+
+//expand_var
+int name_size(char *str);
+int manage_env_expend(t_tds *head, t_data *data);
+int content_size(char *env_name, t_data *data, int name_size, t_state state);
+int size_full_str(char *str, t_data *data);
+int which_var(char *name, t_data *data, int name_size);
+
+//to rm 
+void	print_tds(t_tds *tds);
+void	print_tds(t_tds *tds);
+void print_cat(t_cat cat);
 
 #endif

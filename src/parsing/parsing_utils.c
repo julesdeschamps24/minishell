@@ -24,8 +24,13 @@ int	check_unclosed(t_token *tok, int valid)
 	{
 		if (tok->type == PAR)
 			ft_printf_err("%s", UNCLOSED_PAR);
-		if (tok->type == SIMPLE_QUOTES || tok->type == DOUBLE_QUOTES)
+		else
 			ft_printf_err("%s", UNCLOSED_QUOTE);
+		return (1);
+	}
+	if(tok->content != NULL && tok->state == PARENTHESES)
+	{
+		ft_printf_err("syntax error near unexpected token ')'\n");
 		return (1);
 	}
 	return (0);
@@ -40,32 +45,31 @@ t_type	define_type(char c)
 	if (c == '(' || c == ')')
 		return (PAR);
 	if (c == '\'')
-		return (SIMPLE_QUOTES);
+		return (S_QUOTE);
 	if (c == '"')
-		return (DOUBLE_QUOTES);
-	if (c != '\0')
-		return (WORD);
+		return (D_QUOTE);
 	else
-		return (T_NULL);
+		return (WORD);
 }
 
 t_state	define_state(char c, int state)
 {
-	if (state == NORMAL || state == S_NULL)
+	if (state == NORMAL)
 	{
 		if (c == '"')
-			return (DOUBLE_QUOTE);
+			return (D_QUOTE_STATE);
 		if (c == '\'')
-			return (SIMPLE_QUOTE);
+			return (S_QUOTE_STATE);
 		if (c == '(' || c == ')')
 			return (PARENTHESES);
 		return (NORMAL);
 	}
-	if (state == SIMPLE_QUOTE)
-		return (SIMPLE_QUOTE);
-	if (state == DOUBLE_QUOTE)
-		return (DOUBLE_QUOTE);
-	if (state == PARENTHESES)
-		return (PARENTHESES);
-	return (S_NULL);
+	if (state == S_QUOTE_STATE && c == '\'')
+		return (NORMAL);
+	else if(state == S_QUOTE_STATE && c != '\'')
+		return (S_QUOTE_STATE);
+	else if (state == D_QUOTE_STATE && c == '"')
+		return (NORMAL);
+	else 
+		return (D_QUOTE_STATE);
 }
