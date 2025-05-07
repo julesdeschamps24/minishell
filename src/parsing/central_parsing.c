@@ -106,14 +106,14 @@ int	central_parsing(char *prompt, t_data *tree)
 		data = token_data(prompt, &i);
 		str = ft_substr(prompt, data.start, data.len);
 		if (!str)
-			return (err_msg(MEM_ALLOC_MSG, NULL, 0, 0));
+			return (err_msg(MEM_ALLOC_MSG, NULL, 0));
 		if (append_token(str, &tok, data) == 1)
-			return (err_msg(MEM_ALLOC_MSG, str, 2, 0));
+			return (err_msg(MEM_ALLOC_MSG, str, 2));
 		tok = last_token(tok);
 	}
 	if (syntax_checker(tok, tree) == 1)
 		return (1);
 	if (tree_setup(tok->head, tree) == 1)
-		return (err_msg(NULL, tree, 1, 3));
+		return (err_msg(NULL, tree, 1));
 	return (0);
 }
