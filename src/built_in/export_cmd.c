@@ -22,6 +22,8 @@ bool insert_str(t_data *data, char *str)
     temp[i+1] = ft_strdup(str);
     if(temp[i+1] == NULL)
         return(false);
+    temp[i+2] = NULL;
+    data->env = temp;
     return(true);
 }
 
@@ -37,7 +39,7 @@ bool check_str(char *str, int *nb_equal)
     {
         if(str[i] == '=')
             (*nb_equal)++;
-        if((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_' && (str[i] < '0' || str[i] > '9') && str[i] != '=')
+        if((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_' && (str[i] < '0' || str[i] > '9') && str[i] != '=' && str[i] != ':')
             return(false);
         i++;
     }
@@ -91,7 +93,6 @@ bool do_export(char *str, t_data *data)
     int nb_equal;
     
     nb_equal = 0;
-    printf("%s\n", str);
     if(!check_str(str, &nb_equal))
     {
         printf("export: \'%s\': not a valid identifier\n", str);
@@ -116,6 +117,18 @@ bool do_export(char *str, t_data *data)
     return(true);
 }
 
+static void print_array(char **env)
+{
+    int i;
+
+    i = 0;
+    while(env[i])
+    {
+        printf("%s\n", env[i]);
+        i++;
+    }
+}
+
 bool export_cmd(t_tds *tds, t_data *data)
 {
     int i;
@@ -123,9 +136,12 @@ bool export_cmd(t_tds *tds, t_data *data)
     i = 1;
     while(tds->arg[i])
     {
-        if(data->is_env == true && ft_strncmp(data->path, tds->arg[i], ft_strlen(tds->arg[i])) == 0)
+        // printf("strlen %d\n", ft_strlen(tds->arg[i]));
+        // printf("strncmp = %d\n", ft_strncmp(data->path, tds->arg[i], ft_strlen(tds->arg[i])));
+        if(data->is_env == false && ft_strncmp(data->path, tds->arg[i], ft_strlen(tds->arg[i])) == 0)
         {
             data->env = data->safe_env;
+            data->is_env = true;
             i++;
             continue;
         }

@@ -1,5 +1,20 @@
 #include "minishell.h"
 
+//Choses a transmettre
+//fd_r
+fd_w
+fd_ww
+fd_rr
+is_near_pipe
+is_in_infile
+is_in_outfile
+
+
+void manage_append(t_tds *tds, t_data *data)
+{
+	
+}
+
 static void update_redir_infile(t_tds *tds, t_data *data)
 {
 	int fd;
@@ -19,7 +34,9 @@ static void update_redir_infile(t_tds *tds, t_data *data)
 		}
 		close(fd);
 		tds->left_root->fd_rr = ft_strdup(tds->fd_rr); //PROTECT
+		tds->is_in_infile = true;
 	}
+	tds->left_root->is_in_infile = true;
 	if (tds->fd_w == -2)
 	{
 		tds->left_root->fd_w = tds->fd_w;
@@ -43,7 +60,7 @@ void	manage_infile(t_tds *tds, t_data *data)
 		pid = waitpid(-1, &status, 0);
 		WEXITSTATUS(status);
 		tds->code_exit = status;
-	}
+	}    
 }
 
 static void update_redir_outfile(t_tds *tds, t_data *data)

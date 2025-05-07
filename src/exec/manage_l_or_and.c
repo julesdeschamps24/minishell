@@ -1,5 +1,11 @@
 #include "minishell.h"
 
+void manage_append(t_tds *tds, t_data *data)
+{
+
+}
+
+
 void	manage_pipe(t_tds *tds, t_data *data)
 {
 	int	fd[2];
