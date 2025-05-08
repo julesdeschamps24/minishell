@@ -2,11 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int add_quotes(char ***str, int i, char quote_type)
+int	add_quotes(char ***str, int i, char quote_type)
 {
-	char add_quote;
+	char	add_quote;
 
-	if(quote_type == '\"')
+	if (quote_type == '\"')
 		add_quote = '\'';
 	else
 		add_quote = '\"';
@@ -34,7 +34,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	}
 	while (data->env[j][i])
 	{
-		if(data->env[j][i] == '\'' || data->env[j][i] == '\"')
+		if (data->env[j][i] == '\'' || data->env[j][i] == '\"')
 			env.i += add_quotes(&str, env.i, data->env[j][i]);
 		else
 			(*str)[env.i] = data->env[j][i];
@@ -93,7 +93,7 @@ void	remove_quotes(char *str, t_state state, int i, int j)
 				|| state != S_QUOTE_STATE))
 		{
 			if ((read[i] != '\"' && read[i] != '\'' && state == NORMAL)
-				|| state != NORMAL)
+					|| state != NORMAL)
 			{
 				str[j] = read[i];
 				j++;
@@ -104,45 +104,8 @@ void	remove_quotes(char *str, t_state state, int i, int j)
 	str[j] = '\0';
 }
 
-int	convert_dollar_to_env(char **str, t_data *data)
-{
-	int		size_need;
-	char	*expand_str;
+// c'est uniquement sur les infiles donc on supprime le node en lui meme et tout ce qu'il content en dessous
 
-	size_need = size_full_str((*str), data);
-	expand_str = full_str_with_quotes((*str), size_need, data);
-	remove_quotes(expand_str, NORMAL, 0, 0);
-	(*str) = expand_str;
-	return (0);
-}
+// int ambious_redir_check(char *str, )
 
-int	manage_env_expend(t_tds *head, t_data *data)
-{
-	int	i;
 
-	if (head->left_root != NULL)
-		manage_env_expend(head->left_root, data);
-	if (head->right_root != NULL)
-		manage_env_expend(head->right_root, data);
-	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
-	{
-		if (head->cat != IS_CMD && head->cat != IS_HEREDOC)
-		{
-			convert_dollar_to_env(&head->cmd, data);
-		}
-		else if(head->cat == IS_CMD)
-		{
-			i = 0;
-			while (head->arg[i])
-			{
-				convert_dollar_to_env(&head->arg[i], data);
-				i++;
-			}
-		}
-		else
-			remove_quotes(head->cmd, NORMAL, 0, 0);
-	}
-	else
-		printf("Not cmd\n");
-	return (0);
-}
