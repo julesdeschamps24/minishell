@@ -110,8 +110,9 @@ int	central_parsing(char *prompt, t_data *tree, int i)
 		tok = last_token(tok);
 	}
 	if (syntax_checker(tok, tree) == 1)
-		return (1);
+		return (err_msg(NULL, tok->head, 3));
 	if (tree_setup(tok->head, tree) == 1)
 		return (err_msg(NULL, tree, 1));
+	free_token(tok->head);
 	return (0);
 }
