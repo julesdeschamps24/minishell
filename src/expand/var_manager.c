@@ -1,4 +1,5 @@
 #include "minishell.h"
+#include "error.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -6,23 +7,28 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	int		size_need;
 	char	*expand_str;
+	int		result;
 
 	size_need = size_full_str((*str), data);
+	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
+	{
+		// result = ambious_redir_check((*str), data, size_need, NORMAL);
+		// if (result == 1)
+		// {
+			// ft_printf_err("%s : %s", (*str), AMBIOUS_REDIR);
+			// free_tds(tds);
+			// tds = NULL;
+			// return (0);
+		// }
+		// if (result == 2)
+			// return (1);
+	}
 	expand_str = full_str_with_quotes((*str), size_need, data);
 	if (!expand_str)
 		return (1);
 	remove_quotes(expand_str, NORMAL, 0, 0);
 	if (cat == IS_CMD)
 		free(*str);
-	// if(cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
-	// {
-	// if(ambious_redir_check((*str)) == 1)
-	// {
-	// free_tds(tds);
-	// tds = NULL;
-	// return(0);
-	// }
-	// }
 	(*str) = expand_str;
 	return (0);
 }

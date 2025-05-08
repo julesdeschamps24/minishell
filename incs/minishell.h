@@ -164,10 +164,18 @@ int					content_size(char *env_name, t_data *data, int name_size,
 						t_state state);
 int					size_full_str(char *str, t_data *data);
 int					which_var(char *name, t_data *data, int name_size);
-int expand_monitoring(t_tds *head, t_data *data);
-int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds);
+int					expand_monitoring(t_tds *head, t_data *data);
+int					convert_dollar_to_env(char **str, t_data *data, t_cat cat,
+						t_tds *tds);
+void				remove_quotes(char *str, t_state state, int i, int j);
+char				*full_str_with_quotes(char *old_str, int size, t_data *data,
+						t_state state);
+int					ambious_redir_check(char *str, t_data *data, int size,
+						t_state state);
+int	add_quotes(char ***str, int i, char quote_type);
+t_env_expand	init_expand(char *str, int i);
+void	no_dollar_condition(char *str, char *old_str, int *i, int *j);
 void	remove_quotes(char *str, t_state state, int i, int j);
-char	*full_str_with_quotes(char *old_str, int size, t_data *data);
 
 // to rm
 void				print_tds(t_tds *tds);
