@@ -1,5 +1,6 @@
 #include "minishell.h"
 #include "error.h"
+#include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -12,18 +13,17 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 	size_need = size_full_str((*str), data);
 	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
 	{
-		// result = ambious_redir_check((*str), data, size_need, NORMAL);
-		// if (result == 1)
-		// {
-			// ft_printf_err("%s : %s", (*str), AMBIOUS_REDIR);
-			// free_tds(tds);
-			// tds = NULL;
-			// return (0);
-		// }
-		// if (result == 2)
-			// return (1);
+		result = ambious_redir_check((*str), data);
+		if (result == 1)
+		{
+			ft_printf_err("%s : %s", (*str), AMBIOUS_REDIR);
+			tds->is_ambigous = true;
+			return (0);
+		}
+		if (result == 2)
+			return (1);
 	}
-	expand_str = full_str_with_quotes((*str), size_need, data, tds);
+	expand_str = full_str_with_quotes((*str), size_need, data, NORMAL);
 	if (!expand_str)
 		return (1);
 	remove_quotes(expand_str, NORMAL, 0, 0);

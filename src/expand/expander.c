@@ -30,6 +30,25 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	(*str)[env.i] = '\0';
 }
 
+int ambious_redir_check(char *str, t_data *data)
+{
+	int i;
+	int var_loc;
+
+	i = 0;
+	while(str[i])
+	{
+		if(str[i] == '$')
+		{
+			var_loc = which_var(&str[i + 1], data, name_size(&str[i]));
+			if(var_loc == -1)
+				return (1);
+		}
+		i++;
+	}
+	return (0);
+}
+
 char	*full_str_with_quotes(char *old_str, int size, t_data *data,
 		t_state state)
 {

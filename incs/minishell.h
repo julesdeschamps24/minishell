@@ -44,6 +44,7 @@ typedef struct s_tds
 	char			*cmd;
 	char			**arg;
 	int				fd_r;
+	bool			is_ambigous;
 	bool			in_redir;
 	bool			is_here_doc;
 	bool			is_near_pipe;
