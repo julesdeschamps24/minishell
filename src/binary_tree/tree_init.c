@@ -110,9 +110,6 @@ int	priority_for_redirection(t_tds *tds, t_token *start)
 
 int	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
-	t_token	*begin;
-
-	begin = start;
 	if (priority_loop_for_operator(tds, start, end, 0) == 1)
 		return (1);
 	if (priority_for_redirection(tds, start) == 1)
@@ -120,7 +117,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 	while (start != NULL)
 	{
 		if (start->priority == 4 && start->transformed == false)
-			start = add_cmd(tds, start);
+			start = add_cmd(tds, start, 0);
 		start = start->prev;
 	}
 	return (0);

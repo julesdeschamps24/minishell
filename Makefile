@@ -33,6 +33,7 @@ BINARY_TREE = binary_tree_setup.c \
 EXPAND = expander.c \
 	size_for_env.c \
 	var_manager.c \
+	expand_utils.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \

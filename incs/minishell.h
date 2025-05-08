@@ -148,7 +148,7 @@ void				free_tds(t_tds *head);
 // ll_tds
 t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
-t_token				*add_cmd(t_tds *new, t_token *args);
+t_token	*add_cmd(t_tds *new, t_token *args, int size);
 t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token				*add_redir(t_tds *new, t_token *args, t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
@@ -170,8 +170,7 @@ int					convert_dollar_to_env(char **str, t_data *data, t_cat cat,
 void				remove_quotes(char *str, t_state state, int i, int j);
 char				*full_str_with_quotes(char *old_str, int size, t_data *data,
 						t_state state);
-int					ambious_redir_check(char *str, t_data *data, int size,
-						t_state state);
+int					ambious_redir_check(char *str, t_data *data);
 int	add_quotes(char ***str, int i, char quote_type);
 t_env_expand	init_expand(char *str, int i);
 void	no_dollar_condition(char *str, char *old_str, int *i, int *j);
