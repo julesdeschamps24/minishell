@@ -21,9 +21,10 @@ t_tds	*new_tds(void)
 
 t_token	*args_size(t_token *args, int *i, int *size)
 {
+	t_token *end;
+
 	while (args != NULL && args->priority >= 3)
 	{
-		(*i)++;
 		if(args->priority == 4)
 			(*size)++;
 		if (args->prev == NULL)
@@ -32,7 +33,18 @@ t_token	*args_size(t_token *args, int *i, int *size)
 			break ;
 		args = args->prev;
 	}
-	return (args);
+	end = args;
+	while (args != NULL && args->priority >= 3)
+	{
+		(*i)++;
+		if (args->next == NULL)
+			break ;
+		if (args->next->priority < 3)
+			break ;
+		args = args->next;
+	}
+
+	return (end);
 }
 
 int	init_new_cmd(t_token *args, t_tds *new, int size)
@@ -59,6 +71,7 @@ t_token	*add_cmd(t_tds *new, t_token *args, int size)
 	i = 0;
 	j = 0;
 	args = args_size(args, &i, &size);
+	printf("%s | i: %d | size: %d\n", args->content, i, size);
 	if (init_new_cmd(args, new, size) == 1)
 		return (NULL);
 	while (j < i)

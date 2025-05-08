@@ -11,10 +11,8 @@ void	free_tds(t_tds *head)
 		free_tds(head->right_root);
 	if (head->left_root != NULL)
 		free_tds(head->left_root);
-	if (head->fd_rr != NULL)
-		free(head->fd_rr);
-	if (head->fd_ww != NULL)
-		free(head->fd_ww);
+	if (head->cmd != NULL)
+		free(head->cmd);
 	if (head->arg != NULL)
 	{
 		i = 0;
@@ -25,8 +23,6 @@ void	free_tds(t_tds *head)
 		}
 		free(head->arg);
 	}
-	if (head->cmd != NULL)
-		free(head->cmd);
 	free(head);
 }
 
