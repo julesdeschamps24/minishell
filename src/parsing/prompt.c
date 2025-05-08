@@ -19,12 +19,13 @@ int	prompt_display(t_data *data)
 		{
 			if(central_parsing(prompt, data, 0) == 0)
 			{
-				printf("%d\n", data->tds->cat);
-				// if(manage_env_expend(data->tds, data) == 0)
-					print_tds(data->tds);
+				if(expand_monitoring(data->tds, data) == 0)
+				{
 					// tds_exec(data->tds, data);
-			// ft_wait_pid(data->tds, data);
-			free_tds(data->tds);
+					// ft_wait_pid(data->tds, data);
+					print_tds(data->tds);
+					free_tds(data->tds);
+				}
 			}
 			add_history(prompt);
 		// if(data->tds != NULL)

@@ -23,12 +23,11 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 		// if (result == 2)
 			// return (1);
 	}
-	expand_str = full_str_with_quotes((*str), size_need, data);
+	expand_str = full_str_with_quotes((*str), size_need, data, tds);
 	if (!expand_str)
 		return (1);
 	remove_quotes(expand_str, NORMAL, 0, 0);
-	if (cat == IS_CMD)
-		free(*str);
+	free(*str);
 	(*str) = expand_str;
 	return (0);
 }
