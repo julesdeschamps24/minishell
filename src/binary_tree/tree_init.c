@@ -117,7 +117,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 	while (start != NULL)
 	{
 		if (start->priority == 4 && start->transformed == false)
-			start = add_cmd(tds, start, 0);
+			start = add_cmd(tds, start, 0, 0);
 		start = start->prev;
 	}
 	return (0);

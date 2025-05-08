@@ -148,7 +148,7 @@ void				free_tds(t_tds *head);
 // ll_tds
 t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
-t_token	*add_cmd(t_tds *new, t_token *args, int size);
+t_token	*add_cmd(t_tds *new, t_token *args, int size, int k);
 t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token				*add_redir(t_tds *new, t_token *args, t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);

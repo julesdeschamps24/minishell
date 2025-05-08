@@ -21,11 +21,11 @@ t_tds	*new_tds(void)
 
 t_token	*args_size(t_token *args, int *i, int *size)
 {
-	t_token *end;
+	t_token	*end;
 
 	while (args != NULL && args->priority >= 3)
 	{
-		if(args->priority == 4)
+		if (args->priority == 4)
 			(*size)++;
 		if (args->prev == NULL)
 			break ;
@@ -43,13 +43,12 @@ t_token	*args_size(t_token *args, int *i, int *size)
 			break ;
 		args = args->next;
 	}
-
 	return (end);
 }
 
 int	init_new_cmd(t_token *args, t_tds *new, int size)
 {
-	while(args->priority != 4)
+	while (args->priority != 4)
 		args = args->next;
 	new->cat = IS_CMD;
 	new->arg = malloc(sizeof(char *) * (size + 1));
@@ -61,22 +60,28 @@ int	init_new_cmd(t_token *args, t_tds *new, int size)
 	return (0);
 }
 
-t_token	*add_cmd(t_tds *new, t_token *args, int size)
+bool	need_break(t_token *arg)
+{
+	if (arg->next == NULL)
+		return (true);
+	if (arg->next->priority < 3)
+		return (true);
+	return (false);
+}
+
+t_token	*add_cmd(t_tds *new, t_token *args, int size, int k)
 {
 	int	i;
 	int	j;
-	int k;
 
-	k = 0;
 	i = 0;
 	j = 0;
 	args = args_size(args, &i, &size);
-	printf("%s | i: %d | size: %d\n", args->content, i, size);
 	if (init_new_cmd(args, new, size) == 1)
 		return (NULL);
 	while (j < i)
 	{
-		if(args->priority == 4)
+		if (args->priority == 4)
 		{
 			new->arg[k] = ft_strdup(args->content);
 			if (!new->arg[k])
@@ -84,37 +89,10 @@ t_token	*add_cmd(t_tds *new, t_token *args, int size)
 			k++;
 		}
 		j++;
-		if (args->next == NULL)
-			break ;
-		if (args->next->priority < 3)
+		if (need_break(args) == true)
 			break ;
 		args = args->next;
 	}
 	new->arg[k] = NULL;
 	return (update_token(args, i));
-}
-
-t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
-{
-	new->cmd = ft_strdup(args->content);
-	if (new->cmd == NULL)
-		return (NULL);
-	if (sub == HEREDOC)
-		new->cat = IS_HEREDOC;
-	else if (sub == R_IN)
-	{
-		new->cat = IS_INFILE;
-		new->fd_rr = new->cmd;
-	}
-	else if (sub == R_OUT)
-	{
-		new->cat = IS_OUTFILE;
-		new->fd_ww = new->cmd;
-	}
-	else
-	{
-		new->cat = IS_APPEND;
-		new->fd_ww = new->cmd;
-	}
-	return (update_token(args, 2));
 }

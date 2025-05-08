@@ -29,6 +29,31 @@ t_token	*add_operator(t_tds *new, t_token *args, t_cat op)
 	return (update_token(args, 1));
 }
 
+t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
+{
+	new->cmd = ft_strdup(args->content);
+	if (new->cmd == NULL)
+		return (NULL);
+	if (sub == HEREDOC)
+		new->cat = IS_HEREDOC;
+	else if (sub == R_IN)
+	{
+		new->cat = IS_INFILE;
+		new->fd_rr = new->cmd;
+	}
+	else if (sub == R_OUT)
+	{
+		new->cat = IS_OUTFILE;
+		new->fd_ww = new->cmd;
+	}
+	else
+	{
+		new->cat = IS_APPEND;
+		new->fd_ww = new->cmd;
+	}
+	return (update_token(args, 2));
+}
+
 t_token	*update_token(t_token *args, int i)
 {
 	int	j;
