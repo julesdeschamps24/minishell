@@ -8,6 +8,7 @@ LIBFT_DIR = libft/
 SRC_DIR = src/
 PARSING_DIR = parsing/
 BINARY_DIR = binary_tree/
+EXPAND_DIR = expand/
 EXEC_DIR = exec/
 FREE_DIR = free/
 BUILT_IN_DIR = built_in/
@@ -22,14 +23,16 @@ PARSING = init_env.c \
 	parsing_utils.c \
 	central_parsing.c \
 	prompt.c \
-	expand_var.c \
-	size_for_env.c \
 	to_rm.c \
 
 BINARY_TREE = binary_tree_setup.c \
 	tree_init.c \
 	setup_utils.c \
 	ll_tds.c \
+
+EXPAND = expander.c \
+	size_for_env.c \
+	var_manager.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \
@@ -55,6 +58,7 @@ SIGNAL = signal.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(BINARY_DIR), $(BINARY_TREE)) \
+	$(addprefix $(EXPAND_DIR), $(EXPAND)) \
 	$(addprefix $(EXEC_DIR), $(EXEC)) \
 	$(addprefix $(FREE_DIR), $(FREE)) \
 	$(addprefix $(BUILT_IN_DIR), $(BUILT_IN)) \
@@ -63,6 +67,7 @@ SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 OBJ = main.o \
 	$(PARSING:.c=.o) \
 	$(BINARY_TREE:.c=.o) \
+	$(EXPAND:.c=.o) \
 	$(EXEC:.c=.o) \
 	$(BUILT_IN:.c=.o) \
 	$(FREE:.c=.o) \
@@ -102,6 +107,10 @@ $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BINARY_DIR)%.c | $(OBJ_DIR)
 	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: binary_tree"; touch $(OBJ_DIR)parsing.done; fi
+	@$(CC) $(CFLAGS) $< -c -o $@
+
+$(OBJ_DIR)%.o : $(SRC_DIR)$(EXPAND_DIR)%.c | $(OBJ_DIR)
+	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: expand"; touch $(OBJ_DIR)parsing.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)

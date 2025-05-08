@@ -67,6 +67,9 @@ int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
 	{
 		if (start->prev->transformed == false)
 		{
+			new_left = new_tds();
+			if (new_left == NULL)
+				return (1);
 			tds->left_root = new_left;
 			if (create_tds(new_left, begin, NULL) == 1)
 				return (1);
@@ -74,32 +77,30 @@ int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
 	}
 	else if (start->prev == NULL)
 	{
-		if (cmd_in(begin) == true)
-		{
-			start->priority = -1;
-			tds->left_root = new_left;
-			if (create_tds(new_left, begin, NULL) == 1)
-				return (1);
-		}
+		if (cmd_in(begin) == false)
+			return (0);
+		new_left = new_tds();
+		if (new_left == NULL)
+			return (1);
+		start->priority = -1;
+		tds->left_root = new_left;
+		if (create_tds(new_left, begin, NULL) == 1)
+			return (1);
 	}
 	return (0);
 }
 
 int	priority_for_redirection(t_tds *tds, t_token *start)
 {
-	t_tds	*new_left;
 	t_token	*begin;
 
 	begin = start;
-	new_left = new_tds();
-	if (new_left == NULL)
-		return (1);
 	while (start != NULL)
 	{
 		if (start->priority == 3 && start->transformed == false)
 		{
 			start = add_redir(tds, start, start->subtype);
-			if (choose_redirection(tds, start, begin, new_left) == 1)
+			if (choose_redirection(tds, start, begin, NULL) == 1)
 				return (1);
 		}
 		start = start->prev;

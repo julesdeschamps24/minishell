@@ -91,7 +91,7 @@ t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
 	else
 	{
 		new->cat = IS_APPEND;
-		new->fd_ww = args->content;
+		new->fd_ww = new->cmd;
 	}
 	return (update_token(args, 2));
 }
