@@ -16,7 +16,7 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 		result = ambious_redir_check((*str), data);
 		if (result == 1)
 		{
-			ft_printf_err("%s : %s", (*str), AMBIOUS_REDIR);
+			ft_printf_err("%s : %s", (*str), AMBIGOUS_REDIR);
 			tds->is_ambigous = true;
 			return (0);
 		}
