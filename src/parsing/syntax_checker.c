@@ -112,7 +112,7 @@ int	syntax_checker(t_token *tok, t_data *data)
 		if (tok->next == NULL)
 			valid = check_last_tok(tok, valid);
 		if (tok->type == PAR && valid == 0)
-			valid = central_parsing(tok->content, data);
+			valid = central_parsing(tok->content, data, 0);
 		tok = tok->next;
 	}
 	return (valid);

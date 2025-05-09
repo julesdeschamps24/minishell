@@ -11,7 +11,7 @@ int	main(int ac, char **av, char **env)
 	data = malloc(sizeof(t_data));
 	if (!data)
 		return (0);
-	signal_init(data);
+	// signal_init(data);
 	if (init_env(data, env) == 1)
 		return (-1);
 	if (!init_data(data))

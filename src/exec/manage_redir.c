@@ -2,18 +2,18 @@
 
 //Choses a transmettre
 //fd_r
-fd_w
-fd_ww
-fd_rr
-is_near_pipe
-is_in_infile
-is_in_outfile
+// fd_w
+// fd_ww
+// fd_rr
+// is_near_pipe
+// is_in_infile
+// is_in_outfile
 
 
-void manage_append(t_tds *tds, t_data *data)
-{
-	
-}
+// void manage_append(t_tds *tds, t_data *data)
+// {
+	// 
+// }
 
 static void update_redir_infile(t_tds *tds, t_data *data)
 {

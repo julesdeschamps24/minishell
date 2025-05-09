@@ -1,0 +1,56 @@
+#include "minishell.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+int	add_quotes(char ***str, int i, char quote_type)
+{
+	char	add_quote;
+
+	if (quote_type == '\"')
+		add_quote = '\'';
+	else
+		add_quote = '\"';
+	(**str)[i] = add_quote;
+	(**str)[i + 1] = quote_type;
+	(**str)[i + 2] = add_quote;
+	return (2);
+}
+
+t_env_expand	init_expand(char *str, int i)
+{
+	t_env_expand	env;
+
+	env.var = str;
+	env.i = i;
+	return (env);
+}
+
+void	no_dollar_condition(char *str, char *old_str, int *i, int *j)
+{
+	str[(*i)] = old_str[(*j)];
+	(*i)++;
+	(*j)++;
+}
+
+void	remove_quotes(char *str, t_state state, int i, int j)
+{
+	char	*read;
+
+	read = str;
+	while (read[i])
+	{
+		state = define_state(read[i], state);
+		if ((read[i] != '\"' || state != D_QUOTE_STATE) && (read[i] != '\''
+				|| state != S_QUOTE_STATE))
+		{
+			if ((read[i] != '\"' && read[i] != '\'' && state == NORMAL)
+					|| state != NORMAL)
+			{
+				str[j] = read[i];
+				j++;
+			}
+		}
+		i++;
+	}
+	str[j] = '\0';
+}

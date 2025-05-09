@@ -1,29 +1,29 @@
-#include "tokenization.h"
 #include "minishell.h"
+#include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-void free_tds(t_tds *head, int floor)
+void	free_tds(t_tds *head)
 {
-	int i;
-	if(head->right_root != NULL)
-		free_tds(head->right_root, floor);
-	if(head->left_root != NULL)
-		free_tds(head->left_root, floor);
-	if(floor >= 3 && head->arg != NULL)
+	int	i;
+
+	if (head->right_root != NULL)
+		free_tds(head->right_root);
+	if (head->left_root != NULL)
+		free_tds(head->left_root);
+	if (head->cmd != NULL)
+		free(head->cmd);
+	if (head->arg != NULL)
 	{
 		i = 0;
-		while(head->arg[i])
+		while (head->arg[i])
 		{
 			free(head->arg[i]);
 			i++;
 		}
+		free(head->arg);
 	}
-	if(floor >= 2)
-		free(head->cmd);
-	if(floor >= 1)
-		free(head);
-
+	free(head);
 }
 
 void	free_token(t_token *token)
