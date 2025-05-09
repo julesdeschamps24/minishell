@@ -12,7 +12,7 @@ bool	cmd_in(t_token *start)
 	bool	is_cmd;
 
 	is_cmd = false;
-	while (start != NULL)
+	while (start != NULL && (start->priority == 4 || start->priority == 3))
 	{
 		if (start->priority == 4)
 			is_cmd = true;
@@ -29,7 +29,7 @@ t_token	*add_operator(t_tds *new, t_token *args, t_cat op)
 	return (update_token(args, 1));
 }
 
-t_token	*add_redir(t_tds *new, t_token *args, t_subtype sub)
+t_token	*assign_redirection(t_tds *new, t_token *args, t_subtype sub)
 {
 	new->cmd = ft_strdup(args->content);
 	if (new->cmd == NULL)

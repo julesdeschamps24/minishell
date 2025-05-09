@@ -19,7 +19,7 @@ t_tds	*new_tds(void)
 	return (new);
 }
 
-t_token	*args_size(t_token *args, int *i, int *size)
+static t_token	*args_size(t_token *args, int *i, int *size)
 {
 	t_token	*end;
 
@@ -46,7 +46,7 @@ t_token	*args_size(t_token *args, int *i, int *size)
 	return (end);
 }
 
-int	init_new_cmd(t_token *args, t_tds *new, int size)
+static int	init_new_cmd(t_token *args, t_tds *new, int size)
 {
 	while (args->priority != 4)
 		args = args->next;
@@ -60,7 +60,7 @@ int	init_new_cmd(t_token *args, t_tds *new, int size)
 	return (0);
 }
 
-bool	need_break(t_token *arg)
+static bool	need_break(t_token *arg)
 {
 	if (arg->next == NULL)
 		return (true);

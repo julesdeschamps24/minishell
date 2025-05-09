@@ -151,7 +151,7 @@ t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token	*add_cmd(t_tds *new, t_token *args, int size, int k);
 t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
-t_token				*add_redir(t_tds *new, t_token *args, t_subtype sub);
+t_token				*assign_redirection(t_tds *new, t_token *args, t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 
 void				signal_init(t_data *data);
@@ -185,5 +185,6 @@ void				print_cat(t_cat cat);
 // binary_tree
 bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
+bool	cmd_in(t_token *start);
 
 #endif

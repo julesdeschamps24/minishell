@@ -60,63 +60,36 @@ int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 	return (0);
 }
 
-int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
-		t_tds *new_left)
+int count_redirection(t_token *start)
 {
-	if (start->prev != NULL)
-	{
-		if (start->prev->transformed == false)
-		{
-			new_left = new_tds();
-			if (new_left == NULL)
-				return (1);
-			tds->left_root = new_left;
-			if (create_tds(new_left, begin, NULL) == 1)
-				return (1);
-		}
-		else if (start->next->next != NULL)
-		{
-			if (start->next->next->transformed == false)
-			{
-				new_left = new_tds();
-				if (new_left == NULL)
-					return (1);
-				tds->left_root = new_left;
-				if (create_tds(new_left, begin, NULL) == 1)
-					return (1);
-			}
-		}
-	}
-	else if (start->prev == NULL)
-	{
-		if (cmd_in(begin) == false)
-			return (0);
-		new_left = new_tds();
-		if (new_left == NULL)
-			return (1);
-		start->priority = -1;
-		tds->left_root = new_left;
-		if (create_tds(new_left, begin, NULL) == 1)
-			return (1);
-	}
-	return (0);
-}
+	int occ;
 
-int	priority_for_redirection(t_tds *tds, t_token *start)
-{
-	t_token	*begin;
-
-	begin = start;
-	while (start != NULL)
+	occ = 0;
+	while (start != NULL && start->priority >= 3)
 	{
-		if (start->priority == 3 && start->transformed == false)
-		{
-			start = add_redir(tds, start, start->subtype);
-			if (choose_redirection(tds, start, begin, NULL) == 1)
-				return (1);
-		}
+		if(start->priority == 3)
+			occ++;
 		start = start->prev;
 	}
+	return (occ);
+}
+
+int add_redirection(t_tds *tds, t_token *token)
+{
+	t_token *begin;
+
+	begin = token;
+	while(token != NULL && token->priority >= 3)
+	{
+		if(token->priority == 3)
+		{
+			token = assign_redirection(tds, token, token->subtype);
+			tds->left_root = new_tds();
+			tds = tds->left_root;
+		}
+		token = token->prev;
+	}
+	token = add_cmd(tds, begin, 0, 0);
 	return (0);
 }
 
@@ -124,13 +97,9 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
 	if (priority_loop_for_operator(tds, start, end, 0) == 1)
 		return (1);
-	if (priority_for_redirection(tds, start) == 1)
-		return (1);
-	while (start != NULL)
+	if (start->priority >= 3 && start->transformed == false)
 	{
-		if (start->priority == 4 && start->transformed == false)
-			start = add_cmd(tds, start, 0, 0);
-		start = start->prev;
+		add_redirection(tds, start);	
 	}
 	return (0);
 }
