@@ -74,6 +74,18 @@ int	choose_redirection(t_tds *tds, t_token *start, t_token *begin,
 			if (create_tds(new_left, begin, NULL) == 1)
 				return (1);
 		}
+		else if (start->next->next != NULL)
+		{
+			if (start->next->next->transformed == false)
+			{
+				new_left = new_tds();
+				if (new_left == NULL)
+					return (1);
+				tds->left_root = new_left;
+				if (create_tds(new_left, begin, NULL) == 1)
+					return (1);
+			}
+		}
 	}
 	else if (start->prev == NULL)
 	{
