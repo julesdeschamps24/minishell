@@ -7,6 +7,21 @@
 #include <string.h>
 #include <unistd.h>
 
+int	redirection_counter(t_token *start)
+{
+	int	occ;
+
+	occ = 0;
+	while (start != NULL)
+	{
+		occ++;
+		if (start->priority < 3)
+			break ;
+		start = start->prev;
+	}
+	return (occ / 2);
+}
+
 bool	cmd_in(t_token *start)
 {
 	bool	is_cmd;

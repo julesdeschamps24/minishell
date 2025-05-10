@@ -60,36 +60,53 @@ int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 	return (0);
 }
 
-int count_redirection(t_token *start)
+int	manage_no_cmd(t_tds *tds, t_token *start, t_token *begin)
 {
-	int occ;
+	int	occ;
+	int	i;
 
-	occ = 0;
-	while (start != NULL && start->priority >= 3)
+	i = 0;
+	occ = redirection_counter(begin);
+	while (i < (occ - 1))
 	{
-		if(start->priority == 3)
-			occ++;
+		start = assign_redirection(tds, start, start->subtype);
+		tds->left_root = new_tds();
+		if (tds->left_root == NULL)
+			return (1);
+		tds = tds->left_root;
 		start = start->prev;
+		i++;
 	}
-	return (occ);
+	start = assign_redirection(tds, start, start->subtype);
+	return (0);
 }
 
-int add_redirection(t_tds *tds, t_token *token)
+int	add_redirection(t_tds *tds, t_token *token)
 {
-	t_token *begin;
+	t_token	*begin;
 
 	begin = token;
-	while(token != NULL && token->priority >= 3)
+	if (cmd_in(token) == false)
 	{
-		if(token->priority == 3)
+		if (manage_no_cmd(tds, token, begin) == 1)
+			return (1);
+		return (0);
+	}
+	while (token != NULL && token->priority >= 3)
+	{
+		if (token->priority == 3)
 		{
 			token = assign_redirection(tds, token, token->subtype);
 			tds->left_root = new_tds();
+			if (tds->left_root == NULL)
+				return (1);
 			tds = tds->left_root;
 		}
 		token = token->prev;
 	}
 	token = add_cmd(tds, begin, 0, 0);
+	if (token == NULL)
+		return (1);
 	return (0);
 }
 
@@ -99,7 +116,8 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 		return (1);
 	if (start->priority >= 3 && start->transformed == false)
 	{
-		add_redirection(tds, start);	
+		if (add_redirection(tds, start) == 1)
+			return (1);
 	}
 	return (0);
 }

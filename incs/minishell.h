@@ -47,6 +47,7 @@ typedef struct s_tds
 	bool			is_ambigous;
 	bool			is_exit;
 	bool			is_here_doc;
+	bool			heredoc_expand;
 	bool			is_near_pipe;
 	bool			is_in_outfile;
 	bool			is_in_infile;
@@ -194,5 +195,6 @@ void				print_cat(t_cat cat);
 bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
 bool	cmd_in(t_token *start);
+int	redirection_counter(t_token *start);
 
 #endif
