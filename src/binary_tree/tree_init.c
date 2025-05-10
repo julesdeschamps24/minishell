@@ -88,7 +88,6 @@ int	add_redirection(t_tds *tds, t_token *token)
 	t_token	*begin;
 
 	begin = token;
-	if (cmd_in(token) == false)
 	{
 		if (manage_no_cmd(tds, token, begin) == 1)
 			return (1);

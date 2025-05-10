@@ -15,7 +15,7 @@ int	redirection_counter(t_token *start)
 	while (start != NULL)
 	{
 		occ++;
-		if (start->priority < 3)
+		if (start->priority < 2)
 			break ;
 		start = start->prev;
 	}
@@ -27,9 +27,9 @@ bool	cmd_in(t_token *start)
 	bool	is_cmd;
 
 	is_cmd = false;
-	while (start != NULL && (start->priority == 4 || start->priority == 3))
+	while (start != NULL && (start->priority == 3 || start->priority == 2))
 	{
-		if (start->priority == 4)
+		if (start->priority == 3)
 			is_cmd = true;
 		start = start->prev;
 	}
