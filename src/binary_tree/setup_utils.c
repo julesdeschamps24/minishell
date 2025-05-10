@@ -39,17 +39,17 @@ t_token	*assign_redirection(t_tds *new, t_token *args, t_subtype sub)
 	else if (sub == R_IN)
 	{
 		new->cat = IS_INFILE;
-		new->fd_rr = new->cmd;
+		new->infile = new->cmd;
 	}
 	else if (sub == R_OUT)
 	{
 		new->cat = IS_OUTFILE;
-		new->fd_ww = new->cmd;
+		new->outfile = new->cmd;
 	}
 	else
 	{
 		new->cat = IS_APPEND;
-		new->fd_ww = new->cmd;
+		new->outfile = new->cmd;
 	}
 	return (update_token(args, 2));
 }
