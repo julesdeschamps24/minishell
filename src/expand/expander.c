@@ -43,7 +43,7 @@ int	ambious_redir_check(char *str, t_data *data)
 		{
 			var_loc = which_var(&str[i + 1], data, name_size(&str[i]));
 			if (var_loc == -1)
-				return (1);
+				return (2);
 		}
 		i++;
 	}

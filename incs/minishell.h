@@ -45,6 +45,7 @@ typedef struct s_tds
 	char			**arg;
 	int				fd_r;
 	bool			is_ambigous;
+	bool			already_print;
 	bool			is_exit;
 	bool			is_here_doc;
 	bool			heredoc_expand;
@@ -197,5 +198,10 @@ bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
 bool	cmd_in(t_token *start);
 int	redirection_counter(t_token *start);
+
+//ambigous manager
+int	ambigous_manager(t_tds *tds);
+bool	is_in_cmd_root(t_cat cat);
+void	additional_tds_data(t_tds *tds);
 
 #endif
