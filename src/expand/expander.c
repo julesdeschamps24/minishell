@@ -34,6 +34,7 @@ int	ambious_redir_check(char *str, t_data *data)
 {
 	int	i;
 	int	var_loc;
+	char *tmp;
 
 	i = 0;
 	while (str[i])
