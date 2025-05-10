@@ -2,23 +2,59 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-static void	is_exit_code(t_tds *tds)
+static bool	check_heredoc_quotes(char *str)
 {
 	int	i;
 
 	i = 0;
-	while (tds->cmd[i])
+	while (str[i])
 	{
-		if (tds->cmd[i] == '$')
+		if ((size_t)ft_strchr("\'\"", str[i]) != 0)
+			return (true);
+		i++;
+	}
+	return (false);
+}
+
+static bool	check_exit_code(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '$')
 		{
-			if (tds->cmd[i + 1] == '?')
-				tds->is_exit = true;
+			if (str[i + 1] == '?')
+				return (true);
 		}
 		i++;
 	}
+	return (false);
+}
+
+static void	additional_tds_data(t_tds *tds)
+{
+	int	i;
+
+	i = 0;
+	if (tds->cat == IS_CMD)
+	{
+		while (tds->arg[i] != NULL)
+		{
+			if (check_exit_code(tds->arg[i]) == true)
+				tds->is_exit = true;
+			i++;
+		}
+	}
+	if (tds->cat != IS_HEREDOC && tds->cat != IS_CMD)
+		tds->is_exit = check_exit_code(tds->cmd);
+	else
+		tds->heredoc_expand = check_heredoc_quotes(tds->cmd);
 }
 
 int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
@@ -40,7 +76,6 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 		if (result == 2)
 			return (1);
 	}
-	is_exit_code(tds);
 	expand_str = full_str_with_quotes((*str), size_need, data, NORMAL);
 	if (!expand_str)
 		return (1);
@@ -64,7 +99,8 @@ int	redirection_for_expand(t_tds *head, t_data *data)
 	{
 		while (head->arg[i])
 		{
-			if (convert_dollar_to_env(&head->arg[i], data, head->cat,
+			if (convert_dollar_to_env(&head->arg[i], data, head->cat, head) == 1
+				|| convert_dollar_to_env(&head->cmd, data, head->cat,
 					head) == 1)
 				return (1);
 			i++;
@@ -89,6 +125,7 @@ int	expand_monitoring(t_tds *head, t_data *data)
 	}
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
+		additional_tds_data(head);
 		if (redirection_for_expand(head, data) == 1)
 			return (1);
 	}
