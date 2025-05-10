@@ -38,15 +38,18 @@ int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 	t_token	*begin;
 	t_cat	cat;
 
-	if (i == 0)
-		cat = IS_OR;
-	else if (i == 1)
-		cat = IS_AND;
-	else
-		cat = IS_PIPE;
 	begin = start;
 	while (start != end && start != NULL)
 	{
+		if (i == 1 && start->priority == 1)
+		{
+			if (start->subtype == ELSE)
+				cat = IS_OR;
+			else
+				cat = IS_AND;
+		}
+		if (i == 2)
+			cat = IS_PIPE;
 		if (start->priority == i && start->transformed == false)
 		{
 			if (tds_for_operator(tds, start, begin, cat) == 1)

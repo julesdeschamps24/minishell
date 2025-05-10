@@ -14,7 +14,7 @@ static void	priority(t_token *args)
 		if (args->type == OPERATOR)
 		{
 			if (args->subtype == ELSE)
-				args->priority = 0;
+				args->priority = 1;
 			if (args->subtype == AND)
 				args->priority = 1;
 			if (args->subtype == PIPE)
