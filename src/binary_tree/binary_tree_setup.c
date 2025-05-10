@@ -13,21 +13,19 @@ static void	priority(t_token *args)
 	{
 		if (args->type == OPERATOR)
 		{
-			if (args->subtype == ELSE)
-				args->priority = 1;
-			if (args->subtype == AND)
-				args->priority = 1;
+			if (args->subtype == ELSE || args->subtype == AND)
+				args->priority = 0;
 			if (args->subtype == PIPE)
-				args->priority = 2;
+				args->priority = 1;
 		}
 		else if (args->type == REDIRECTION)
 		{
-			args->priority = 3;
-			args->next->priority = 3;
+			args->priority = 2;
+			args->next->priority = 2;
 			args->next->subtype = args->subtype;
 		}
 		else
-			args->priority = 4;
+			args->priority = 3;
 	}
 }
 

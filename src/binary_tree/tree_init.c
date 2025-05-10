@@ -41,14 +41,14 @@ int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 	begin = start;
 	while (start != end && start != NULL)
 	{
-		if (i == 1 && start->priority == 1)
+		if (i == 0 && start->priority == 0)
 		{
 			if (start->subtype == ELSE)
 				cat = IS_OR;
 			else
 				cat = IS_AND;
 		}
-		if (i == 2)
+		else
 			cat = IS_PIPE;
 		if (start->priority == i && start->transformed == false)
 		{
@@ -57,8 +57,7 @@ int	priority_loop_for_operator(t_tds *tds, t_token *start, t_token *end, int i)
 		}
 		start = start->prev;
 	}
-	start = begin;
-	if (i < 2 && (priority_loop_for_operator(tds, start, end, (i + 1)) == 1))
+	if (i < 1 && (priority_loop_for_operator(tds, begin, end, (i + 1)) == 1))
 		return (1);
 	return (0);
 }
@@ -95,9 +94,9 @@ int	add_redirection(t_tds *tds, t_token *token)
 			return (1);
 		return (0);
 	}
-	while (token != NULL && token->priority >= 3)
+	while (token != NULL && token->priority >= 2)
 	{
-		if (token->priority == 3)
+		if (token->priority == 2)
 		{
 			token = assign_redirection(tds, token, token->subtype);
 			tds->left_root = new_tds();
@@ -117,7 +116,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
 	if (priority_loop_for_operator(tds, start, end, 0) == 1)
 		return (1);
-	if (start->priority >= 3 && start->transformed == false)
+	if (start->priority >= 2 && start->transformed == false)
 	{
 		if (add_redirection(tds, start) == 1)
 			return (1);
