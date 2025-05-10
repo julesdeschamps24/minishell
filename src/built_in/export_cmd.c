@@ -95,7 +95,7 @@ bool do_export(char *str, t_data *data)
     nb_equal = 0;
     if(!check_str(str, &nb_equal))
     {
-        printf("export: \'%s\': not a valid identifier\n", str);
+        ft_printf_err("export: \'%s\': not a valid identifier\n", str);
         data->exit_code = 1;
         return(true);
     }

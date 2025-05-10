@@ -37,8 +37,11 @@ EXPAND = expander.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \
-	manage_redir.c \
+	manage_infile.c \
+	manage_outfile.c \
 	manage_cmd.c \
+	manage_pipe.c \
+	manage_or.c \
 	manage_built_in.c \
 	ft_wait_pid.c \
 	here_doc.c \
@@ -99,35 +102,35 @@ $(NAME): $(OBJS) $(LIBFT)
 	@echo "✅ Compilation réussie : $(NAME)"
 
 $(OBJ_DIR)main.o: $(SRC_DIR)main.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)main.done ]; then echo "📦 Compiling: main"; touch $(OBJ_DIR)main.done; fi
+	@if [ ! -f $(OBJ_DIR)main.done ]; then echo "📦 Compiling: main..."; touch $(OBJ_DIR)main.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(PARSING_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: parsing"; touch $(OBJ_DIR)parsing.done; fi
+	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: parsing..."; touch $(OBJ_DIR)parsing.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BINARY_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: binary_tree"; touch $(OBJ_DIR)parsing.done; fi
+	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: binary_tree..."; touch $(OBJ_DIR)parsing.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXPAND_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: expand"; touch $(OBJ_DIR)parsing.done; fi
+	@if [ ! -f $(OBJ_DIR)parsing.done ]; then echo "📦 Compiling: expand..."; touch $(OBJ_DIR)parsing.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(BUILT_IN_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)built_in.done ]; then echo "📦 Compiling: built_in"; touch $(OBJ_DIR)built_in.done; fi
+	@if [ ! -f $(OBJ_DIR)built_in.done ]; then echo "📦 Compiling: built_in..."; touch $(OBJ_DIR)built_in.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(EXEC_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)exec.done ]; then echo "📦 Compiling: exec"; touch $(OBJ_DIR)exec.done; fi
+	@if [ ! -f $(OBJ_DIR)exec.done ]; then echo "📦 Compiling: exec..."; touch $(OBJ_DIR)exec.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(FREE_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)free.done ]; then echo "📦 Compiling: free"; touch $(OBJ_DIR)free.done; fi
+	@if [ ! -f $(OBJ_DIR)free.done ]; then echo "📦 Compiling: free..."; touch $(OBJ_DIR)free.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR)%.o : $(SRC_DIR)$(SIGNAL_DIR)%.c | $(OBJ_DIR)
-	@if [ ! -f $(OBJ_DIR)signal.done ]; then echo "📦 Compiling: signal"; touch $(OBJ_DIR)signal.done; fi
+	@if [ ! -f $(OBJ_DIR)signal.done ]; then echo "📦 Compiling: signal..."; touch $(OBJ_DIR)signal.done; fi
 	@$(CC) $(CFLAGS) $< -c -o $@
 
 $(OBJ_DIR):

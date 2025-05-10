@@ -46,14 +46,13 @@ typedef struct s_tds
 	int				fd_r;
 	bool			is_ambigous;
 	bool			is_exit;
-	bool			in_redir;
 	bool			is_here_doc;
 	bool			is_near_pipe;
 	bool			is_in_outfile;
 	bool			is_in_infile;
 	int				code_exit;
-	char			*fd_rr;
-	char			*fd_ww;
+	char			*infile;
+	char			*outfile;
 	pid_t			pid;
 	int				fd_w;
 	t_cat			cat;

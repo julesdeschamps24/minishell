@@ -2,20 +2,20 @@
 
 static bool change_fd(t_tds *tds, t_data *data)
 {
-	if(tds->fd_rr)
+	if(tds->infile)
 	{
-		tds->fd_rr = ft_strjoin(data->pwd, tds->fd_rr);
-		tds->fd_r = open(tds->fd_rr, O_RDONLY | O_CREAT , S_IRUSR | S_IWUSR);
+		tds->infile = ft_strjoin(data->pwd, tds->infile);
+		tds->fd_r = open(tds->infile, O_RDONLY | O_CREAT , S_IRUSR | S_IWUSR);
 		if(tds->fd_r == -1)
 		{
 			perror("open");
 			return(false);
 		}
 	}
-	if(tds->fd_ww)
+	if(tds->infile)
 	{
-		tds->fd_ww = ft_strjoin(data->pwd, tds->fd_ww);
-		tds->fd_w = open(tds->fd_ww, O_WRONLY | O_CREAT , S_IRUSR | S_IWUSR);
+		tds->infile = ft_strjoin(data->pwd, tds->infile);
+		tds->fd_w = open(tds->infile, O_WRONLY | O_CREAT , S_IRUSR | S_IWUSR);
 		if(tds->fd_w == -1)
 		{
 			perror("open");
@@ -34,8 +34,8 @@ static bool change_fd(t_tds *tds, t_data *data)
 	}
 	if(tds->is_here_doc == true)
 	{
-		unlink(tds->fd_rr);
-		free(tds->fd_rr);
+		unlink(tds->infile);
+		free(tds->infile);
 	}
 	return(true);
 }
