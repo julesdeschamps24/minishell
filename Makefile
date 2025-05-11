@@ -22,7 +22,6 @@ PARSING = init_env.c \
 	syntax_checker.c \
 	parsing_utils.c \
 	central_parsing.c \
-	ambigous_cases.c \
 	prompt.c \
 	to_rm.c \
 
@@ -36,6 +35,8 @@ EXPAND = expander.c \
 	var_manager.c \
 	expand_utils.c \
 	additional_expand_data.c \
+	ambigous_cases.c \
+	wildcard_utils.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \

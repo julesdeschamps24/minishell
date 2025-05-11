@@ -1,0 +1,24 @@
+#include "error.h"
+#include "libft.h"
+#include "minishell.h"
+#include "tokenization.h"
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+bool	wildcard_in(char *str)
+{
+	int		i;
+	t_state	state;
+
+	i = 0;
+	state = NORMAL;
+	while (str[i])
+	{
+		state = define_state(str[i], state);
+		if (str[i] == '*' && state == NORMAL)
+			return (true);
+		i++;
+	}
+	return (false);
+}

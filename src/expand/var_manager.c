@@ -42,6 +42,11 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 	expand_str = full_str_with_quotes((*str), size_need, data, NORMAL);
 	if (!expand_str)
 		return (1);
+	if(wildcard_in(expand_str) == true && cat != IS_HEREDOC)
+	{
+		// free(expand_str);
+		// expand_str = wildcard;
+	}
 	remove_quotes(expand_str, NORMAL, 0, 0);
 	free(*str);
 	(*str) = expand_str;

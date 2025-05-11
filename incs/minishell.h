@@ -204,4 +204,7 @@ int	ambigous_manager(t_tds *tds);
 bool	is_in_cmd_root(t_cat cat);
 void	additional_tds_data(t_tds *tds);
 
+//wildcard
+bool	wildcard_in(char *str);
+
 #endif
