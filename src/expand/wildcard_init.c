@@ -35,9 +35,11 @@ int	token_counter(char *str)
 t_wildcards	*init_wildcard_struct(char *str)
 {
 	int			i;
+	int nb_token;
 	t_wildcards	*new;
 
-	new = malloc(sizeof(t_wildcards) * (token_counter(str) + 1));
+	nb_token = token_counter(str);
+	new = malloc(sizeof(t_wildcards) * (nb_token + 1));
 	if(new == NULL)
 		return (NULL);
 }
