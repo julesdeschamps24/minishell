@@ -38,10 +38,10 @@ EXPAND = expander.c \
 	additional_expand_data.c \
 
 EXEC = tds_exec.c \
-	manage_l_or_and.c \
 	manage_infile.c \
 	manage_outfile.c \
 	manage_cmd.c \
+	manage_and.c \
 	manage_pipe.c \
 	manage_or.c \
 	manage_built_in.c \

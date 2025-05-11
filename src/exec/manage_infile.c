@@ -15,8 +15,6 @@ bool is_no_cmd(t_tds *tds)
 		temp = temp->left_root;
 		i++;
 	}
-	if(i == 0)
-		return(true);
 	return(true);
 }
 
@@ -83,7 +81,7 @@ void	manage_infile(t_tds *tds, t_data *data)
 	int status;
 	int fd;
 	char *path;
-	char *max_path[PATH_MAX];
+	char max_path[PATH_MAX];
 
 	if(is_no_cmd(tds) == true)
 	{
@@ -91,23 +89,22 @@ void	manage_infile(t_tds *tds, t_data *data)
 			tds_exec(tds->left_root, data);
 		else
 		{
-		
-		if(getcwd(max_path, PATH_MAX) == NULL)
-		{
-			tds->code_exit = -1;
+			if(getcwd(max_path, PATH_MAX) == NULL)
+			{
+				tds->code_exit = -1;
+				return;
+			}
+			path = ft_strjoin(max_path, "/");
+			path = ft_strjoin(path, tds->cmd);
+			fd = open(path, O_RDONLY);
+			if(fd == -1)
+			{
+				printf("%s: No such file or directory\n", tds->cmd);
+				tds->code_exit = 1;
+				return;
+			}
+			close(fd);
 			return;
-		}
-		path = ft_strjoin(max_path, "/");
-		path = ft_strjoin(path, tds->cmd);
-		fd = open(path, O_RDONLY);
-		if(fd == -1)
-		{
-			printf("%s: No such file or directory\n", tds->cmd);
-			tds->code_exit = 1;
-			return;
-		}
-		close(fd);
-		return;
 		}
 		return;
 	}
