@@ -7,14 +7,19 @@ void	manage_and(t_tds *tds, t_data *data)
 
 	tds->left_root->is_near_pipe = tds->is_near_pipe;
 	tds_exec(tds->left_root, data);
-	if(tds->is_near_pipe == false && is_built_in(tds->left_root, data) == true)
-		tds->code_exit = tds->left_root->code_exit;
-	else
+	if(tds->left_root == IS_CMD)
 	{
-		pid = waitpid(-1, &status, 0);
-		WEXITSTATUS(status);
-		tds->code_exit = status;
+		if(tds->is_near_pipe == false && is_built_in(tds->left_root, data) == true)
+			tds->code_exit = tds->left_root->code_exit;
+		else
+		{
+			pid = waitpid(-1, &status, 0);
+			WEXITSTATUS(status);
+			tds->code_exit = status;
+		}
 	}
+	else 
+		tds->code_exit = tds->left_root->code_exit;
 	if(tds->code_exit == 127 || tds->code_exit == 0)
 	{
 		tds_exec(tds->right_root, data);

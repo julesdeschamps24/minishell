@@ -42,7 +42,7 @@ static bool update_redir_infile(t_tds *tds, t_data *data)
 	tds->left_root->is_near_pipe = tds->is_near_pipe;
 	if(tds->is_in_infile == false)
 	{
-		tds->left_root->infile = ft_strdup(tds->cmd); //PROTECT
+		tds->left_root->infile = ft_strdup(tds->cmd);
 		if(tds->left_root->infile == NULL)
 			return(false);
 	}

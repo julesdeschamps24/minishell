@@ -12,10 +12,10 @@ static bool change_fd(t_tds *tds, t_data *data)
 			return(false);
 		}
 	}
-	if(tds->infile)
+	if(tds->outfile)
 	{
-		tds->infile = ft_strjoin(data->pwd, tds->infile);
-		tds->fd_w = open(tds->infile, O_WRONLY | O_CREAT , S_IRUSR | S_IWUSR);
+		tds->outfile = ft_strjoin(data->pwd, tds->outfile);
+		tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT , S_IRUSR | S_IWUSR);
 		if(tds->fd_w == -1)
 		{
 			perror("open");
