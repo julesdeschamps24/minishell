@@ -30,7 +30,7 @@ void	manage_or(t_tds *tds, t_data *data)
     get_code_exit(tds, 0);
 	if (tds->code_exit == -1)
 		return;
-    get_code_exit(tds, 1);
-	if(tds->code_exit != 0)
+	if(tds->code_exit != -1)
 		tds_exec(tds->right_root, data);
+	get_code_exit(tds, 1);
 }

@@ -16,6 +16,7 @@ static bool init_built_in(t_data *data)
 
 bool init_data(t_data *data)
 {
+    data->is_op = false;
     if(init_built_in(data) == false)
         return(false);
     return(true);
