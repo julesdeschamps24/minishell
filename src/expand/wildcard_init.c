@@ -8,27 +8,36 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-int token_counter(char *str)
+int	token_counter(char *str)
 {
-	int i;
-	int size;
+	int	i;
+	int	size;
 
 	i = 0;
 	size = 0;
-	while(str[i])
+	while (str[i])
 	{
-		if(str[i] == '*')
+		if (str[i] != '*' && str[i] != '\0')
+		{
+			while (str[i] != '*' && str[i] != '\0')
+				i++;
 			size++;
-		i++;
+		}
+		else
+		{
+			while (str[i] == '*')
+				i++;
+		}
 	}
-	// if(str[0] == '*' && st)
+	return (size);
 }
 
-t_wildcards *init_wildcard_struct(char *str)
+t_wildcards	*init_wildcard_struct(char *str)
 {
-	int i;
-	int size;
-	t_wildcards *new;
-	
-	size = token_counter(str);
+	int			i;
+	t_wildcards	*new;
+
+	new = malloc(sizeof(t_wildcards) * (token_counter(str) + 1));
+	if(new == NULL)
+		return (NULL);
 }

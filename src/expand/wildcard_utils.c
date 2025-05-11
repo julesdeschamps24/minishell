@@ -28,7 +28,8 @@ char *wildcard_monitor(char *str, t_tds *tds)
 {
 	char *tmp;
 	t_wildcards *token;
+	tmp = ft_strdup(str);
 	token = init_wildcard_struct(str);
 	
-	// return (tmp);
+	return (tmp);
 }

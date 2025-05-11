@@ -16,5 +16,6 @@ typedef struct s_wildcards
 
 bool	wildcard_in(char *str);
 char *wildcard_monitor(char *str, t_tds *tds);
+t_wildcards *init_wildcard_struct(char *str);
 
 #endif
