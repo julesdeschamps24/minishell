@@ -38,7 +38,7 @@ static int	is_var_splited(t_data *data, int var_loc, int name_size)
 
 	i = 0;
 	tmp = ft_strdup(&data->env[var_loc][name_size]);
-	if (tmp != NULL)
+	if (tmp == NULL)
 		return (1);
 	while (tmp[i])
 	{
@@ -62,7 +62,7 @@ int	ambious_redir_check(char *str, t_data *data)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '$' && str[i + 1] != '?')
+		if (str[i] == '$' && str[i + 1] != '?' && str[i + 1] != '\0')
 		{
 			var_loc = which_var(&str[i + 1], data, name_size(&str[i]));
 			if (var_loc == -1)
