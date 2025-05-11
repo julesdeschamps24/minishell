@@ -38,6 +38,7 @@ EXPAND = expander.c \
 	ambigous_cases.c \
 	wildcard_utils.c \
 	wildcard_init.c \
+	wildcard_manager.c \
 
 EXEC = tds_exec.c \
 	manage_infile.c \

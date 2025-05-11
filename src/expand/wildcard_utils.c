@@ -7,30 +7,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-bool	wildcard_in(char *str)
+int str_size(char *str, int *i)
 {
-	int		i;
-	t_state	state;
+	int size;
 
-	i = 0;
-	state = NORMAL;
-	while (str[i])
+	size = 0;
+	while(str[(*i)] == '*')
+		(*i)++;
+	while(str[(*i)] && str[(*i)] != '*')
 	{
-		state = define_state(str[i], state);
-		if (str[i] == '*' && state == NORMAL)
-			return (true);
-		i++;
+		(*i)++;
+		size++;
 	}
-	return (false);
+	return (size);
 }
 
-char *wildcard_monitor(char *str, t_tds *tds)
+int	token_counter(char *str)
 {
-	char *tmp;
-	t_wildcards *token;
+	int	i;
+	int	size;
 
-	tmp = ft_strdup(str);
-	token = init_wildcard_struct(str);
-	
-	return (tmp);
+	i = 0;
+	size = 0;
+	while (str[i])
+	{
+		if (str[i] != '*' && str[i] != '\0')
+		{
+			while (str[i] != '*' && str[i] != '\0')
+				i++;
+			size++;
+		}
+		else
+		{
+			while (str[i] == '*')
+				i++;
+		}
+	}
+	return (size);
 }

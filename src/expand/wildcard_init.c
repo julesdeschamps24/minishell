@@ -8,28 +8,23 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-int	token_counter(char *str)
+
+int cut_token(t_wildcards *token, char *str, int nb_token)
 {
-	int	i;
-	int	size;
+	int i;
+	int j;
 
 	i = 0;
-	size = 0;
-	while (str[i])
+	j = 0;
+	int size;
+	while(i < nb_token)
 	{
-		if (str[i] != '*' && str[i] != '\0')
-		{
-			while (str[i] != '*' && str[i] != '\0')
-				i++;
-			size++;
-		}
-		else
-		{
-			while (str[i] == '*')
-				i++;
-		}
+		size = str_size(str, &j);
+		(token + i)->str = malloc(sizeof(char) * (size + 1));
+		printf("ici: %d | %d\n", size, j);
+		i++;
 	}
-	return (size);
+	return (0);
 }
 
 t_wildcards	*init_wildcard_struct(char *str)
@@ -39,7 +34,9 @@ t_wildcards	*init_wildcard_struct(char *str)
 	t_wildcards	*new;
 
 	nb_token = token_counter(str);
-	new = malloc(sizeof(t_wildcards) * (nb_token + 1));
+	new = calloc(sizeof(t_wildcards), (nb_token + 1));
 	if(new == NULL)
+		return (NULL);
+	if(cut_token(new, str, nb_token) == 1)
 		return (NULL);
 }
