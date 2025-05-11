@@ -17,6 +17,8 @@ int	tds_exec(t_tds *tds, t_data *data)
 	const manager_func	managers[7] = {manage_cmd, manage_pipe, manage_or,
 		manage_and, manage_infile, manage_outfile, manage_here_doc};
 	
+	if(tds->cat == IS_OR || tds->cat == IS_AND || tds->cat == IS_PIPE)
+		data->is_op = true;
 	managers[tds->cat](tds, data);
 	return (0);
 }

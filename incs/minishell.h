@@ -72,6 +72,7 @@ typedef struct s_data
 	int exit_code;
 	char *old_pwd;
 	char *pwd;
+	bool is_op;
 	bool is_error_exec;
 	bool is_env;
 	t_tds *tds;
@@ -205,6 +206,8 @@ bool	is_in_cmd_root(t_cat cat);
 void	additional_tds_data(t_tds *tds);
 
 //wildcard
-bool	wildcard_in(char *str);
+
+
+bool is_no_cmd(t_tds *tds);
 
 #endif

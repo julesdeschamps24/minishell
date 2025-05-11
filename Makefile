@@ -37,6 +37,7 @@ EXPAND = expander.c \
 	additional_expand_data.c \
 	ambigous_cases.c \
 	wildcard_utils.c \
+	wildcard_init.c \
 
 EXEC = tds_exec.c \
 	manage_l_or_and.c \

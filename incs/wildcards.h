@@ -1,0 +1,20 @@
+#ifndef WILDCARDS_H
+#define WILDCARDS_H
+
+#include "minishell.h"
+#include <stdbool.h>
+
+typedef struct s_wildcards
+{
+	char **files;
+	char *str;
+	bool is_start;
+	bool is_middle;
+	bool is_end;
+	int nb_token;
+}		t_wildcards;
+
+bool	wildcard_in(char *str);
+char *wildcard_monitor(char *str, t_tds *tds);
+
+#endif

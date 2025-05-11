@@ -2,6 +2,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include "wildcards.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -21,4 +22,13 @@ bool	wildcard_in(char *str)
 		i++;
 	}
 	return (false);
+}
+
+char *wildcard_monitor(char *str, t_tds *tds)
+{
+	char *tmp;
+	t_wildcards *token;
+	token = init_wildcard_struct(str);
+	
+	// return (tmp);
 }

@@ -1,4 +1,5 @@
 #include "error.h"
+#include "wildcards.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
@@ -44,8 +45,8 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 		return (1);
 	if(wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
-		// free(expand_str);
-		// expand_str = wildcard;
+		expand_str = wildcard_monitor(expand_str, tds);
+		// return (0);
 	}
 	remove_quotes(expand_str, NORMAL, 0, 0);
 	free(*str);
