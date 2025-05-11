@@ -23,23 +23,23 @@ static t_token	*args_size(t_token *args, int *i, int *size)
 {
 	t_token	*end;
 
-	while (args != NULL && args->priority >= 3)
+	while (args != NULL && args->priority >= 2)
 	{
-		if (args->priority == 4)
+		if (args->priority == 3)
 			(*size)++;
 		if (args->prev == NULL)
 			break ;
-		if (args->prev->priority < 3)
+		if (args->prev->priority < 2)
 			break ;
 		args = args->prev;
 	}
 	end = args;
-	while (args != NULL && args->priority >= 3)
+	while (args != NULL && args->priority >= 2)
 	{
 		(*i)++;
 		if (args->next == NULL)
 			break ;
-		if (args->next->priority < 3)
+		if (args->next->priority < 2)
 			break ;
 		args = args->next;
 	}
@@ -48,7 +48,7 @@ static t_token	*args_size(t_token *args, int *i, int *size)
 
 static int	init_new_cmd(t_token *args, t_tds *new, int size)
 {
-	while (args->priority != 4)
+	while (args->priority != 3)
 		args = args->next;
 	new->cat = IS_CMD;
 	new->arg = malloc(sizeof(char *) * (size + 1));
@@ -64,7 +64,7 @@ static bool	need_break(t_token *arg)
 {
 	if (arg->next == NULL)
 		return (true);
-	if (arg->next->priority < 3)
+	if (arg->next->priority < 2)
 		return (true);
 	return (false);
 }
@@ -81,7 +81,7 @@ t_token	*add_cmd(t_tds *new, t_token *args, int size, int k)
 		return (NULL);
 	while (j < i)
 	{
-		if (args->priority == 4)
+		if (args->priority == 3)
 		{
 			new->arg[k] = ft_strdup(args->content);
 			if (!new->arg[k])

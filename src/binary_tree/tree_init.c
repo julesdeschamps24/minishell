@@ -79,7 +79,7 @@ int	manage_no_cmd(t_tds *tds, t_token *start, t_token *begin)
 		start = start->prev;
 		i++;
 	}
-	start = assign_redirection(tds, start, start->subtype);
+	assign_redirection(tds, start, start->subtype);
 	return (0);
 }
 

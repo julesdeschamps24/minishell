@@ -6,55 +6,22 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static bool	check_heredoc_quotes(char *str)
+int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 {
-	int	i;
-
-	i = 0;
-	while (str[i])
+	if (it->left_root != NULL)
 	{
-		if ((size_t)ft_strchr("\'\"", str[i]) != 0)
-			return (true);
-		i++;
+		if (is_in_cmd_root(head->cat) == false)
+			manage_ambigous_error(it->left_root, it, err_str);
+		else
+			manage_ambigous_error(it->left_root, head, err_str);
 	}
-	return (false);
-}
-
-static bool	check_exit_code(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
+	if (it->left_root == NULL && it->already_print != true)
 	{
-		if (str[i] == '$')
-		{
-			if (str[i + 1] == '?')
-				return (true);
-		}
-		i++;
+		it->is_ambigous = true;
+		ft_printf_err("%s : %s", err_str, AMBIGOUS_REDIR);
 	}
-	return (false);
-}
-
-static void	additional_tds_data(t_tds *tds)
-{
-	int	i;
-
-	i = 0;
-	if (tds->cat == IS_CMD)
-	{
-		while (tds->arg[i] != NULL)
-		{
-			if (check_exit_code(tds->arg[i]) == true)
-				tds->is_exit = true;
-			i++;
-		}
-	}
-	if (tds->cat != IS_HEREDOC && tds->cat != IS_CMD)
-		tds->is_exit = check_exit_code(tds->cmd);
-	else
-		tds->heredoc_expand = check_heredoc_quotes(tds->cmd);
+	it->already_print = true;
+	return (0);
 }
 
 int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
@@ -68,13 +35,9 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 	{
 		result = ambious_redir_check((*str), data);
 		if (result == 1)
-		{
-			ft_printf_err("%s : %s", (*str), AMBIGOUS_REDIR);
-			tds->is_ambigous = true;
-			return (0);
-		}
-		if (result == 2)
 			return (1);
+		if (result == 2 && tds->already_print == false)
+			return (manage_ambigous_error(tds, data->tds, (*str)));
 	}
 	expand_str = full_str_with_quotes((*str), size_need, data, NORMAL);
 	if (!expand_str)
