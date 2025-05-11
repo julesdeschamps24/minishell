@@ -27,10 +27,18 @@ void	manage_or(t_tds *tds, t_data *data)
 {
 
 	tds_exec(tds->left_root, data);
-    get_code_exit(tds, 0);
+	if(is_no_cmd(tds->left_root) == true)
+		tds->code_exit = tds->left_root->code_exit;
+	else
+    	get_code_exit(tds, 0);
 	if (tds->code_exit == -1)
 		return;
-	if(tds->code_exit != -1)
-		tds_exec(tds->right_root, data);
-	get_code_exit(tds, 1);
+	if(tds->code_exit == 1)
+	{
+	tds_exec(tds->right_root, data);
+	if(is_no_cmd(tds->right_root) == true)
+		tds->code_exit = tds->right_root->code_exit;
+	else
+		get_code_exit(tds, 1);
+	}
 }

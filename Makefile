@@ -40,10 +40,10 @@ EXPAND = expander.c \
 	wildcard_init.c \
 
 EXEC = tds_exec.c \
-	manage_l_or_and.c \
 	manage_infile.c \
 	manage_outfile.c \
 	manage_cmd.c \
+	manage_and.c \
 	manage_pipe.c \
 	manage_or.c \
 	manage_built_in.c \
