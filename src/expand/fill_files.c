@@ -77,7 +77,6 @@ int	add_files(t_wildcards *token)
 			return (1);
 		if (fill_files((token + i), (token + i)->str) == 1)
 			return (1);
-		print_array((token + i)->files);
 		i++;
 	}
 	return (0);
