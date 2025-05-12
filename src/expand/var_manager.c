@@ -45,6 +45,7 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 		return (1);
 	if(wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
+		printf("fdsffa\n");
 		expand_str = wildcard_monitor(expand_str, tds);
 		// return (0);
 	}

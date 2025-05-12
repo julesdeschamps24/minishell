@@ -31,6 +31,7 @@ char *wildcard_monitor(char *str, t_tds *tds)
 
 	tmp = ft_strdup(str);
 	token = init_wildcard_struct(str);
-	
+	free_wildcard(token);
+	free(str);
 	return (tmp);
 }

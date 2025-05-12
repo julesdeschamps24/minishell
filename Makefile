@@ -39,6 +39,7 @@ EXPAND = expander.c \
 	wildcard_utils.c \
 	wildcard_init.c \
 	wildcard_manager.c \
+	split_wildcards_in_token.c \
 
 EXEC = tds_exec.c \
 	manage_infile.c \

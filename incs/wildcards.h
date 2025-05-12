@@ -21,6 +21,7 @@ int			token_counter(char *str);
 int			str_size(char *str, int i);
 // char		*extract_token(char *str, int *j);
 char	*extract_token(char *str, int *j, t_wildcards *data_token, int k);
+int	cut_token(t_wildcards *token, char *str, int nb_token);
 void		free_wildcard(t_wildcards *token);
 
 #endif
