@@ -1,5 +1,7 @@
 #include "minishell.h"
 #include "tokenization.h"
+#include "wildcards.h"
+#include "wildcards.h"
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -42,6 +44,8 @@ int	err_msg(char *msg, void *ptr, int floor)
 		free_token((t_token *)ptr);
 	if(floor == 4)
 		free_tds((t_tds *)ptr);
+	if(floor == 5)
+		free_wildcard((t_wildcards *)ptr);
 	return (1);
 }
 

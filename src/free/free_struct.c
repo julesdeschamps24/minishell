@@ -1,5 +1,6 @@
 #include "minishell.h"
 #include "tokenization.h"
+#include "wildcards.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -41,4 +42,28 @@ void	free_token(t_token *token)
 		free(token);
 		token = tmp;
 	}
+}
+
+void	free_wildcard(t_wildcards *token)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < token->nb_token)
+	{
+		if (token->str != NULL)
+			free(token->str);
+		if (token->files != NULL)
+		{
+			j = 0;
+			while (token->files[j])
+			{
+				free(token->files[j]);
+				j++;
+			}
+		}
+		i++;
+	}
+	free(token);
 }

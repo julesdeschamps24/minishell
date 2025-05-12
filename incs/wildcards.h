@@ -1,23 +1,26 @@
 #ifndef WILDCARDS_H
-#define WILDCARDS_H
+# define WILDCARDS_H
 
-#include "minishell.h"
-#include <stdbool.h>
+# include "minishell.h"
+# include <stdbool.h>
 
 typedef struct s_wildcards
 {
-	char **files;
-	char *str;
-	bool is_start;
-	bool is_middle;
-	bool is_end;
-	int nb_token;
-}		t_wildcards;
+	char	**files;
+	char	*str;
+	bool	is_start;
+	bool	is_middle;
+	bool	is_end;
+	int		nb_token;
+}			t_wildcards;
 
-bool	wildcard_in(char *str);
-char *wildcard_monitor(char *str, t_tds *tds);
-t_wildcards *init_wildcard_struct(char *str);
-int	token_counter(char *str);
-int str_size(char *str, int *i);
+bool		wildcard_in(char *str);
+char		*wildcard_monitor(char *str, t_tds *tds);
+t_wildcards	*init_wildcard_struct(char *str);
+int			token_counter(char *str);
+int			str_size(char *str, int i);
+// char		*extract_token(char *str, int *j);
+char	*extract_token(char *str, int *j, t_wildcards *data_token, int k);
+void		free_wildcard(t_wildcards *token);
 
 #endif
