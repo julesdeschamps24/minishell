@@ -17,18 +17,24 @@
 //
 bool	pattern_matching(char *str, char *file, t_wildcards *token)
 {
+	int start;
 	if(token->is_start == true)
 	{
-		if(ft_strncmp(str, file, ft_strlen(str)) == 0)
+		start = ft_strlen(file) - ft_strlen(str);
+		if(start < 0)
+			return (false);
+		if(ft_strncmp(str, &file[start], ft_strlen(str)) == 0)
 			return (true);
 	}
 	if(token->is_middle == true)
 	{
 		if(ft_strnstr(file, str, ft_strlen(file)) != NULL)
-		{
-			// printf("%s\n", file);
 			return (true);
-		}
+	}
+	if(token->is_end == true)
+	{
+		if(ft_strncmp(str, file, ft_strlen(str)) == 0)
+			return (true);
 	}
 	return (false);
 }
@@ -57,13 +63,17 @@ int	size_need_for_files(t_wildcards *token, char *str)
 
 int	add_files(t_wildcards *token)
 {
-	DIR				*dir;
-	int				size;
 	int				i;
-	struct dirent	*entry;
+	int				size;
+	int 			limit;
 
 	i = 0;
-	size = size_need_for_files((token + i), (token + i)->str);
+	limit = token->nb_token;
+	while(i < limit)
+	{
+		size = size_need_for_files((token + i), (token + i)->str);
+		i++;
+	}
 	return (0);
 }
 
