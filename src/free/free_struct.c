@@ -48,18 +48,20 @@ void	free_wildcard(t_wildcards *token)
 {
 	int	i;
 	int	j;
+	int limit;
 
 	i = 0;
-	while (i < token->nb_token)
+	limit = token->nb_token;
+	while (i < limit)
 	{
-		if (token->str != NULL)
-			free(token->str);
-		if (token->files != NULL)
+		if ((token + i)->str != NULL)
+			free((token + i)->str);
+		if ((token + i)->files != NULL)
 		{
 			j = 0;
-			while (token->files[j])
+			while ((token + i)->files[j])
 			{
-				free(token->files[j]);
+				free((token + i)->files[j]);
 				j++;
 			}
 		}
