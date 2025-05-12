@@ -22,6 +22,14 @@ bool	pattern_matching(char *str, char *file, t_wildcards *token)
 		if(ft_strncmp(str, file, ft_strlen(str)) == 0)
 			return (true);
 	}
+	if(token->is_middle == true)
+	{
+		if(ft_strnstr(file, str, ft_strlen(file)) != NULL)
+		{
+			// printf("%s\n", file);
+			return (true);
+		}
+	}
 	return (false);
 }
 
@@ -56,7 +64,7 @@ int	add_files(t_wildcards *token)
 
 	i = 0;
 	size = size_need_for_files((token + i), (token + i)->str);
-	return (size);
+	return (0);
 }
 
 t_wildcards	*init_wildcard_struct(char *str)
