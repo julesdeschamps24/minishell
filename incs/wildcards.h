@@ -19,9 +19,10 @@ char		*wildcard_monitor(char *str, t_tds *tds);
 t_wildcards	*init_wildcard_struct(char *str);
 int			token_counter(char *str);
 int			str_size(char *str, int i);
-// char		*extract_token(char *str, int *j);
-char	*extract_token(char *str, int *j, t_wildcards *data_token, int k);
-int	cut_token(t_wildcards *token, char *str, int nb_token);
+char		*extract_token(char *str, int *j, t_wildcards *data_token, int k);
+int			cut_token(t_wildcards *token, char *str, int nb_token);
 void		free_wildcard(t_wildcards *token);
+bool		pattern_matching(char *str, char *file, t_wildcards *token);
+int			add_files(t_wildcards *token);
 
 #endif

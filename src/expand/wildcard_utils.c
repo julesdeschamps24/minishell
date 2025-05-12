@@ -7,19 +7,34 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int	str_size(char *str, int i)
-{
-	int	size;
 
-	size = 0;
-	while (str[i] == '*')
-		i++;
-	while (str[i] && str[i] != '*')
+// path a peu-etre gerer
+//
+// if()
+//
+bool	pattern_matching(char *str, char *file, t_wildcards *token)
+{
+	int	start;
+
+	if (token->is_start == true)
 	{
-		i++;
-		size++;
+		start = ft_strlen(file) - ft_strlen(str);
+		if (start < 0)
+			return (false);
+		if (ft_strncmp(str, &file[start], ft_strlen(str)) == 0)
+			return (true);
 	}
-	return (size);
+	if (token->is_middle == true)
+	{
+		if (ft_strnstr(file, str, ft_strlen(file)) != NULL)
+			return (true);
+	}
+	if (token->is_end == true)
+	{
+		if (ft_strncmp(str, file, ft_strlen(str)) == 0)
+			return (true);
+	}
+	return (false);
 }
 
 int	token_counter(char *str)

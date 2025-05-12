@@ -64,6 +64,7 @@ void	free_wildcard(t_wildcards *token)
 				free((token + i)->files[j]);
 				j++;
 			}
+			free((token + i)->files);
 		}
 		i++;
 	}

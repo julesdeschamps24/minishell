@@ -11,6 +11,21 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+int	str_size(char *str, int i)
+{
+	int	size;
+
+	size = 0;
+	while (str[i] == '*')
+		i++;
+	while (str[i] && str[i] != '*')
+	{
+		i++;
+		size++;
+	}
+	return (size);
+}
+
 void	wildcard_position(char *str, int j, t_wildcards *data, int i)
 {
 	int	start;

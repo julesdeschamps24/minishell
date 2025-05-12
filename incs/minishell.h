@@ -193,6 +193,7 @@ int which_var(char *name, t_data *data, int name_size);
 void				print_tds(t_tds *tds);
 void				print_tds(t_tds *tds);
 void				print_cat(t_cat cat);
+void	print_array(char **tab);
 
 // binary_tree
 bool				cmd_in(t_token *start);
