@@ -60,6 +60,23 @@ void	pattern_recogniton(t_wildcards *head, t_wildcards *it)
 	}
 }
 
+bool	match_order(char *str, t_wildcards *it)
+{
+	int	i;
+	int	limit;
+
+	i = 0;
+	limit = it->nb_token;
+	while (i < limit)
+	{
+		str = ft_strnstr(str, (it + i)->str, ft_strlen(str));
+		i++;
+	}
+	if (str == NULL)
+		return (false);
+	return (true);
+}
+
 void	sort_wildcards(t_wildcards *token)
 {
 	int	i;
@@ -71,6 +88,14 @@ void	sort_wildcards(t_wildcards *token)
 	{
 		pattern_recogniton((token + 0), (token + i));
 		i++;
+	}
+	i = 0;
+	while ((token + 0)->files[i])
+	{
+		if (match_order(token->files[i], token) == false)
+			restore_array(token->files, token->files[i]);
+		else
+			i++;
 	}
 }
 
