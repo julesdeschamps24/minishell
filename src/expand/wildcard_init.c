@@ -11,9 +11,21 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-
 // path a peu-etre gerer
-int	size_need_for_files(char *str)
+//
+// if()
+//
+bool	pattern_matching(char *str, char *file, t_wildcards *token)
+{
+	if(token->is_start == true)
+	{
+		if(ft_strncmp(str, file, ft_strlen(str)) == 0)
+			return (true);
+	}
+	return (false);
+}
+
+int	size_need_for_files(t_wildcards *token, char *str)
 {
 	int				size;
 	DIR				*dir;
@@ -26,7 +38,8 @@ int	size_need_for_files(char *str)
 	entry = readdir(dir);
 	while (entry != NULL)
 	{
-		if (entry->d_name[0] != '.')
+		if (entry->d_name[0] != '.' && (pattern_matching(str, entry->d_name,
+					token) == true))
 			size++;
 		entry = readdir(dir);
 	}
@@ -38,9 +51,11 @@ int	add_files(t_wildcards *token)
 {
 	DIR				*dir;
 	int				size;
+	int				i;
 	struct dirent	*entry;
 
-	size = size_need_for_files(token->str);
+	i = 0;
+	size = size_need_for_files((token + i), (token + i)->str);
 	return (size);
 }
 
