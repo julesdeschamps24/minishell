@@ -18,7 +18,7 @@
 
 
 
-void compare_tokens(t_wildcards *head, t_wildcards *it)
+void pattern_recogniton(t_wildcards *head, t_wildcards *it)
 {
 	int i;
 	int j;
@@ -31,7 +31,7 @@ void compare_tokens(t_wildcards *head, t_wildcards *it)
 		j = 0;
 		while(it->files[j])
 		{
-			if(are_same(head->files[i], it->files[j]) == true)
+			if(ft_strncmp(head->files[i], it->files[j], (ft_strlen(head->files[i]) + 1)) == 0)
 				match = true;
 			j++;
 		}
@@ -50,7 +50,7 @@ void sort_wildcards(t_wildcards *token)
 	limit = token->nb_token;
 	while(i < limit)
 	{
-		compare_tokens((token + 0), (token + i));
+		pattern_recogniton((token + 0), (token + i));
 		i++;
 	}
 }
