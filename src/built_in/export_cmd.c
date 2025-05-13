@@ -117,18 +117,6 @@ bool do_export(char *str, t_data *data)
     return(true);
 }
 
-static void print_array(char **env)
-{
-    int i;
-
-    i = 0;
-    while(env[i])
-    {
-        printf("%s\n", env[i]);
-        i++;
-    }
-}
-
 bool export_cmd(t_tds *tds, t_data *data)
 {
     int i;

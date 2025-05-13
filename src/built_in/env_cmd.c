@@ -1,8 +1,7 @@
 
 #include "./minishell.h"
 
-//Print char **env
-static void print_array(char **env)
+ void print_array(char **env)
 {
     int i;
 
