@@ -69,5 +69,6 @@ int			ft_toupper(int c);
 int			ft_isspace(char c);
 char		**ft_split_space(char const *s);
 void		free_s_array(char **array);
+void ft_strcat(char *dst, char *src);
 
 #endif
