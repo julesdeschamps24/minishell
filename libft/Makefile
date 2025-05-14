@@ -12,6 +12,7 @@ SOURCES = \
 		  ft_printf.c ft_printf_c.c ft_printf_p.c ft_printf_s.c ft_printf_u.c ft_printf_x.c ft_printf_d_i.c ft_printf_upper_x.c \
 		  ft_sprintf.c edge_cases.c sprintf_d_i.c sprintf_u.c sprintf_s.c sprintf_p.c sprintf_x.c \
 		  free_s_array.c \
+		  ft_strcat.c \
 
 OBJECTS = $(SOURCES:.c=.o)
 
