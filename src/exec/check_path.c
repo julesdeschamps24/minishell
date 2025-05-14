@@ -34,7 +34,7 @@ char *check_path_env(char *cmd, t_data *data, int *no_path)
     path = find_valid_path(cmd, part_path);
     if (path)
     {
-        free_array(part_path);
+        free_s_array(part_path);
         (*no_path) = 0;
 		free(cmd);
         return path;
