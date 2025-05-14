@@ -176,7 +176,6 @@ int					convert_dollar_to_env(char **str, t_data *data, t_cat cat,
 void				remove_quotes(char *str, t_state state, int i, int j);
 char				*fill_str(char *old_str, int size, t_data *data,
 						t_state state);
-int					ambigous_redir_check(char *str, t_data *data);
 int	add_quotes(char ***str, int i, char quote_type);
 t_env_expand	init_expand(char *str, int i);
 void	no_dollar_condition(char *str, char *old_str, int *i, int *j);

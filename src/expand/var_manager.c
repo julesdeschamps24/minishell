@@ -29,29 +29,24 @@ int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
-	int		result;
 
-	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
-	{
-		result = ambigous_redir_check((*str), data);
-		if (result == 1)
-			return (1);
-		if (result == 2 && tds->already_print == false)
-			return (manage_ambigous_error(tds, data->tds, (*str)));
-	}
-	expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
-	if (!expand_str)
-		return (1);
-	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
-	{
-		expand_str = wildcard_monitor(expand_str, tds);
-		if (expand_str == NULL)
-			return (1);
-		// ambigous_for_wildcards(tds, expand_str);
-	}
-	remove_quotes(expand_str, NORMAL, 0, 0);
-	free(*str);
-	(*str) = expand_str;
+	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND || cat == IS_HEREDOC)
+		return (redirection_dispatch((*str), data, tds));
+		// if(ambigous_redir_check((*str), data, tds) == 1)
+			// return (-1);
+	// expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
+	// if (!expand_str)
+		// return (-1);
+	// if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
+	// {
+		// remove_quotes(expand_str, NORMAL, 0, 0);
+		// expand_str = wildcard_monitor(expand_str, tds);
+		// if (expand_str == NULL)
+			// return (-1);
+	// }
+	// remove_quotes(expand_str, NORMAL, 0, 0);
+	// free(*str);
+	// (*str) = expand_str;
 	return (0);
 }
 
@@ -70,7 +65,7 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 	{
 		while (head->arg[i])
 		{
-			tmp = convert_dollar_to_env(&head->arg[i], data, head->cat, head);
+			tmp = expand_dispatch(&head->arg[i], data, head->cat, head);
 			if (tmp == -1)
 				return (1);
 			else

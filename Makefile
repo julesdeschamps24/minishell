@@ -35,13 +35,15 @@ EXPAND = expander.c \
 	var_manager.c \
 	expand_utils.c \
 	additional_expand_data.c \
-	ambigous_cases.c \
+	delete_ambigous.c \
 	wildcard_utils.c \
 	wildcard_init.c \
 	wildcard_manager.c \
 	split_wildcards_in_token.c \
 	fill_files.c \
 	pattern_algo.c \
+	redirection_dispatch.c \
+	ambigous_checker.c \
 
 EXEC = tds_exec.c \
 	manage_infile.c \
