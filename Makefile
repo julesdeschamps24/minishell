@@ -65,6 +65,7 @@ BUILT_IN = cd_cmd.c \
 	env_cmd.c \
 	exit_cmd.c \
 	export_cmd.c \
+	exp_replace_insert.c \
 	pwd_cmd.c \
 	unset_cmd.c \
 

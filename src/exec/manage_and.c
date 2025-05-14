@@ -6,6 +6,7 @@ void	manage_and(t_tds *tds, t_data *data)
 	int status;
 
 	tds->left_root->is_near_pipe = tds->is_near_pipe;
+	tds->left_root->code_exit = tds->code_exit;
 	if(is_no_cmd(tds->left_root) == true)
 	{
 		tds_exec(tds->left_root,data);
@@ -13,6 +14,7 @@ void	manage_and(t_tds *tds, t_data *data)
 	}
 	else
 	{
+		tds->right_root->code_exit = tds->code_exit;
 		tds_exec(tds->left_root, data);
 		if(tds->left_root == IS_CMD)
 		{
@@ -30,6 +32,7 @@ void	manage_and(t_tds *tds, t_data *data)
 	}
 	if(tds->code_exit == 0)
 	{
+		tds->right_root->code_exit = tds->code_exit;
 		if(is_no_cmd(tds->right_root) == true)
 		{
 			tds_exec(tds->right_root,data);
