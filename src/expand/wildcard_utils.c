@@ -8,31 +8,19 @@
 #include <stdlib.h>
 
 
-// path a peu-etre gerer
-//
-// if()
-//
-bool	pattern_matching(char *str, char *file, t_wildcards *token)
+bool	wildcard_in(char *str)
 {
-	int	start;
+	int		i;
+	t_state	state;
 
-	if (token->is_start == true)
+	i = 0;
+	state = NORMAL;
+	while (str[i])
 	{
-		start = ft_strlen(file) - ft_strlen(str);
-		if (start < 0)
-			return (false);
-		if (ft_strncmp(str, &file[start], ft_strlen(str)) == 0)
+		state = define_state(str[i], state);
+		if (str[i] == '*' && state == NORMAL)
 			return (true);
-	}
-	if (token->is_middle == true)
-	{
-		if (ft_strnstr(file, str, ft_strlen(file)) != NULL)
-			return (true);
-	}
-	if (token->is_end == true)
-	{
-		if (ft_strncmp(str, file, ft_strlen(str)) == 0)
-			return (true);
+		i++;
 	}
 	return (false);
 }
@@ -60,4 +48,3 @@ int	token_counter(char *str)
 	}
 	return (size);
 }
-

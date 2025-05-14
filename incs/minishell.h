@@ -174,9 +174,9 @@ int					expand_monitoring(t_tds *head, t_data *data);
 int					convert_dollar_to_env(char **str, t_data *data, t_cat cat,
 						t_tds *tds);
 void				remove_quotes(char *str, t_state state, int i, int j);
-char				*full_str_with_quotes(char *old_str, int size, t_data *data,
+char				*fill_str(char *old_str, int size, t_data *data,
 						t_state state);
-int					ambious_redir_check(char *str, t_data *data);
+int					ambigous_redir_check(char *str, t_data *data);
 int	add_quotes(char ***str, int i, char quote_type);
 t_env_expand	init_expand(char *str, int i);
 void	no_dollar_condition(char *str, char *old_str, int *i, int *j);
@@ -193,7 +193,7 @@ int which_var(char *name, t_data *data, int name_size);
 void				print_tds(t_tds *tds);
 void				print_tds(t_tds *tds);
 void				print_cat(t_cat cat);
-void	print_array(char **tab);
+void	print_array(char **array);
 
 // binary_tree
 bool				cmd_in(t_token *start);

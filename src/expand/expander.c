@@ -53,7 +53,7 @@ static int	is_var_splited(t_data *data, int var_loc, int name_size)
 	return (0);
 }
 
-int	ambious_redir_check(char *str, t_data *data)
+int	ambigous_redir_check(char *str, t_data *data)
 {
 	int	i;
 	int	result;
@@ -76,7 +76,7 @@ int	ambious_redir_check(char *str, t_data *data)
 	return (0);
 }
 
-char	*full_str_with_quotes(char *old_str, int size, t_data *data,
+char	*fill_str(char *old_str, int size, t_data *data,
 		t_state state)
 {
 	int		i;

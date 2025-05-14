@@ -1,7 +1,7 @@
 
 #include "./minishell.h"
 
- void print_array(char **env)
+static void print_tab(char **env)
 {
     int i;
 
@@ -21,7 +21,7 @@ void env_cmd(t_tds *tds, t_data *data)
     }
     else
     {
-        print_array(data->env);
+        print_tab(data->env);
         tds->code_exit = 0;
     }
 }

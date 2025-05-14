@@ -41,6 +41,7 @@ EXPAND = expander.c \
 	wildcard_manager.c \
 	split_wildcards_in_token.c \
 	fill_files.c \
+	pattern_algo.c \
 
 EXEC = tds_exec.c \
 	manage_infile.c \

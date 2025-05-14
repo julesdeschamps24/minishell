@@ -1,8 +1,8 @@
 #include "error.h"
-#include "wildcards.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include "wildcards.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,26 +27,26 @@ int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 
 int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
-	int		size_need;
 	char	*expand_str;
 	int		result;
 
-	size_need = size_full_str((*str), data);
 	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
 	{
-		result = ambious_redir_check((*str), data);
+		result = ambigous_redir_check((*str), data);
 		if (result == 1)
 			return (1);
 		if (result == 2 && tds->already_print == false)
 			return (manage_ambigous_error(tds, data->tds, (*str)));
 	}
-	expand_str = full_str_with_quotes((*str), size_need, data, NORMAL);
+	expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
 	if (!expand_str)
 		return (1);
-	if(wildcard_in(expand_str) == true && cat != IS_HEREDOC)
+	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
 		expand_str = wildcard_monitor(expand_str, tds);
-		// return (0);
+		if (expand_str == NULL)
+			return (1);
+		// ambigous_for_wildcards(tds, expand_str);
 	}
 	remove_quotes(expand_str, NORMAL, 0, 0);
 	free(*str);
@@ -68,8 +68,7 @@ int	redirection_for_expand(t_tds *head, t_data *data)
 	{
 		while (head->arg[i])
 		{
-			if (convert_dollar_to_env(&head->arg[i], data, head->cat, head) == 1
-				|| convert_dollar_to_env(&head->cmd, data, head->cat,
+			if (convert_dollar_to_env(&head->arg[i], data, head->cat,
 					head) == 1)
 				return (1);
 			i++;
