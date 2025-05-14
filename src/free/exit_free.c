@@ -12,8 +12,6 @@ void	free_data(t_data *data)
 		free_s_array(data->built_in_name);
 	if (data->env != NULL)
 		free_s_array(data->env);
-	if(data->old_pwd)
-		free(data->old_pwd);
 	free(data);
 }
 
