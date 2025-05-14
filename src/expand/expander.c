@@ -1,5 +1,5 @@
-#include "libft.h"
 #include "expand.h"
+#include "libft.h"
 #include "minishell.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -32,9 +32,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	(*str)[env.i] = '\0';
 }
 
-
-char	*fill_str(char *old_str, int size, t_data *data,
-		t_state state)
+char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 {
 	int		i;
 	int		j;

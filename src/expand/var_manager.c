@@ -30,8 +30,11 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
 
-	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND || cat == IS_HEREDOC)
+	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
 		return (redirection_dispatch((*str), data, tds));
+	if(cat != IS_HEREDOC)
+	{
+
 		// if(ambigous_redir_check((*str), data, tds) == 1)
 			// return (-1);
 	// expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
@@ -44,9 +47,10 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 		// if (expand_str == NULL)
 			// return (-1);
 	// }
-	// remove_quotes(expand_str, NORMAL, 0, 0);
+	}
 	// free(*str);
 	// (*str) = expand_str;
+	// remove_quotes((8str), NORMAL, 0, 0);
 	return (0);
 }
 
