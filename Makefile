@@ -39,6 +39,7 @@ EXPAND = expander.c \
 	wildcard_utils.c \
 	wildcard_init.c \
 	wildcard_manager.c \
+	restore_tds_wildcards.c \
 	split_wildcards_in_token.c \
 	fill_files.c \
 	pattern_algo.c \

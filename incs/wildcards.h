@@ -16,6 +16,8 @@ typedef struct s_wildcards
 
 bool		wildcard_in(char *str);
 int wildcard_monitor(char *str, t_tds *tds);
+int	update_tds_arg(t_wildcards *token, t_tds *tds, char *str);
+int	fill_redirection(t_wildcards *token, t_tds *tds);
 t_wildcards	*init_wildcard_struct(char *str);
 int			token_counter(char *str);
 int			str_size(char *str, int i);
