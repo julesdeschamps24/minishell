@@ -29,29 +29,24 @@ int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
+	int index;
 
-	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND)
+	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND || cat == IS_HEREDOC)
 		return (redirection_dispatch((*str), data, tds));
-	if(cat != IS_HEREDOC)
+	expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
+	if (!expand_str)
+		return (-1);
+	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
-
-		// if(ambigous_redir_check((*str), data, tds) == 1)
-			// return (-1);
-	// expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
-	// if (!expand_str)
-		// return (-1);
-	// if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
-	// {
-		// remove_quotes(expand_str, NORMAL, 0, 0);
-		// expand_str = wildcard_monitor(expand_str, tds);
-		// if (expand_str == NULL)
-			// return (-1);
-	// }
+		remove_quotes(expand_str, NORMAL, 0, 0);
+		index = wildcard_monitor(expand_str, tds);
+		free(expand_str);
+		return (index);
 	}
-	// free(*str);
-	// (*str) = expand_str;
-	// remove_quotes((8str), NORMAL, 0, 0);
-	return (0);
+	free(*str);
+	(*str) = expand_str;
+	remove_quotes((*str), NORMAL, 0, 0);
+	return (1);
 }
 
 int	expand_dispatch_conditions(t_tds *head, t_data *data)
@@ -60,7 +55,7 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 	int	tmp;
 
 	i = 0;
-	if (head->cat != IS_CMD && head->cat != IS_HEREDOC)
+	if (head->cat != IS_CMD)
 	{
 		if (expand_dispatch(&head->cmd, data, head->cat, head) == -1)
 			return (1);
@@ -72,13 +67,9 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 			tmp = expand_dispatch(&head->arg[i], data, head->cat, head);
 			if (tmp == -1)
 				return (1);
-			else
-				i += tmp;
-			i++;
+			i += tmp;
 		}
 	}
-	else
-		remove_quotes(head->cmd, NORMAL, 0, 0);
 	return (0);
 }
 
