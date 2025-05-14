@@ -1,3 +1,4 @@
+#include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
@@ -5,22 +6,12 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-
-
-
 void	free_data(t_data *data)
 {
-	int i;
-
-	i = 0;
 	if(data->built_in_name != NULL)
-		free_array(data->built_in_name);
+		free_s_array(data->built_in_name);
 	if (data->env != NULL)
-		free_array(data->env);
-	if(data->old_pwd)
-		free(data->old_pwd);
-	if(data->pwd)
-		free(data->pwd);
+		free_s_array(data->env);
 	free(data);
 }
 
@@ -41,36 +32,6 @@ int	err_msg(char *msg, void *ptr, int floor)
 	return (1);
 }
 
-void	free_array(char **array)
-{
-	int	i;
-
-	i = 0;
-	if(array)
-	{
-		while (array[i])
-		{
-			free(array[i]);
-			i++;
-		}
-		free(array);
-	}
-}
-// void free_tds(t_tds *tds)
-// {
-	// if(!tds)
-		// return;
-	// free_tds(tds->left_root);
-	// free_tds(tds->right_root);
-	// if(tds->cmd)
-		// free(tds->cmd);
-	// free_array(tds->arg);
-	// if(tds->fd_rr)
-		// free(tds->fd_rr);
-	// if(tds->fd_ww)
-		// free(tds->fd_ww);
-	// free(tds);
-// }
 
 void exec_free(t_data *data)
 {

@@ -1,6 +1,7 @@
 #include "error.h"
 #include "libft.h"
 #include "minishell.h"
+#include "expand.h"
 #include "tokenization.h"
 #include <stddef.h>
 #include <stdio.h>

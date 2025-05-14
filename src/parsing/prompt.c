@@ -24,8 +24,8 @@ int	prompt_display(t_data *data)
 			{
 				if (expand_monitoring(data->tds, data) == 0)
 				{
-					if (ambigous_manager(data->tds) == 1)
-						data->tds = NULL;
+					// if (ambigous_manager(data->tds) == 1)
+						// data->tds = NULL;
 					if (data->tds != NULL)
 					{
 						tds_exec(data->tds, data);

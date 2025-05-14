@@ -44,11 +44,29 @@ void print_cat(t_cat cat)
 
 }
 
+void	print_array(char **array)
+{
+	int i;
+
+	i = 0;
+	if(array != NULL)
+	{
+		while (array[i])
+		{
+			printf("%s\n", array[i]);
+			i++;
+		}
+	}
+	else
+		printf("empty array\n");
+}
+
 void	print_tds(t_tds *tds)
 {
 	int	i;
 
 	i = 0;
+	// printf("is_ambigous: %d   ", tds->is_ambigous);
 	if (tds->cat == IS_CMD)
 	{
 		while (tds->arg[i])

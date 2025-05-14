@@ -35,12 +35,16 @@ EXPAND = expander.c \
 	var_manager.c \
 	expand_utils.c \
 	additional_expand_data.c \
-	ambigous_cases.c \
+	delete_ambigous.c \
 	wildcard_utils.c \
 	wildcard_init.c \
 	wildcard_manager.c \
+	restore_tds_wildcards.c \
 	split_wildcards_in_token.c \
 	fill_files.c \
+	pattern_algo.c \
+	redirection_dispatch.c \
+	ambigous_checker.c \
 
 EXEC = tds_exec.c \
 	manage_infile.c \
@@ -166,6 +170,9 @@ run: all
 run2: all
 	@valgrind --show-leak-kinds=all --leak-check=full --suppressions=valgrind.supp ./$(NAME) $(ARGS)
 
+run3: all
+	@valgrind --show-leak-kinds=all --leak-check=full --trace-children=yes --track-fds=yes --suppressions=valgrind.supp ./$(NAME) $(ARGS)
+
 re: fclean all
 
-.PHONY: all fclean clean run run2 re print-logo
+.PHONY: all fclean clean run run2 run3 re print-logo

@@ -7,31 +7,24 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-bool	wildcard_in(char *str)
-{
-	int		i;
-	t_state	state;
 
-	i = 0;
-	state = NORMAL;
-	while (str[i])
-	{
-		state = define_state(str[i], state);
-		if (str[i] == '*' && state == NORMAL)
-			return (true);
-		i++;
-	}
-	return (false);
+int	update_tds(t_wildcards *token, t_tds *tds, char *str)
+{
+	if (tds->cat == IS_INFILE || tds->cat == IS_OUTFILE
+		|| tds->cat == IS_APPEND)
+		return (fill_redirection(token, tds));
+	return (update_tds_arg(token, tds, str));
 }
 
-char *wildcard_monitor(char *str, t_tds *tds)
+int	wildcard_monitor(char *str, t_tds *tds)
 {
-	char *tmp;
-	t_wildcards *token;
+	t_wildcards	*token;
+	int			index;
 
-	tmp = ft_strdup(str);
 	token = init_wildcard_struct(str);
+	if (!token)
+		return (-1);
+	index = update_tds(token, tds, str);
 	free_wildcard(token);
-	free(str);
-	return (tmp);
+	return (index);
 }
