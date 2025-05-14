@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 02:15:44 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/13 02:16:14 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/14 09:28:01 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,10 @@ size_t	ft_strvlen(char **array)
 	int	i;
 
 	i = 0;
-	while (array[i])
-		i++;
+	if (array != NULL)
+	{
+		while (array[i])
+			i++;
+	}
 	return (i);
 }
