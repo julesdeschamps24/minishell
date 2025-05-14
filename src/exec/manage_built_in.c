@@ -31,5 +31,4 @@ void	manage_built_in(t_tds *tds, t_data *data)
 		export_cmd(tds, data);
 	else if (ft_strcmp(tds->cmd, "unset") == 0)
 		unset_cmd(tds, data);
-	exit(0);
 }

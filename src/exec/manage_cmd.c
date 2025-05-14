@@ -76,6 +76,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 			{
 				free(path);
 				manage_built_in(tds, data);
+				exit(0);
 			}
 			else
 			{
