@@ -1,4 +1,5 @@
 #include "error.h"
+#include "expand.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
@@ -25,7 +26,7 @@ int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 	return (0);
 }
 
-int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
+int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
 	int		result;
@@ -54,23 +55,26 @@ int	convert_dollar_to_env(char **str, t_data *data, t_cat cat, t_tds *tds)
 	return (0);
 }
 
-int	redirection_for_expand(t_tds *head, t_data *data)
+int	expand_dispatch_conditions(t_tds *head, t_data *data)
 {
 	int	i;
+	int	tmp;
 
 	i = 0;
 	if (head->cat != IS_CMD && head->cat != IS_HEREDOC)
 	{
-		if (convert_dollar_to_env(&head->cmd, data, head->cat, head) == 1)
+		if (expand_dispatch(&head->cmd, data, head->cat, head) == -1)
 			return (1);
 	}
 	else if (head->cat == IS_CMD)
 	{
 		while (head->arg[i])
 		{
-			if (convert_dollar_to_env(&head->arg[i], data, head->cat,
-					head) == 1)
+			tmp = convert_dollar_to_env(&head->arg[i], data, head->cat, head);
+			if (tmp == -1)
 				return (1);
+			else
+				i += tmp;
 			i++;
 		}
 	}
@@ -94,7 +98,7 @@ int	expand_monitoring(t_tds *head, t_data *data)
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
 		additional_tds_data(head);
-		if (redirection_for_expand(head, data) == 1)
+		if (expand_dispatch_conditions(head, data) == 1)
 			return (1);
 	}
 	return (0);
