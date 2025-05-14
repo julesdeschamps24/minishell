@@ -50,10 +50,18 @@ int	update_tds_arg(t_wildcards *token, t_tds *tds, char *str)
 			j++;
 		}
 	}
+	i++;
+	while(tds->arg[i])
+	{
+		arr[k] = ft_strdup(tds->arg[i]);
+		i++;
+		k++;
+	}
 	arr[k] = NULL;
-	print_array(arr);
-	free_s_array(arr);
-	return (1);
+	free_s_array(tds->arg);
+	tds->arg = arr;
+	print_array(tds->arg);
+	return (j);
 }
 
 int	update_tds(t_wildcards *token, t_tds *tds, char *str)
