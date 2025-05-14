@@ -40,50 +40,6 @@ static bool change_fd(t_tds *tds, t_data *data)
 	return(true);
 }
 
-// void	manage_cmd(t_tds *tds, t_data *data)
-// {
-// 	pid_t	pid;
-// 	char	*path;
-
-// 	if(is_built_in(tds, data) == true && tds->is_near_pipe == false)
-// 	{
-// 		if(!change_fd(tds, data))
-// 		{
-// 			data->exit_code = 1;
-// 			return;
-// 		}
-// 		manage_built_in(tds, data);
-// 		return;
-// 	}
-	
-// 	pid = fork();
-// 	if (pid == -1)
-// 		exit(-1);
-// 	tds->pid = pid;
-
-// 	if (pid == 0)
-// 	{
-// 		if()
-// 		if(!change_fd(tds, data))
-// 		{
-// 			data->exit_code = 1;
-// 			return;
-// 		}
-// 		if (is_built_in(tds, data) == true)
-// 			manage_built_in(tds, data);
-// 		else
-// 		{
-// 			// TODO Check si path est a null et protect sinon SEGFAULT
-// 			path = check_path(tds->cmd, data);
-// 			if (do_access(path, tds->cmd) == 1)
-// 				execve(path, tds->arg, data->env);
-// 			exit(1);
-// 		}
-// 	}
-// }
-
-
-
 void	manage_cmd(t_tds *tds, t_data *data)
 {
 	pid_t	pid;
@@ -99,7 +55,6 @@ void	manage_cmd(t_tds *tds, t_data *data)
 		manage_built_in(tds, data);
 		return;
 	}
-	
 	pid = fork();
 	if (pid == -1)
 		exit(-1);
@@ -121,6 +76,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 			{
 				free(path);
 				manage_built_in(tds, data);
+				exit(0);
 			}
 			else
 			{

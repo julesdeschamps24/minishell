@@ -36,10 +36,11 @@ char *check_path_env(char *cmd, t_data *data, int *no_path)
     {
         free_array(part_path);
         (*no_path) = 0;
+		free(cmd);
         return path;
     }
-
     (*no_path) = 1;
+	free(cmd);
     return NULL;
 }
 

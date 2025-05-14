@@ -144,8 +144,11 @@ void				unset_cmd(t_tds *tds, t_data *data);
 void	env_cmd(t_tds *tds, t_data *data); // ok
 void	echo_cmd(t_tds *tds);              // ok
 void	cd_cmd(t_data *data, t_tds *tds);  // ok
-bool				export_cmd(t_tds *tds, t_data *data);
 bool	exit_cmd(t_tds *tds, t_data *data); // ok
+bool				export_cmd(t_tds *tds, t_data *data);
+bool insert_str(t_data *data, char *str);
+int do_replace(t_data *data, char *str, int j, int i, int count_p);
+bool replace_str(t_data *data, char *str);
 
 // free
 void				free_data(t_data *data);
