@@ -112,6 +112,5 @@ int	update_tds_arg(t_wildcards *token, t_tds *tds, char *str)
 	i++;
 	if (fill_after_wildcards(tds, arr, &k, &i) == -1)
 		return (-1);
-	print_array(tds->arg);
 	return (j);
 }

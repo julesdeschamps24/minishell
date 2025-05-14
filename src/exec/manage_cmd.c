@@ -62,9 +62,9 @@ void	manage_cmd(t_tds *tds, t_data *data)
 
 	if (pid == 0)
 	{
-		path = check_path(tds->cmd, data);
+		path = check_path(tds->arg[0], data);
 		if(is_built_in(tds, data) == false && !path)
-			printf("%s: command not found\n", tds->cmd);
+			ft_printf_err("%s: command not found\n", tds->arg[0]);
 		else
 		{
 			if(!change_fd(tds, data))
