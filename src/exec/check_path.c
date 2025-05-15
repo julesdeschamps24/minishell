@@ -39,6 +39,7 @@ char *check_path_env(char *cmd, t_data *data, int *no_path)
 		free(cmd);
         return path;
     }
+	free_s_array(part_path);
     (*no_path) = 1;
 	free(cmd);
     return NULL;

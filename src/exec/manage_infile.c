@@ -8,7 +8,7 @@ bool is_no_cmd(t_tds *tds)
 
 	i=0;
 	temp = tds;
-	while(temp->left_root)
+	while(temp)
 	{
 		if(temp->cat == IS_CMD)
 			return(false);
