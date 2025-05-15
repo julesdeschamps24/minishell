@@ -19,16 +19,16 @@ void	manage_built_in(t_tds *tds, t_data *data)
 {
 	if (tds->fd_w != -2 || tds->fd_r != -2)
 		close(STDIN_FILENO);
-	if (ft_strcmp(tds->cmd, "cd") == 0)
+	if (ft_strcmp(tds->arg[0], "cd") == 0)
 		cd_cmd(data, tds);
-	else if (ft_strcmp(tds->cmd, "echo") == 0)
+	else if (ft_strcmp(tds->arg[0], "echo") == 0)
 		echo_cmd(tds);
-	else if (ft_strcmp(tds->cmd, "env") == 0)
+	else if (ft_strcmp(tds->arg[0], "env") == 0)
 		env_cmd(tds, data);
-	else if (ft_strcmp(tds->cmd, "exit") == 0)
+	else if (ft_strcmp(tds->arg[0], "exit") == 0)
 		exit_cmd(tds, data);
-	else if (ft_strcmp(tds->cmd, "export") == 0)
+	else if (ft_strcmp(tds->arg[0], "export") == 0)
 		export_cmd(tds, data);
-	else if (ft_strcmp(tds->cmd, "unset") == 0)
+	else if (ft_strcmp(tds->arg[0], "unset") == 0)
 		unset_cmd(tds, data);
 }
