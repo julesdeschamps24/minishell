@@ -37,6 +37,8 @@ static bool change_fd(t_tds *tds, t_data *data)
 		unlink(tds->infile);
 		free(tds->infile);
 	}
+	if(tds->fd_to_close != 2)
+		close(tds->fd_to_close);
 	return(true);
 }
 

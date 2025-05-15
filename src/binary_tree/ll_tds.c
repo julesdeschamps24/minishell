@@ -16,6 +16,7 @@ t_tds	*new_tds(void)
 		return (NULL);
 	new->fd_r = -2;
 	new->fd_w = -2;
+	new->fd_to_close = -2;
 	return (new);
 }
 

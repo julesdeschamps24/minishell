@@ -16,7 +16,7 @@ void	manage_and(t_tds *tds, t_data *data)
 	{
 		tds->right_root->code_exit = tds->code_exit;
 		tds_exec(tds->left_root, data);
-		if(tds->left_root == IS_CMD)
+		if(tds->left_root->cat == IS_CMD)
 		{
 			if(tds->is_near_pipe == false && is_built_in(tds->left_root, data) == true)
 				tds->code_exit = tds->left_root->code_exit;

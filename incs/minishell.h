@@ -58,6 +58,7 @@ typedef struct s_tds
 	char			*outfile;
 	pid_t			pid;
 	int				fd_w;
+	int 			fd_to_close;
 	t_cat			cat;
 	struct s_tds	*right_root;
 	struct s_tds	*left_root;
