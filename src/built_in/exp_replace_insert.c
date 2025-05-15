@@ -19,7 +19,7 @@ bool replace_str(t_data *data, char *str)
     while(data->env[j])
     {
         res = do_replace(data, str, j, i, count_p);
-        if(res == NULL)
+        if(res == false)
             return(false);
         if(res == true)
             break;

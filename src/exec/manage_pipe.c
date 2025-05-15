@@ -1,6 +1,6 @@
 #include "minishell.h"
 
-static void update_following_pipe(t_tds *tds, t_data *data)
+static void update_following_pipe(t_tds *tds)
 {
 	if(tds->is_first_pipe == 0)
 	{
@@ -16,9 +16,8 @@ void	manage_pipe(t_tds *tds, t_data *data)
 {
 	int	fd[2];
 	int pid;
-	int status;
 
-	update_following_pipe(tds, data);
+	update_following_pipe(tds);
 	if (pipe(fd) == -1)
 	{
 		tds->code_exit = -1;

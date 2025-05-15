@@ -2,6 +2,7 @@
 
 void	ft_wait_pid(t_tds *tds, t_data *data)
 {
+	(void) data;
 	int status;
 	int pid;
 
