@@ -29,17 +29,18 @@ int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
-	int index;
+	int		index;
+	int		i;
 
-	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND || cat == IS_HEREDOC)
+	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND
+		|| cat == IS_HEREDOC)
 		return (redirection_dispatch((*str), data, tds));
 	expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
-	printf("expand: %s\n", expand_str);
 	if (!expand_str)
 		return (-1);
 	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
-		remove_quotes(expand_str, NORMAL, 0, 0);
+		printf("expand: %s\n", expand_str);
 		index = wildcard_monitor(expand_str, tds);
 		free(expand_str);
 		return (index);
@@ -68,7 +69,12 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 			tmp = expand_dispatch(&head->arg[i], data, head->cat, head);
 			if (tmp == -1)
 				return (1);
-			i += tmp;
+			while (i < (i + tmp))
+			{
+				remove_quotes(head->arg[i], NORMAL, 0, 0);
+				i++;
+				tmp--;
+			}
 		}
 	}
 	return (0);
