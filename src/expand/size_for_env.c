@@ -1,19 +1,25 @@
 #include "libft.h"
 #include "minishell.h"
+#include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-int	strlen_for_var(char *str)
+int	strlen_for_var(char *str, t_state state)
 {
 	int	i;
+	int	max;
 
 	i = 0;
-	while (str[i])
+	max = ft_strlen(str);
+	while (i < max)
 	{
-		if (str[i] == '\'' || str[i] == '\"')
+		if ((str[i] == '\'' || str[i] == '\"') && state == NORMAL)
 			i += 2;
+		else if (str[i] == '\"' && state == D_QUOTE_STATE)
+			i += 4;
 		i++;
 	}
+	printf("size: %d\n", i);
 	return (i);
 }
 
@@ -44,7 +50,7 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 		if (ft_strncmp(env_name, data->env[i], name_size) == 0
 			&& data->env[i][name_size] == '=')
 		{
-			size += strlen_for_var(&data->env[i][name_size + 1]);
+			size += strlen_for_var(&data->env[i][name_size + 1], state);
 			return (size);
 		}
 		i++;

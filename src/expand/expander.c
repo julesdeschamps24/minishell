@@ -23,7 +23,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	while (data->env[j][i])
 	{
 		if (data->env[j][i] == '\'' || data->env[j][i] == '\"')
-			env.i += add_quotes(&str, env.i, data->env[j][i]);
+			env.i += add_quotes(&str, env.i, data->env[j][i], state);
 		else
 			(*str)[env.i] = data->env[j][i];
 		env.i++;
@@ -53,6 +53,7 @@ char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j])
 							- 1), state));
 			j += (name_size(&old_str[j]));
+			printf("i: %d\n", i);
 		}
 		else
 			no_dollar_condition(str, old_str, &i, &j);

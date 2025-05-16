@@ -1,19 +1,34 @@
 #include "minishell.h"
+#include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-int	add_quotes(char ***str, int i, char quote_type)
+int	add_quotes(char ***str, int i, char quote_type, t_state state)
 {
 	char	add_quote;
 
-	if (quote_type == '\"')
-		add_quote = '\'';
-	else
-		add_quote = '\"';
-	(**str)[i] = add_quote;
-	(**str)[i + 1] = quote_type;
-	(**str)[i + 2] = add_quote;
-	return (2);
+	if (state == NORMAL)
+	{
+		if (quote_type == '\"')
+			add_quote = '\'';
+		else
+			add_quote = '\"';
+		(**str)[i] = add_quote;
+		(**str)[i + 1] = quote_type;
+		(**str)[i + 2] = add_quote;
+		return (2);
+	}
+	if(quote_type == '\"')
+	{
+		(**str)[i] = '"';
+		(**str)[i + 1] = '\'';
+		(**str)[i + 2] = '"';
+		(**str)[i + 3] = '\'';
+		(**str)[i + 4] = '"';
+		return (5);
+	}
+	(**str)[i] = '\'';
+	return (1);
 }
 
 t_env_expand	init_expand(char *str, int i)

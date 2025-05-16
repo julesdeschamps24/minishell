@@ -34,6 +34,7 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND || cat == IS_HEREDOC)
 		return (redirection_dispatch((*str), data, tds));
 	expand_str = fill_str((*str), size_full_str((*str), data), data, NORMAL);
+	printf("expand: %s\n", expand_str);
 	if (!expand_str)
 		return (-1);
 	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
