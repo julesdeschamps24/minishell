@@ -4,6 +4,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// int exit_code(char *str, t_data *data, t_env_expand env)
+// {
+	// char *tmp;
+// 
+	// tmp = ft_itoa(data->exit_code);
+	// int i;
+// 
+	// i = 0;
+	// while(tmp[i])
+	// {
+		// str[env.i] = tmp[i];
+		// env.i++;
+		// i++;
+	// }
+	// return (i);
+// }
+
 void	add_var_content(char **str, t_env_expand env, t_data *data,
 		t_state state)
 {
@@ -12,6 +29,8 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 
 	i = name_size(env.var);
 	j = which_var(&env.var[1], data, i);
+	// if(env.var[0] == '$' && env.var[1] == '?')
+		// env.i = exit_code((*str), data, env);
 	if (j < 0)
 	{
 		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"$ ",
