@@ -63,7 +63,8 @@ void	manage_outfile(t_tds *tds, t_data *data)
 	char max_path[PATH_MAX];
 	char *path;
 
-	tds->left_root->code_exit = tds->code_exit;
+	if(tds->left_root)
+		tds->left_root->code_exit = tds->code_exit;
 	if (expand_monitoring(tds, data) == 1)
 		return;
 	if(is_no_cmd(tds) == true)

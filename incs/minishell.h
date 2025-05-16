@@ -163,7 +163,7 @@ t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
 t_token				*assign_redirection(t_tds *new, t_token *args, t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 
-void				signal_init(t_data *data);
+void				signal_init(void);
 void				free_array(char **array);
 void				exec_free(t_data *data);
 

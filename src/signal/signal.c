@@ -1,25 +1,21 @@
 #include "minishell.h"
 
-
-
-static void signal_handler(int signal , siginfo_t *info, void *data)
+static void signal_handler(int signal)
 {
-    (void)data;
-    (void)info;
-    if(signal == SIGINT) //Ctrl+C
+    if(signal == SIGINT)
+        ft_printf("\n");
+    if(signal == SIGSEGV)
     {
-        status_signal = 1;
-        printf("\n");
+        ft_printf_err("Segmentation fault\n");
+        exit(11);
     }
-    else if(signal == SIGQUIT)
-        status_signal = 2;
+    if(signal == SIGABRT)
+        ft_printf("abort\n");
 }
 
-void signal_init()
+void signal_init(void)
 {
-    struct sigaction signal;
-    signal.sa_sigaction = signal_handler;
-	sigaction(SIGINT, &signal, NULL);
-	sigaction(SIGQUIT, &signal, NULL);
-
+    signal(SIGINT, &signal_handler);
+    signal(SIGSEGV, &signal_handler);
+    signal(SIGABRT, &signal_handler);
 }

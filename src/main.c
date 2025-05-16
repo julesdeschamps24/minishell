@@ -16,6 +16,7 @@ int	main(int ac, char **av, char **env)
 		return (-1);
 	if (!init_data(data))
 		return (-1);
+	signal_init();
 	prompt_display(data);
 	return (0);
 }
