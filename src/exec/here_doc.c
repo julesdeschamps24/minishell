@@ -19,6 +19,8 @@ void manage_here_doc(t_tds *tds, t_data *data)
                 str = readline("> ");
                 if(ft_strncmp(str, tds->cmd, ft_strlen(str)) == 0)
                     break;
+                write(tds->fd_r, str, ft_strlen(str));
+                write(tds->fd_r, "\n", 1);
             }
             if(!tds->left_root)
             {
