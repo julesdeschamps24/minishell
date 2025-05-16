@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int	update_tds(t_wildcards *token, t_tds *tds, char *str)
 {
 	if (tds->cat == IS_INFILE || tds->cat == IS_OUTFILE

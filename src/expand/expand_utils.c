@@ -28,7 +28,7 @@ int	add_quotes(char ***str, int i, char quote_type, t_state state)
 		return (5);
 	}
 	(**str)[i] = '\'';
-	return (1);
+	return (0);
 }
 
 t_env_expand	init_expand(char *str, int i)

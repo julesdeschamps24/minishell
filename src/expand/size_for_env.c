@@ -7,20 +7,22 @@
 int	strlen_for_var(char *str, t_state state)
 {
 	int	i;
+	int size;
 	int	max;
 
 	i = 0;
+	size = 0;
 	max = ft_strlen(str);
 	while (i < max)
 	{
 		if ((str[i] == '\'' || str[i] == '\"') && state == NORMAL)
-			i += 2;
+			size += 2;
 		else if (str[i] == '\"' && state == D_QUOTE_STATE)
-			i += 4;
+			size += 4;
 		i++;
+		size++;
 	}
-	printf("size: %d\n", i);
-	return (i);
+	return (size);
 }
 
 int	name_size(char *str)

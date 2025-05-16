@@ -46,7 +46,6 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 	}
 	free(*str);
 	(*str) = expand_str;
-	remove_quotes((*str), NORMAL, 0, 0);
 	return (1);
 }
 
