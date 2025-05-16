@@ -30,7 +30,6 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;
 	int		index;
-	int		i;
 
 	if (cat == IS_INFILE || cat == IS_OUTFILE || cat == IS_APPEND
 		|| cat == IS_HEREDOC)

@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 bool	wildcard_in(char *str)
 {
 	int		i;
@@ -25,13 +24,40 @@ bool	wildcard_in(char *str)
 	return (false);
 }
 
+int	only_star(char *str)
+{
+	int		i;
+	int		size;
+	t_state	state;
+
+	i = 0;
+	size = 0;
+	state = NORMAL;
+	while (str[i])
+	{
+		state = define_state(str[i], state);
+		if (ft_strchr("\'\"*", str[i]) == NULL && state == NORMAL)
+			break ;
+		if (state == D_QUOTE_STATE && str[i + 1] != '"')
+			break ;
+		if (state == S_QUOTE_STATE && str[i + 1] != '\'')
+			break ;
+		i++;
+	}
+	if (str[i] != '\0')
+		return (0);
+	return (1);
+}
+
 int	token_counter(char *str)
 {
 	int	i;
 	int	size;
 
 	i = 0;
-	size = 0;
+	size = only_star(str);
+	if(size != 0)
+		return (size);
 	while (str[i])
 	{
 		if (str[i] != '*' && str[i] != '\0')
