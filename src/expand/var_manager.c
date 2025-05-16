@@ -39,7 +39,6 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 		return (-1);
 	if (wildcard_in(expand_str) == true && cat != IS_HEREDOC)
 	{
-		printf("expand: %s\n", expand_str);
 		index = wildcard_monitor(expand_str, tds);
 		free(expand_str);
 		return (index);

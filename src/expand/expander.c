@@ -53,7 +53,6 @@ char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j])
 							- 1), state));
 			j += (name_size(&old_str[j]));
-			printf("i: %d\n", i);
 		}
 		else
 			no_dollar_condition(str, old_str, &i, &j);
