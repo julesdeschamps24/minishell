@@ -23,6 +23,7 @@ PARSING = init_env.c \
 	parsing_utils.c \
 	central_parsing.c \
 	prompt.c \
+	handle_command.c \
 	to_rm.c \
 
 BINARY_TREE = binary_tree_setup.c \

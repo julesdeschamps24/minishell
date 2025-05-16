@@ -1,5 +1,6 @@
 #include "minishell.h"
 #include "tokenization.h"
+#include <readline/history.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -18,27 +19,14 @@ int	prompt_display(t_data *data)
 				printf("exit\n");
 			break ;
 		}
-		if (ft_strcmp(prompt, ""))
+		if (*prompt)
 		{
-			if (central_parsing(prompt, data, 0) == 0)
-			{
-				if (expand_monitoring(data->tds, data) == 0)
-				{
-					// if (ambigous_manager(data->tds) == 1)
-						// data->tds = NULL;
-					if (data->tds != NULL)
-					{
-						tds_exec(data->tds, data);
-						ft_wait_pid(data->tds, data);
-						// print_tds(data->tds);
-						free_tds(data->tds);
-					}
-				}
-			}
-			add_history(prompt);
-			free(prompt);
+			handle_command(prompt, data);
 		}
 	}
+	clear_history();
+	int exit_code;
+	exit_code = data->exit_code;
 	free_data(data);
-	return (0);
+	return (exit_code);
 }
