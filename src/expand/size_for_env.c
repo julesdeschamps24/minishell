@@ -25,6 +25,15 @@ int	strlen_for_var(char *str, t_state state)
 	return (size);
 }
 
+int exit_code_size(int code)
+{
+	if(code < 10)
+		return (1);
+	if(code > 9 && code < 100)
+		return (2);
+	return (3);
+}
+
 int	name_size(char *str)
 {
 	int	size;
@@ -48,7 +57,7 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 	while (data->env[i])
 	{
 		if (i == 0 && env_name[i] == '?')
-			size = (ft_strlen(env_name) + 3);
+			size = exit_code_size(data->exit_code);
 		if (ft_strncmp(env_name, data->env[i], name_size) == 0
 			&& data->env[i][name_size] == '=')
 		{

@@ -29,14 +29,15 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 
 	i = name_size(env.var);
 	j = which_var(&env.var[1], data, i);
-	// if(env.var[0] == '$' && env.var[1] == '?')
-		// env.i = exit_code((*str), data, env);
+	// env.i = exit_code((*str), data, env);
 	if (j < 0)
 	{
 		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"$ ",
 					env.var[1]) != 0) || (state == NORMAL
 					&& env.var[1] == '\0'))
 			(*str)[env.i] = '$';
+		// if(env.var[0] == '$' && env.var[1] == '?')
+
 		return ;
 	}
 	while (data->env[j][i])
@@ -65,8 +66,7 @@ char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 	while (old_str[j])
 	{
 		state = define_state(old_str[j], state);
-		if (old_str[j] == '$' && state != S_QUOTE_STATE && old_str[j
-			+ 1] != '?')
+		if (old_str[j] == '$' && state != S_QUOTE_STATE && old_str[j])
 		{
 			add_var_content(&str, init_expand(&old_str[j], i), data, state);
 			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j])
