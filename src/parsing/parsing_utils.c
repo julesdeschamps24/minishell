@@ -1,4 +1,5 @@
 #include "error.h"
+#include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include <stdio.h>
@@ -16,6 +17,32 @@ int	check_first_tok(t_token *tok, int valid)
 	return (valid);
 }
 
+static int	parenthesis_check(t_token *tok)
+{
+	if (tok->prev != NULL)
+	{
+		if (tok->prev->type != OPERATOR)
+		{
+			ft_printf_err("%s", WRONG_PAR);
+			return (1);
+		}
+	}
+	if (tok->next != NULL)
+	{
+		if (tok->next->type != OPERATOR)
+		{
+			ft_printf_err("%s", WRONG_PAR);
+			return (1);
+		}
+	}
+	if (tok->content[0] == '\0')
+	{
+		ft_printf_err("%s", WRONG_PAR);
+		return (1);
+	}
+	return (0);
+}
+
 int	check_unclosed(t_token *tok, int valid)
 {
 	if (valid == 1)
@@ -28,11 +55,8 @@ int	check_unclosed(t_token *tok, int valid)
 			ft_printf_err("%s", UNCLOSED_QUOTE);
 		return (1);
 	}
-	if(tok->content != NULL && tok->state == PARENTHESES)
-	{
-		ft_printf_err("syntax error near unexpected token ')'\n");
-		return (1);
-	}
+	if (tok->state == PARENTHESES)
+		return (parenthesis_check(tok));
 	return (0);
 }
 
@@ -66,11 +90,10 @@ t_state	define_state(char c, int state)
 	}
 	if (state == S_QUOTE_STATE && c == '\'')
 		return (NORMAL);
-	else if(state == S_QUOTE_STATE && c != '\'')
+	else if (state == S_QUOTE_STATE && c != '\'')
 		return (S_QUOTE_STATE);
 	else if (state == D_QUOTE_STATE && c == '"')
 		return (NORMAL);
-	else 
+	else
 		return (D_QUOTE_STATE);
 }
-
