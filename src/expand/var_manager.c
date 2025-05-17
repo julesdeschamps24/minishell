@@ -79,16 +79,6 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 
 int	expand_monitoring(t_tds *head, t_data *data)
 {
-	if (head->left_root != NULL)
-	{
-		if (expand_monitoring(head->left_root, data) == 1)
-			return (1);
-	}
-	if (head->right_root != NULL)
-	{
-		if (expand_monitoring(head->right_root, data) == 1)
-			return (1);
-	}
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
 		additional_tds_data(head);

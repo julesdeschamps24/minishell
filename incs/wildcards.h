@@ -27,5 +27,6 @@ int			cut_token(t_wildcards *token, char *str, int nb_token);
 void		free_wildcard(t_wildcards *token);
 bool		pattern_matching(char *str, char *file, t_wildcards *token);
 int			add_files(t_wildcards *token);
+int size_with_quotes(char *s);
 
 #endif

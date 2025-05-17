@@ -7,6 +7,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int	size_with_quotes(char *s)
+{
+	size_t	len;
+	size_t	j;
+
+	len = 0;
+	j = 0;
+	while (s[j])
+	{
+		if (s[j] == '\'' || s[j] == '"')
+			len += 2;
+		j++;
+		len++;
+	}
+	return (len);
+}
+
 bool	wildcard_in(char *str)
 {
 	int		i;
@@ -27,11 +44,9 @@ bool	wildcard_in(char *str)
 int	only_star(char *str)
 {
 	int		i;
-	int		size;
 	t_state	state;
 
 	i = 0;
-	size = 0;
 	state = NORMAL;
 	while (str[i])
 	{
@@ -56,7 +71,7 @@ int	token_counter(char *str)
 
 	i = 0;
 	size = only_star(str);
-	if(size != 0)
+	if (size != 0)
 		return (size);
 	while (str[i])
 	{

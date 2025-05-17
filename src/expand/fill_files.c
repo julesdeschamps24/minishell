@@ -11,7 +11,47 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-int	size_need_for_files(t_wildcards *token, char *str)
+static int	protect_quotes(char *str, int i, char quote_type)
+{
+	char	add_quote;
+
+	if (quote_type == '\"')
+		add_quote = '\'';
+	else
+		add_quote = '\"';
+	str[i] = add_quote;
+	str[i + 1] = quote_type;
+	str[i + 2] = add_quote;
+	return (2);
+}
+
+static char	*ft_strdup_for_quotes(const char *s)
+{
+	size_t	len;
+	size_t	i;
+	size_t	j;
+	char	*str;
+
+	len = size_with_quotes((char *)s);
+	str = (char *)malloc(sizeof(char) * (len + 1));
+	if (!str)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (i < len)
+	{
+		if (s[j] != '\'' && s[j] != '"')
+			str[i] = s[j];
+		else
+			i += protect_quotes(str, i, s[j]);
+		i++;
+		j++;
+	}
+	str[i] = '\0';
+	return (str);
+}
+
+static int	size_need_for_files(t_wildcards *token, char *str)
 {
 	int				size;
 	DIR				*dir;
@@ -33,7 +73,7 @@ int	size_need_for_files(t_wildcards *token, char *str)
 	return (size);
 }
 
-int	fill_files(t_wildcards *token, char *str)
+static int	fill_files(t_wildcards *token, char *str)
 {
 	int				i;
 	DIR				*dir;
@@ -49,7 +89,7 @@ int	fill_files(t_wildcards *token, char *str)
 		if (entry->d_name[0] != '.' && (pattern_matching(str, entry->d_name,
 					token) == true))
 		{
-			token->files[i] = ft_strdup(entry->d_name);
+			token->files[i] = ft_strdup_for_quotes(entry->d_name);
 			if (token->files[i] == NULL)
 				return (1);
 			i++;
