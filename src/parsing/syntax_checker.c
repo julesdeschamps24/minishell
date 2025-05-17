@@ -115,5 +115,7 @@ int	syntax_checker(t_token *tok, t_data *data)
 			valid = central_parsing(tok->content, data, 0);
 		tok = tok->next;
 	}
+	if(valid == 1)
+		data->exit_code = 2;
 	return (valid);
 }

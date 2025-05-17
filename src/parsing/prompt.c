@@ -9,6 +9,7 @@
 int	prompt_display(t_data *data)
 {
 	char	*prompt;
+	int exit_code;
 
 	while (1)
 	{
@@ -25,7 +26,6 @@ int	prompt_display(t_data *data)
 		}
 	}
 	clear_history();
-	int exit_code;
 	exit_code = data->exit_code;
 	free_data(data);
 	return (exit_code);
