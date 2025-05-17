@@ -4,22 +4,22 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// int exit_code(char *str, t_data *data, t_env_expand env)
-// {
-	// char *tmp;
-// 
-	// tmp = ft_itoa(data->exit_code);
-	// int i;
-// 
-	// i = 0;
-	// while(tmp[i])
-	// {
-		// str[env.i] = tmp[i];
-		// env.i++;
-		// i++;
-	// }
-	// return (i);
-// }
+int add_exit_code(char *str, int i, int code)
+{
+	char *tmp;
+
+	tmp = ft_itoa(code);
+	int j;
+
+	j = 0;
+	while(tmp[j])
+	{
+		str[i] = tmp[j];
+		i++;
+		j++;
+	}
+	return (i);
+}
 
 void	add_var_content(char **str, t_env_expand env, t_data *data,
 		t_state state)
@@ -29,15 +29,14 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 
 	i = name_size(env.var);
 	j = which_var(&env.var[1], data, i);
-	// env.i = exit_code((*str), data, env);
 	if (j < 0)
 	{
 		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"$ ",
 					env.var[1]) != 0) || (state == NORMAL
 					&& env.var[1] == '\0'))
 			(*str)[env.i] = '$';
-		// if(env.var[0] == '$' && env.var[1] == '?')
-
+		if(env.var[0] == '$' && env.var[1] == '?')
+			add_exit_code((*str), env.i, data->exit_code);
 		return ;
 	}
 	while (data->env[j][i])
@@ -72,6 +71,7 @@ char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j])
 							- 1), state));
 			j += (name_size(&old_str[j]));
+			printf("i  %d | j  %d\n", i, j);
 		}
 		else
 			no_dollar_condition(str, old_str, &i, &j);
