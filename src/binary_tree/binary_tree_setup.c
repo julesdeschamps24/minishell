@@ -24,6 +24,8 @@ static void	priority(t_token *args)
 			args->next->priority = 2;
 			args->next->subtype = args->subtype;
 		}
+		else if(args->state == PARENTHESES)
+			args->priority = 4;
 		else
 			args->priority = 3;
 	}

@@ -116,9 +116,15 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 {
 	if (priority_loop_for_operator(tds, start, end, 0) == 1)
 		return (1);
-	if (start->priority >= 2 && start->transformed == false)
+	if (start->priority >= 2 && start->priority < 4
+		&& start->transformed == false)
 	{
 		if (add_redirection(tds, start) == 1)
+			return (1);
+	}
+	if(start->priority == 4)
+	{
+		if(manage_parenthesis(tds, start) == 1)
 			return (1);
 	}
 	return (0);

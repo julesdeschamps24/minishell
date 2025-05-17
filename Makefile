@@ -30,6 +30,7 @@ BINARY_TREE = binary_tree_setup.c \
 	tree_init.c \
 	setup_utils.c \
 	ll_tds.c \
+	parenthesis.c \
 
 EXPAND = expander.c \
 	size_for_env.c \
