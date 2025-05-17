@@ -56,7 +56,9 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 	if (((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE)
 				|| env_name[0] == '\0')
 		return (1);
-	data->exit_code = 143;
+	//exit code unused 
+	//test exit code
+	// data->exit_code = 143;
 	while (data->env[i])
 	{
 		if (i == 0 && env_name[i] == '?')

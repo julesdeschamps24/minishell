@@ -4,21 +4,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int add_exit_code(char *str, int i, int code)
+void	add_exit_code(char *str, int i, int code)
 {
-	char *tmp;
-
-	tmp = ft_itoa(code);
-	int j;
-
-	j = 0;
-	while(tmp[j])
+	if (code < 10)
+		str[i] = (code % 10) + 48;
+	if (code > 9 && code < 100)
 	{
-		str[i] = tmp[j];
-		i++;
-		j++;
+		str[i] = ((code / 10) % 10) + 48;
+		str[i + 1] = (code % 10) + 48;
 	}
-	return (i);
+	if (code > 99)
+	{
+		str[i] = ((code / 100) % 10) + 48;
+		str[i + 1] = ((code / 10) % 10) + 48;
+		str[i + 2] = (code % 10) + 48;
+	}
 }
 
 void	add_var_content(char **str, t_env_expand env, t_data *data,
@@ -35,7 +35,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 					env.var[1]) != 0) || (state == NORMAL
 					&& env.var[1] == '\0'))
 			(*str)[env.i] = '$';
-		if(env.var[0] == '$' && env.var[1] == '?')
+		if (env.var[0] == '$' && env.var[1] == '?')
 			add_exit_code((*str), env.i, data->exit_code);
 		return ;
 	}
@@ -71,7 +71,6 @@ char	*fill_str(char *old_str, int size, t_data *data, t_state state)
 			i += (content_size(&old_str[j + 1], data, (name_size(&old_str[j])
 							- 1), state));
 			j += (name_size(&old_str[j]));
-			printf("i  %d | j  %d\n", i, j);
 		}
 		else
 			no_dollar_condition(str, old_str, &i, &j);
