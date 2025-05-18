@@ -41,7 +41,8 @@ void print_cat(t_cat cat)
 		printf("cat: is_outfile");
 	if(cat == IS_INFILE)
 		printf("cat: is_infile");
-
+	if(cat == IS_PARENTHESIS)
+		printf("cat: is_parenthesis");
 }
 
 void	print_array(char **array)

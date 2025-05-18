@@ -20,6 +20,12 @@
 
 extern int			status_signal;
 
+typedef struct s_heredoc_data
+{
+	char *input;
+	struct s_heredoc_data *next;
+}			t_heredoc_data;
+
 typedef struct s_env_expand
 {
 	char			*str;
@@ -44,6 +50,7 @@ typedef struct s_tds
 {
 	char			*cmd;
 	char			**arg;
+	t_heredoc_data  *hd_data;
 	int				fd_r;
 	bool			is_ambigous;
 	bool			already_print;
