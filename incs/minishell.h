@@ -217,6 +217,6 @@ void manage_parenthesis(t_tds *tds, t_data *data);
 
 bool is_no_cmd(t_tds *tds);
 
-int subshell(char *str, t_data *data);
+int	subshell(char *str, t_data *data, t_tds *tds);
 
 #endif
