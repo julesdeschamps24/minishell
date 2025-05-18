@@ -124,7 +124,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 	}
 	if(start->priority == 4)
 	{
-		if(manage_parenthesis(tds, start) == 1)
+		if(init_parenthesis(tds, start) == 1)
 			return (1);
 	}
 	return (0);

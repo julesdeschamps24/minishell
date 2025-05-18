@@ -58,7 +58,8 @@ EXEC = tds_exec.c \
 	manage_built_in.c \
 	ft_wait_pid.c \
 	here_doc.c \
-	check_path.c
+	check_path.c \
+	subshell.c 
 
 FREE = exit_free.c \
 	free_struct.c \

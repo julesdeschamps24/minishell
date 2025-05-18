@@ -36,8 +36,8 @@ typedef enum s_cat
 	IS_INFILE,
 	IS_OUTFILE,
 	IS_HEREDOC,
-	IS_APPEND,
 	IS_PARENTHESIS,
+	IS_APPEND
 }					t_cat;
 
 typedef struct s_tds
@@ -204,6 +204,7 @@ bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
 bool	cmd_in(t_token *start);
 int	redirection_counter(t_token *start);
+int	init_parenthesis(t_tds *tds, t_token *token);
 
 //ambigous manager
 int	ambigous_manager(t_tds *tds);
@@ -212,7 +213,10 @@ void	additional_tds_data(t_tds *tds);
 
 //wildcard
 
+void manage_parenthesis(t_tds *tds, t_data *data);
 
 bool is_no_cmd(t_tds *tds);
+
+int subshell(char *str, t_data *data);
 
 #endif

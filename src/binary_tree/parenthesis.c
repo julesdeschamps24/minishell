@@ -7,7 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
-int	manage_parenthesis(t_tds *tds, t_token *token)
+int	init_parenthesis(t_tds *tds, t_token *token)
 {
 	tds->cmd = ft_strdup(token->content);
 	if (!tds->cmd)
