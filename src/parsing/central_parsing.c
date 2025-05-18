@@ -97,10 +97,10 @@ int	central_parsing(char *prompt, t_data *tree, int i)
 	tok = NULL;
 	while (prompt[i])
 	{
-		while (ft_strrchr(" ", prompt[i]) && prompt[i] != '\0')
+		while (prompt[i] == ' ' && prompt[i] != '\0')
 			i++;
 		if (prompt[i] == '\0')
-			break ;
+			return (0);
 		data = token_data(prompt, &i);
 		str = ft_substr(prompt, data.start, data.len);
 		if (!str)
