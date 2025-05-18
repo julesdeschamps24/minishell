@@ -1,4 +1,6 @@
 #include "./minishell.h"
+#include "libft.h"
+#include <stdio.h>
 
 static int check_overflow(char *nptr, int sign)
 {
@@ -95,24 +97,17 @@ static void one_arg(t_tds *tds,  char *str)
 	else
 		printf("exit\n");
 }
-//Compte le nb arg
-static int count_arg(char **args)
-{
-	int i;
-	
-	i = 0;
-	while(args[i])
-	i++;
-	return(i);
-}
+
 //Exit en fonction de l'arg donné
 bool exit_cmd(t_tds *tds, t_data *data)
 {
 	int nb_args;
 	int error;
+	int code;
 
 	error = 0;
-	nb_args =  count_arg(tds->arg);
+	nb_args =  ft_strvlen(tds->arg);
+	// printf("%d\n", nb_args);
 	if (nb_args == 1)
 	{
 		tds->code_exit = 0;
@@ -124,6 +119,9 @@ bool exit_cmd(t_tds *tds, t_data *data)
 		too_many_args(data, tds->arg, &error);
 	if(error == -1)
 		return(false);
-	exit(data->exit_code);
+	code = data->exit_code;
+	free_tds(data->tds);
+	free_data(data);
+	exit(code);
 	return(true);
 }
