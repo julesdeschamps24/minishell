@@ -1,17 +1,19 @@
+#include "error.h"
 #include "minishell.h"
+#include <stdlib.h>
 
-int status_signal = 0;
+int	status_signal = 0;
 
 int	main(int ac, char **av, char **env)
 {
 	t_data	*data;
 
 	(void)av;
-	(void)ac;
+	if (ac != 1)
+		return (err_msg(ARG_NUMBER, NULL, 0));
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
-		return (0);
-	// signal_init(data);
+		return (ENOMEM);
 	if (init_env(data, env) == 1)
 		return (-1);
 	if (!init_data(data))
