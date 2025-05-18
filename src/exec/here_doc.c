@@ -53,7 +53,9 @@ static bool	is_expand(char *str)
 static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 {
 	char	*buf;
+	bool 	valid;
 
+	valid = true;
 	if (heredoc_name(tds) == 1)
 		return (1);
 	while (1)
@@ -68,11 +70,12 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 		}
 		if (tds->heredoc_expand == true && is_expand(buf) == true)
 		{
-			buf = expand_heredoc(buf, data);
-			if(buf == NULL)
-			return (1);
+			buf = expand_heredoc(buf, data, &valid);
+			if(valid == false)
+				return (1);
 		}
-		write(tds->fd_r, buf, ft_strlen(buf));
+		if(buf != NULL)
+			write(tds->fd_r, buf, ft_strlen(buf));
 		write(tds->fd_r, "\n", 1);
 		free(buf);
 	}

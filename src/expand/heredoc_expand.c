@@ -43,9 +43,28 @@ int	full_hd_size(char *str, t_data *data)
 	return (size);
 }
 
-void var_fill(char *new, char *old, t_data *data)
+void	var_fill(char *new, char *old, t_data *data)
 {
-	printf("%s\n", old);
+	int	i;
+	int	var_loc;
+	int	name;
+
+	i = 0;
+	if (old[1] == '?')
+	{
+		add_exit_code(new, i, data->exit_code);
+		return ;
+	}
+	name = name_size(&old[0]);
+	var_loc = which_var(&old[1], data, name);
+	if (var_loc == -1)
+		return ;
+	while (data->env[var_loc][name])
+	{
+		new[i] = data->env[var_loc][name];
+		i++;
+		name++;
+	}
 }
 
 void	fill_hd_var(char *new, char *old, t_data *data)
@@ -72,7 +91,7 @@ void	fill_hd_var(char *new, char *old, t_data *data)
 	}
 }
 
-char	*expand_heredoc(char *str, t_data *data)
+char	*expand_heredoc(char *str, t_data *data, bool *valid)
 {
 	int		size;
 	char	*new;
@@ -80,7 +99,10 @@ char	*expand_heredoc(char *str, t_data *data)
 	size = full_hd_size(str, data);
 	new = malloc(sizeof(char) * (size + 1));
 	if (!new)
+	{
+		(*valid) = false;
 		return (NULL);
+	}
 	fill_hd_var(new, str, data);
 	free(str);
 	return (new);

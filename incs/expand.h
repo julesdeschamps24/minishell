@@ -8,6 +8,8 @@ int	ambigous_redir_check(char *str, t_data *data, t_tds *tds);
 int redirection_dispatch(char *str, t_data *data, t_tds *tds);
 int	var_ambigous_checker(char *str, t_data *data, t_tds *tds);
 int	add_quotes(char ***str, int i, char quote_type, t_state state);
-char *expand_heredoc(char *str, t_data *data);
+void	add_exit_code(char *str, int i, int code);
+char *expand_heredoc(char *str, t_data *data, bool *valid);
+int exit_code_size(int code);
 
 #endif
