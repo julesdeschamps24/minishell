@@ -1,5 +1,6 @@
 #include "./minishell.h"
 #include "libft.h"
+#include <readline/history.h>
 #include <stdio.h>
 
 static int check_overflow(char *nptr, int sign)
@@ -80,7 +81,7 @@ static void too_many_args(t_data *data, char **args, int *error)
 	(*error) = -1;
 	return;
 }
-//Agit pour seulement exit
+
 static void one_arg(t_tds *tds,  char *str)
 {
 	int err;
@@ -119,9 +120,10 @@ bool exit_cmd(t_tds *tds, t_data *data)
 		too_many_args(data, tds->arg, &error);
 	if(error == -1)
 		return(false);
-	code = data->exit_code;
+	code = tds->code_exit;
 	free_tds(data->tds);
 	free_data(data);
+	clear_history();
 	exit(code);
 	return(true);
 }
