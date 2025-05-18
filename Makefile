@@ -34,6 +34,7 @@ BINARY_TREE = binary_tree_setup.c \
 
 EXPAND = expander.c \
 	size_for_env.c \
+	heredoc_expand.c \
 	var_manager.c \
 	expand_utils.c \
 	additional_expand_data.c \

@@ -14,7 +14,7 @@ static bool	check_heredoc_quotes(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if ((size_t)ft_strchr("\'\"", str[i]) != 0)
+		if ((size_t)ft_strchr("\'\"", str[i]) == 0)
 			return (true);
 		i++;
 	}
