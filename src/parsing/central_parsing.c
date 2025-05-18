@@ -7,7 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 
-static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
+static t_tok_data	manage_par(char *input, int **i, t_tok_data data)
 {
 	int	first;
 	int	last;
@@ -15,12 +15,12 @@ static t_tok_data	manage_par(char *prompt, int **i, t_tok_data data)
 	first = 0;
 	last = 0;
 	data.type = PAR;
-	while (prompt[**i])
+	while (input[**i])
 	{
 		data.len++;
-		if (prompt[**i] == '(')
+		if (input[**i] == '(')
 			first++;
-		if (prompt[**i] == ')')
+		if (input[**i] == ')')
 			last++;
 		(**i)++;
 		if (last == first)
@@ -62,47 +62,47 @@ static int	break_conditions(char c, t_type now_type, t_tok_data data)
 	return (0);
 }
 
-static t_tok_data	token_data(char *prompt, int *i)
+static t_tok_data	token_data(char *input, int *i)
 {
 	t_tok_data	data;
 	t_type		now_type;
 
-	init_token_data(&data, &i, prompt[*i]);
+	init_token_data(&data, &i, input[*i]);
 	if (data.state == PARENTHESES)
-		data = manage_par(prompt, &i, data);
-	while (prompt[*i] && data.type != PAR)
+		data = manage_par(input, &i, data);
+	while (input[*i] && data.type != PAR)
 	{
-		now_type = define_type(prompt[*i]);
+		now_type = define_type(input[*i]);
 		if ((now_type == S_QUOTE && data.state == S_QUOTE_STATE)
 			|| (now_type == D_QUOTE && data.state == D_QUOTE_STATE))
 			data.close = true;
 		if (data.state == NORMAL && (now_type == S_QUOTE
 				|| now_type == D_QUOTE))
 			data.close = false;
-		if (break_conditions(prompt[*i], now_type, data) == 1)
+		if (break_conditions(input[*i], now_type, data) == 1)
 			break ;
-		data.state = define_state(prompt[*i], data.state);
+		data.state = define_state(input[*i], data.state);
 		data.len++;
 		(*i)++;
 	}
 	return (data);
 }
 
-int	central_parsing(char *prompt, t_data *tree, int i)
+int	central_parsing(char *input, t_data *tree, int i)
 {
 	char		*str;
 	t_token		*tok;
 	t_tok_data	data;
 
 	tok = NULL;
-	while (prompt[i])
+	while (input[i])
 	{
-		while (prompt[i] == ' ' && prompt[i] != '\0')
+		while (ft_isspace(input[i]) == true && input[i] != '\0')
 			i++;
-		if (prompt[i] == '\0')
+		if (input[i] == '\0')
 			return (0);
-		data = token_data(prompt, &i);
-		str = ft_substr(prompt, data.start, data.len);
+		data = token_data(input, &i);
+		str = ft_substr(input, data.start, data.len);
 		if (!str)
 			return (err_msg(MEM_ALLOC_MSG, NULL, 0));
 		if (append_token(str, &tok, data) == 1)
