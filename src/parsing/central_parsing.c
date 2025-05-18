@@ -100,7 +100,7 @@ int	central_parsing(char *input, t_data *tree, int i)
 		while (ft_isspace(input[i]) == true && input[i] != '\0')
 			i++;
 		if (input[i] == '\0')
-			return (0);
+			break;
 		data = token_data(input, &i);
 		str = ft_substr(input, data.start, data.len);
 		if (!str)
