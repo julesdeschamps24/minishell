@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 01:12:20 by judescha          #+#    #+#             */
-/*   Updated: 2025/02/05 01:12:40 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/18 05:27:20 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,14 @@ void	free_s_array(char **array)
 {
 	int	i;
 
-	i = -1;
-	while (array[++i])
-		free(array[i]);
-	free(array);
+	i = 0;
+	if(array)
+	{
+		while (array[i])
+		{
+			free(array[i]);
+			i++;
+		}
+		free(array);
+	}
 }
