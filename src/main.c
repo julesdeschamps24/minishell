@@ -8,7 +8,7 @@ int	main(int ac, char **av, char **env)
 
 	(void)av;
 	(void)ac;
-	data = malloc(sizeof(t_data));
+	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
 		return (0);
 	// signal_init(data);
