@@ -1,6 +1,6 @@
+#include "expand.h"
 #include "libft.h"
 #include "minishell.h"
-#include "expand.h"
 #include <readline/readline.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -53,8 +53,10 @@ static bool	is_expand(char *str)
 static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 {
 	char	*buf;
-	bool 	valid;
+	int		size;
+	bool	valid;
 
+	size = 0;
 	valid = true;
 	if (heredoc_name(tds) == 1)
 		return (1);
@@ -70,11 +72,12 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 		}
 		if (tds->heredoc_expand == true && is_expand(buf) == true)
 		{
-			buf = expand_heredoc(buf, data, &valid);
-			if(valid == false)
+			buf = expand_heredoc(buf, data, &valid, &size);
+			if (valid == false)
 				return (1);
+			write(tds->fd_r, buf, size);
 		}
-		if(buf != NULL)
+		else
 			write(tds->fd_r, buf, ft_strlen(buf));
 		write(tds->fd_r, "\n", 1);
 		free(buf);

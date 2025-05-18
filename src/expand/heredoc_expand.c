@@ -14,7 +14,7 @@ int	hd_expand_size(char *str, t_data *data)
 
 	i = 0;
 	if (str[1] == '?')
-		exit_code_size(data->exit_code);
+		return (exit_code_size(data->exit_code));
 	name = name_size(&str[i]);
 	var_loc = which_var(&str[i + 1], data, name);
 	if (var_loc == -1)
@@ -91,12 +91,13 @@ void	fill_hd_var(char *new, char *old, t_data *data)
 	}
 }
 
-char	*expand_heredoc(char *str, t_data *data, bool *valid)
+char	*expand_heredoc(char *str, t_data *data, bool *valid, int *n)
 {
 	int		size;
 	char	*new;
 
 	size = full_hd_size(str, data);
+	(*n) = size;
 	new = malloc(sizeof(char) * (size + 1));
 	if (!new)
 	{
