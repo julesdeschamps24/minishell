@@ -1,38 +1,10 @@
 #include "minishell.h"
-
-static int	fill_heredoc_fd(t_tds *tds)
-{
-	int	i;
-
-	i = 0;
-	while (1 && i++)
-	{
-		tds->infile = ft_itoa(getpid() + i);
-		if (!tds->infile)
-			return (1);
-		tds->fd_r = open(tds->infile, O_WRONLY | O_CREAT | O_EXCL, 0644);
-		if (tds->fd_r != -1 && tds->fd_r != EEXIST)
-		{
-			if (!tds->left_root)
-			{
-				unlink(tds->infile);
-				free(tds->infile);
-				return (0);
-			}
-			tds->left_root->is_here_doc = true;
-			tds->left_root->fd_r = tds->fd_r;
-			tds->left_root->infile = tds->infile;
-			break ;
-		}
-		free(tds->infile);
-	}
-	return (0);
-}
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 static bool	change_fd(t_tds *tds, t_data *data)
 {
-	// if (tds->is_here_doc == true)
-		// fill_heredoc_fd(tds);
 	if (tds->infile)
 	{
 		tds->infile = ft_strjoin(data->pwd, tds->infile);

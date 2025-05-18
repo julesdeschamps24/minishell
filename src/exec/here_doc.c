@@ -1,5 +1,6 @@
 #include "libft.h"
 #include "minishell.h"
+#include <readline/readline.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -9,55 +10,67 @@
 //
 // }
 
-static t_heredoc_data	*heredoc_data(char *stop)
+static int heredoc_name(t_tds *tds)
 {
-	t_heredoc_data	*hd;
-	t_heredoc_data	*head;
-	char			buf[128];
-	int				n;
+	int	i;
 
-	hd = calloc(sizeof(t_heredoc_data), 1);
-	if (!hd)
-		return (NULL);
-	head = hd;
-	write(STDOUT_FILENO, "> ", 2);
-	n = read(STDIN_FILENO, buf, 127);
-	buf[n] = '\0';
-	hd->input = malloc(sizeof(char) * n);
-	if (!hd->input)
-		return (NULL);
-	ft_strlcpy(hd->input, buf, n);
-	while (n > 0 && buf[0] != '\0' && ft_strncmp(buf, stop, ft_strlen(stop)) != 0)
+	i = 0;
+	while (1)
 	{
-		hd->next = calloc(sizeof(t_heredoc_data), 1);
-		if (!hd)
-			return (NULL);
-		hd = hd->next;
-		hd->input = malloc(sizeof(char) * n);
-		// hd_expnad
-		if (!hd->input)
-			return (NULL);
-		ft_strlcpy(hd->input, buf, n);
-		write(STDOUT_FILENO, "> ", 2);
-		n = read(STDIN_FILENO, buf, 127);
-		buf[n] = '\0';
-		if (buf[0] == '\0')
+		tds->infile = ft_itoa(getpid() + i);
+		if (!tds->infile)
+			return (1);
+		tds->fd_r = open(tds->infile, O_WRONLY | O_CREAT | O_EXCL, 0644);
+		if (tds->fd_r != -1 && tds->fd_r != EEXIST)
+		{
+			if(tds->left_root != NULL)
+			{
+				tds->left_root->is_here_doc = true;
+				tds->left_root->fd_r = tds->fd_r;
+				tds->left_root->infile = tds->infile;
+			}
 			break ;
-		if (ft_strncmp(buf, stop, ft_strlen(stop)) == 0)
-			break ;
+		}
+		i++;
+		free(tds->infile);
 	}
-	write(STDOUT_FILENO, "\n", 2);
-	return (head);
+	return (0);
+}
+
+static int heredoc_data(char *stop, t_tds *tds)
+{
+	char			*buf;
+
+	if(heredoc_name(tds) == 1)
+		return (1);
+	while(1)
+	{
+		buf = readline("> ");
+		if(!buf)
+			break;
+		if(ft_strncmp(buf, stop, ft_strlen(stop) + 1) == 0)
+		{
+			free(buf);
+			break;
+		}
+		write(tds->fd_r, buf, ft_strlen(buf));
+		write(tds->fd_r, "\n", 1);
+		free(buf);
+	}
+	return (0);
 }
 
 void	manage_here_doc(t_tds *tds, t_data *data)
 {
-	char	*str;
-
-	tds->hd_data = heredoc_data(tds->cmd);
-	if(tds->left_root == NULL)
+	if(heredoc_data(tds->cmd, tds) == 1)
 		return;
-	tds->left_root->is_here_doc = true;
+	if (!tds->left_root)
+	{
+		unlink(tds->infile);
+		free(tds->infile);
+		return;
+	}
+	close(tds->fd_r);
 	tds_exec(tds->left_root, data);
 }
 

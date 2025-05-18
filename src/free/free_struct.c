@@ -5,20 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void free_hd_data(t_heredoc_data *hd)
-{
-	t_heredoc_data *it;
-
-	while(hd != NULL)
-	{
-		it = hd;
-		hd = hd->next;
-		if(it->input != NULL)
-			free(it->input);
-		free(it);
-	}
-}
-
 void	free_tds(t_tds *head)
 {
 	if (head->right_root != NULL)
@@ -29,8 +15,6 @@ void	free_tds(t_tds *head)
 		free(head->cmd);
 	if (head->arg != NULL)
 		free_s_array(head->arg);
-	if(head->hd_data != NULL)
-		free_hd_data(head->hd_data);
 	free(head);
 }
 
