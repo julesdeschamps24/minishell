@@ -10,7 +10,7 @@ void manage_parenthesis(t_tds *tds, t_data *data)
 	tmp = ft_strdup(tds->cmd);
 	if(!tmp)
 		return;
-	subshell(tmp, data);
+	subshell(tmp, data, tds);
 	free(tmp);
 }
 

@@ -36,7 +36,7 @@ static int	child_process(char *str, t_data *data)
 	exit(exit_code);
 }
 
-int	subshell(char *str, t_data *data)
+int	subshell(char *str, t_data *data, t_tds *tds)
 {
 	pid_t	pid;
 	int		status;
@@ -53,6 +53,7 @@ int	subshell(char *str, t_data *data)
 	}
 	waitpid(-1, &status, 0);
 	status = status >> 8;
-	data->exit_code = status;
+	// data->exit_code = status;
+	tds->code_exit = status;
 	return (0);
 }
