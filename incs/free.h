@@ -8,5 +8,6 @@ void	free_tds(t_tds *head);
 void	exec_free(t_data *data);
 void	free_token(t_token *tok);
 int		error_msg(char *msg, void *ptr, int floor);
+void	free_alone_tds(t_tds *tds);
 
 #endif

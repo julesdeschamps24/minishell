@@ -1,9 +1,18 @@
+#include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include "libft.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+void	free_alone_tds(t_tds *tds)
+{
+	if (tds->cmd != NULL)
+		free(tds->cmd);
+	if (tds->arg != NULL)
+		free_s_array(tds->arg);
+	free(tds);
+}
 
 void	free_tds(t_tds *head)
 {
@@ -39,7 +48,7 @@ void	free_wildcard(t_wildcards *token)
 {
 	int	i;
 	int	j;
-	int limit;
+	int	limit;
 
 	i = 0;
 	limit = token->nb_token;

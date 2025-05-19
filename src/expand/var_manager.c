@@ -1,5 +1,6 @@
 #include "error.h"
 #include "expand.h"
+#include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
@@ -48,12 +49,29 @@ int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 	return (1);
 }
 
-int	expand_dispatch_conditions(t_tds *head, t_data *data)
+int	check_is_empty(char **arg, int j, int tmp)
 {
-	int	i;
+	char	*del;
+
+	if (arg[j][0] == '\0')
+	{
+		del = arg[j];
+		while (arg[j + 1])
+		{
+			arg[j] = arg[j + 1];
+			j++;
+		}
+		arg[j] = NULL;
+		free(del);
+		return (tmp - 1);
+	}
+	return (tmp);
+}
+
+int	expand_dispatch_conditions(t_tds *head, t_data *data, int i)
+{
 	int	tmp;
 
-	i = 0;
 	if (head->cat != IS_CMD)
 	{
 		if (expand_dispatch(&head->cmd, data, head->cat, head) == -1)
@@ -64,6 +82,7 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data)
 		while (head->arg[i])
 		{
 			tmp = expand_dispatch(&head->arg[i], data, head->cat, head);
+			tmp = check_is_empty(head->arg, i, tmp);
 			if (tmp == -1)
 				return (1);
 			while (i < (i + tmp))
@@ -82,7 +101,7 @@ int	expand_monitoring(t_tds *head, t_data *data)
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
 		additional_tds_data(head);
-		if (expand_dispatch_conditions(head, data) == 1)
+		if (expand_dispatch_conditions(head, data, 0) == 1)
 			return (1);
 	}
 	return (0);

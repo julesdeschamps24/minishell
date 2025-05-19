@@ -7,7 +7,7 @@
 int	strlen_for_var(char *str, t_state state)
 {
 	int	i;
-	int size;
+	int	size;
 	int	max;
 
 	i = 0;
@@ -25,11 +25,11 @@ int	strlen_for_var(char *str, t_state state)
 	return (size);
 }
 
-int exit_code_size(int code)
+int	exit_code_size(int code)
 {
-	if(code < 10)
+	if (code < 10)
 		return (1);
-	if(code > 9 && code < 100)
+	if (code > 9 && code < 100)
 		return (2);
 	return (3);
 }
@@ -39,7 +39,7 @@ int	name_size(char *str)
 	int	size;
 
 	size = 1;
-	if(str[0] == '$' && str[1] == '?')
+	if (str[0] == '$' && str[1] == '?')
 		return (2);
 	while ((size_t)ft_strchr("$ \'\"", str[size]) == 0)
 		size++;
@@ -56,13 +56,13 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 	if (((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE)
 				|| env_name[0] == '\0')
 		return (1);
-	//exit code unused 
-	//test exit code
 	// data->exit_code = 143;
+	if (i == 0 && env_name[0] == '?')
+		size = exit_code_size(data->exit_code);
+	if (size != 0)
+		return (size);
 	while (data->env[i])
 	{
-		if (i == 0 && env_name[i] == '?')
-			size = exit_code_size(data->exit_code);
 		if (ft_strncmp(env_name, data->env[i], name_size) == 0
 			&& data->env[i][name_size] == '=')
 		{
