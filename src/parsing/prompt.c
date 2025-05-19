@@ -8,22 +8,19 @@
 
 int	prompt_display(t_data *data)
 {
-	char	*prompt;
-	int exit_code;
+	char	*input;
+	int		exit_code;
 
 	while (1)
 	{
-		prompt = readline("[minishell] > ");
-		if (!prompt || prompt == NULL)
+		input = readline("[minishell] > ");
+		if (!input || input == NULL)
 		{
-			if (prompt == NULL)
+			if (input == NULL)
 				printf("exit\n");
 			break ;
 		}
-		if (*prompt)
-		{
-			handle_command(prompt, data);
-		}
+		handle_command(input, data);
 	}
 	clear_history();
 	exit_code = data->exit_code;
