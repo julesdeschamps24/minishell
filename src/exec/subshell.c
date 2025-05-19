@@ -1,4 +1,5 @@
 #include "libft.h"
+#include "free.h"
 #include "minishell.h"
 #include <stdio.h>
 #include <sys/wait.h>

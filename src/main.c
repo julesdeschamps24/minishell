@@ -1,8 +1,9 @@
 #include "error.h"
+#include "free.h"
 #include "minishell.h"
 #include <stdlib.h>
 
-int	status_signal = 0;
+int	g_status_signal = 0;
 
 int	main(int ac, char **av, char **env)
 {
@@ -11,7 +12,7 @@ int	main(int ac, char **av, char **env)
 
 	(void)av;
 	if (ac != 1)
-		return (err_msg(ARG_NUMBER, NULL, 0));
+		return (error_msg(ARG_NUMBER, NULL, 0));
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
 		return (ENOMEM);

@@ -1,4 +1,6 @@
 #include "built_in.h"
+#include "free.h"
+#include <stdlib.h>
 #include "libft.h"
 #include "minishell.h"
 #include <readline/history.h>

@@ -1,49 +1,46 @@
+#include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
-#include "wildcards.h"
 #include "wildcards.h"
 #include <stdlib.h>
 #include <unistd.h>
 
 void	free_data(t_data *data)
 {
-	if(data->built_in_name != NULL)
+	if (data->built_in_name != NULL)
 		free_s_array(data->built_in_name);
 	if (data->env != NULL)
 		free_s_array(data->env);
 	free(data);
 }
 
-int	err_msg(char *msg, void *ptr, int floor)
+int	error_msg(char *msg, void *ptr, int floor)
 {
 	if (msg != NULL)
 		write(2, msg, ft_strlen(msg));
 	if (floor == 1)
 		free_data((t_data *)ptr);
-	if(floor == 2)
+	if (floor == 2)
 		free((char *)ptr);
-	if(floor == 3)
+	if (floor == 3)
 		free_token((t_token *)ptr);
-	if(floor == 4)
+	if (floor == 4)
 		free_tds((t_tds *)ptr);
-	if(floor == 5)
+	if (floor == 5)
 		free_wildcard((t_wildcards *)ptr);
 	return (1);
 }
 
-
-void exec_free(t_data *data)
+void	exec_free(t_data *data)
 {
-	if(data->path)
+	if (data->path)
 		free(data->path);
 	free(data->env);
-	if(data->built_in_name)
+	if (data->built_in_name)
 		free(data->built_in_name);
-	if(data->old_pwd)
+	if (data->old_pwd)
 		free(data->old_pwd);
-	if(data->pwd)
+	if (data->pwd)
 		free(data->pwd);
-	// if(data->tds)
-		// free_tds(data->tds);	
 }

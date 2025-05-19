@@ -1,0 +1,12 @@
+#ifndef FREE_H
+# define FREE_H
+
+# include "minishell.h"
+
+void	free_data(t_data *data);
+void	free_tds(t_tds *head);
+void	exec_free(t_data *data);
+void	free_token(t_token *tok);
+int		error_msg(char *msg, void *ptr, int floor);
+
+#endif

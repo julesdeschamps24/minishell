@@ -98,9 +98,6 @@ int					prompt_display(t_data *data);
 
 int					parsing(char *prompt, t_data *data);
 
-// free
-void				exit_msg(char *msg, void *ptr, int floor, int under_floor);
-void				free_token(t_token *tok);
 
 // utils
 t_token				*last_token(t_token *tok);
@@ -109,9 +106,7 @@ t_token				*first_token(t_token *tok);
 t_state				define_state(char c, int state);
 t_type				define_type(char c);
 int					check_unclosed(t_token *tok, int valid);
-int					error_msg(t_token *tok, t_data *data);
 int					check_first_tok(t_token *tok, int valid);
-int					err_msg(char *msg, void *ptr, int floor);
 int					assign_sub(t_token *tok, int valid);
 int					tree_setup(t_token *args, t_data *data);
 int					init_tds(t_data *data, t_token *tok);
@@ -153,10 +148,6 @@ bool insert_str(t_data *data, char *str);
 int do_replace(t_data *data, char *str, int j, int i, int count_p);
 bool replace_str(t_data *data, char *str);
 
-// free
-void				free_data(t_data *data);
-void				free_tds(t_tds *head);
-
 // ll_tds
 t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
@@ -167,7 +158,6 @@ void				ft_wait_pid(t_tds *tds, t_data *data);
 
 void				signal_init(void);
 void				free_array(char **array);
-void				exec_free(t_data *data);
 
 // expand_var
 int					name_size(char *str);

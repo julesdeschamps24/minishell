@@ -1,4 +1,5 @@
 #include "error.h"
+#include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
@@ -104,15 +105,15 @@ int	central_parsing(char *input, t_data *tree, int i)
 		data = token_data(input, &i);
 		str = ft_substr(input, data.start, data.len);
 		if (!str)
-			return (err_msg(MEM_ALLOC_MSG, NULL, 0));
+			return (error_msg(MEM_ALLOC_MSG, NULL, 0));
 		if (append_token(str, &tok, data) == 1)
-			return (err_msg(MEM_ALLOC_MSG, str, 2));
+			return (error_msg(MEM_ALLOC_MSG, str, 2));
 		tok = last_token(tok);
 	}
 	if (syntax_checker(tok, tree) == 1)
-		return (err_msg(NULL, tok->head, 3));
+		return (error_msg(NULL, tok->head, 3));
 	if (tree_setup(tok->head, tree) == 1)
-		return (err_msg(NULL, tree, 1));
+		return (error_msg(NULL, tree, 1));
 	free_token(tok->head);
 	return (0);
 }

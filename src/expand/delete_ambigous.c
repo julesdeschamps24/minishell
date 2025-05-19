@@ -1,4 +1,5 @@
 #include "minishell.h"
+#include "free.h"
 #include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>

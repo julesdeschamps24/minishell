@@ -1,4 +1,5 @@
 #include "error.h"
+#include "free.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include <stdio.h>
@@ -63,7 +64,7 @@ int	append_token(char *content, t_token **tok, t_tok_data data)
 		it = last_token(*tok);
 		new = new_token(content, data, (*tok)->head);
 		if (!new)
-			return (err_msg(NULL, it->head, 3));
+			return (error_msg(NULL, it->head, 3));
 		it->next = new;
 		new->prev = it;
 	}
