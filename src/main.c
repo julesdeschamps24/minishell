@@ -7,6 +7,7 @@ int	status_signal = 0;
 int	main(int ac, char **av, char **env)
 {
 	t_data	*data;
+	int code;
 
 	(void)av;
 	if (ac != 1)
@@ -19,6 +20,6 @@ int	main(int ac, char **av, char **env)
 	if (!init_data(data))
 		return (-1);
 	signal_init();
-	prompt_display(data);
-	return (0);
+	code = prompt_display(data);
+	return (code);
 }
