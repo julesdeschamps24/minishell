@@ -1,82 +1,19 @@
-#include "./minishell.h"
+#include "minishell.h"
+#include "built_in.h"
 #include "libft.h"
 #include <readline/history.h>
 #include <stdio.h>
-
-static int	check_overflow(char *nptr, int sign)
-{
-	size_t	len;
-
-	len = ft_strlen(nptr);
-	if (ft_isdigit(nptr[0]) == 0)
-		return (1);
-	if (len < 19)
-		return (0);
-	if (len > 19)
-		return (1);
-	if (sign == 0 || sign == 1)
-	{
-		if (ft_strncmp(nptr, "9223372036854775807", 19) > 0)
-			return (1);
-	}
-	else if (sign == -1)
-	{
-		if (ft_strncmp(nptr, "9223372036854775808", 19) > 0)
-			return (1);
-	}
-	return (0);
-}
-
-static int	convert_nb(char *nptr, int *i, long long *nb)
-{
-	while (nptr[*i] >= '0' && nptr[*i] <= '9')
-	{
-		*nb = (*nb * 10) + (nptr[*i] - '0');
-		(*i)++;
-	}
-	return (*i);
-}
-
-static int	check_value(char *nptr, int *error)
-{
-	int			i;
-	long long	nb;
-	int			sign;
-
-	sign = 0;
-	nb = 0;
-	i = 0;
-	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == 32)
-		i++;
-	if (nptr[i] == '+' || nptr[i] == '-')
-	{
-		if (nptr[i] == '-')
-			sign = -1;
-		if (nptr[i] == '+')
-			sign = 1;
-		i++;
-	}
-	(*error) = check_overflow(&nptr[i], sign);
-	i = convert_nb(nptr, &i, &nb);
-	while ((9 <= nptr[i] && nptr[i] <= 13) || nptr[i] == 32)
-		i++;
-	if (sign == -1)
-		nb *= -1;
-	if (i == 0)
-		return (-257);
-	return (int)(nb % 256);
-}
 
 static void	too_many_args(t_data *data, char **args, int *error)
 {
 	int	err;
 
 	err = 0;
-	if (check_value(args[1], &err) == -257 || err != 0)
+	if (check_value(args[1], &err, 0) == -257 || err != 0)
 	{
-		printf("exit: %s : numeric argument required\n", args[0]);
+		printf("exit: %s : numeric argument required\n", args[1]);
 		data->exit_code = 2;
-		exit(data->exit_code);
+		return;
 	}
 	data->exit_code = 1;
 	printf("exit: too many arguments\n");
@@ -89,7 +26,7 @@ static void	one_arg(t_tds *tds, char *str)
 	int	err;
 
 	err = 0;
-	tds->code_exit = check_value(str, &err);
+	tds->code_exit = check_value(str, &err, 0);
 	if (tds->code_exit < 0 && tds->code_exit > -256)
 		tds->code_exit = 256 + tds->code_exit;
 	if (err != 0 || tds->code_exit < 0 || tds->code_exit > 255)
@@ -125,5 +62,4 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	free_data(data);
 	clear_history();
 	exit(code);
-	return (true);
 }
