@@ -84,8 +84,7 @@ typedef void		(*manager_func)(t_tds *, t_data *);
 typedef void		(*manager_built_in)(t_tds *, t_data *);
 
 // Init
-int					init_env(t_data *data, char **env);
-bool				init_data(t_data *data);
+int	init_data(t_data *data, char **env);
 int handle_command(char *prompt, t_data *data);
 
 // central_parsing

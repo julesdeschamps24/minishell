@@ -16,8 +16,7 @@ SIGNAL_DIR = signal/
 OBJ_DIR = obj/
 LIBFT = $(LIBFT_DIR)libft.a
 
-PARSING = init_env.c \
-	init_data.c \
+PARSING = init_data.c \
 	ll_token.c \
 	syntax_checker.c \
 	parsing_utils.c \

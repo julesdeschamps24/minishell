@@ -12,9 +12,7 @@ static t_data	*init_subshell_data(char **env)
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
 		return (0);
-	if (init_env(data, env) == 1)
-		return (NULL);
-	if (!init_data(data))
+	if (init_data(data, env) == 1)
 		return (NULL);
 	signal_init();
 	return (data);
