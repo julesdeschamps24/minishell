@@ -41,7 +41,7 @@ int	name_size(char *str)
 	size = 1;
 	if (str[0] == '$' && str[1] == '?')
 		return (2);
-	while ((size_t)ft_strchr("$ \'\"", str[size]) == 0)
+	while ((size_t)ft_strchr("$ \'\"\\", str[size]) == 0)
 		size++;
 	return (size);
 }
