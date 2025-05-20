@@ -113,7 +113,7 @@ int	syntax_checker(t_token *tok, t_data *data)
 			valid = check_last_tok(tok, valid);
 		tok = tok->next;
 	}
-	if(valid == 1)
+	if (valid == 1)
 		data->exit_code = 2;
 	return (valid);
 }

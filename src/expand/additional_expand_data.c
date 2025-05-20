@@ -14,11 +14,13 @@ static bool	check_heredoc_quotes(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if ((size_t)ft_strchr("\'\"", str[i]) == 0)
-			return (true);
+		if ((size_t)ft_strchr("\'\"", str[i]) != 0)
+		{
+			return (false);
+		}
 		i++;
 	}
-	return (false);
+	return (true);
 }
 
 static bool	check_exit_code(char *str)
