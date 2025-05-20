@@ -47,8 +47,8 @@ void unset_cmd(t_tds *tds, t_data *data)
         {
             if(ft_strncmp("PATH", tds->arg[i], 5) == 0)
             {
-                data->env = NULL;
                 data->is_env = false;
+                data->is_unset = true;
                 break;
             }
             nb = is_args(tds->arg[i],data);

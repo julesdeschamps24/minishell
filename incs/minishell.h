@@ -74,6 +74,7 @@ typedef struct s_data
 	int exit_code;
 	char *old_pwd;
 	char *pwd;
+	bool is_unset;
 	bool is_op;
 	bool is_error_exec;
 	bool is_env;

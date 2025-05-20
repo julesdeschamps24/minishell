@@ -33,6 +33,7 @@ static bool	is_env(t_data *data, char **env)
 		return (true);
 	}
 	data->is_env = false;
+	data->is_unset = false;
 	return (false);
 }
 

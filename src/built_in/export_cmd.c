@@ -105,7 +105,7 @@ bool export_cmd(t_tds *tds, t_data *data)
     i = 1;
     while(tds->arg[i])
     {
-        if(data->is_env == false && ft_strncmp(data->path, tds->arg[i], ft_strlen(tds->arg[i])) == 0)
+        if(data->is_env == false && ft_strncmp(data->path, tds->arg[i], ft_strlen(data->path)) == 0)
         {
             data->env = data->safe_env;
             data->is_env = true;
