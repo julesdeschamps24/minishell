@@ -10,7 +10,12 @@ void	free_data(t_data *data)
 {
 	if (data->built_in_name != NULL)
 		free_s_array(data->built_in_name);
-	if (data->is_unset == true )
+	if (data->is_unset == true)
+	{
+		free_s_array(data->env);
+		data->env = NULL;
+	}
+	if (data->env != NULL)
 		free_s_array(data->env);
 	free(data);
 }
