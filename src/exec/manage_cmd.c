@@ -57,7 +57,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	{
 		if (!change_fd(tds, data))
 		{
-			data->exit_code = 1;
+			tds->code_exit = 1;
 			return ;
 		}
 		manage_built_in(tds, data);
@@ -76,7 +76,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 		{
 			if (!change_fd(tds, data))
 			{
-				data->exit_code = 1;
+				tds->code_exit = 1;
 				return ;
 			}
 			if (is_built_in(tds, data) == true)

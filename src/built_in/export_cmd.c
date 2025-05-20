@@ -79,7 +79,6 @@ bool do_export(char *str, t_data *data)
     if(!check_str(str, &nb_equal))
     {
         ft_printf_err("export: \'%s\': not a valid identifier\n", str);
-        data->exit_code = 1;
         return(true);
     }
     
@@ -96,7 +95,6 @@ bool do_export(char *str, t_data *data)
                 return(false);
         }
     }
-    data->exit_code = 0;
     return(true);
 }
 
@@ -115,8 +113,12 @@ bool export_cmd(t_tds *tds, t_data *data)
             continue;
         }
         if(do_export(tds->arg[i], data) == false)
+        {
+            tds->code_exit = 1;
             return(false);
+        }
         i++;
     }
+    tds->code_exit = 0;
     return(true);
 }
