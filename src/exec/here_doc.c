@@ -50,14 +50,30 @@ static bool	is_expand(char *str)
 	return (false);
 }
 
-static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
+static int	write_heredoc(char *buf, t_tds *tds, t_data *data)
 {
-	char	*buf;
 	int		size;
 	bool	valid;
 
 	size = 0;
 	valid = true;
+	if (tds->heredoc_expand == true && is_expand(buf) == true)
+	{
+		buf = expand_heredoc(buf, data, &valid, &size);
+		if (valid == false)
+			return (1);
+		write(tds->fd_r, buf, size);
+	}
+	else
+		write(tds->fd_r, buf, ft_strlen(buf));
+	write(tds->fd_r, "\n", 1);
+	return (0);
+}
+
+static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
+{
+	char	*buf;
+
 	if (heredoc_name(tds) == 1)
 		return (1);
 	while (1)
@@ -70,16 +86,8 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 			free(buf);
 			break ;
 		}
-		if (tds->heredoc_expand == true && is_expand(buf) == true)
-		{
-			buf = expand_heredoc(buf, data, &valid, &size);
-			if (valid == false)
-				return (1);
-			write(tds->fd_r, buf, size);
-		}
-		else
-			write(tds->fd_r, buf, ft_strlen(buf));
-		write(tds->fd_r, "\n", 1);
+		if (write_heredoc(buf, tds, data) == 1)
+			return (1);
 		free(buf);
 	}
 	return (0);
@@ -100,41 +108,3 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 	close(tds->fd_r);
 	tds_exec(tds->left_root, data);
 }
-
-// void	manage_here_doc(t_tds *tds, t_data *data)
-// {
-// int		i;
-// char	*str;
-//
-// i = 1;
-// while (1)
-// {
-// tds->infile = ft_itoa(getpid() + i);
-// tds->fd_r = open(tds->infile, O_WRONLY | O_CREAT | O_EXCL, 0644);
-// if (tds->fd_r != -1 && tds->fd_r != EEXIST)
-// {
-// while (1)
-// {
-// str = readline("> ");
-// if (ft_strncmp(str, tds->cmd, ft_strlen(str) + 1) == 0)
-// break ;
-// str = heredoc_expand()
-// write(tds->fd_r, str, ft_strlen(str));
-// write(tds->fd_r, "\n", 1);
-// }
-// if (!tds->left_root)
-// {
-// unlink(tds->infile);
-// free(tds->infile);
-// return ;
-// }
-// tds->left_root->is_here_doc = true;
-// tds->left_root->fd_r = tds->fd_r;
-// tds->left_root->infile = tds->infile;
-// break ;
-// }
-// free(tds->infile);
-// i++;
-// }
-// tds_exec(tds->left_root, data);
-// }
