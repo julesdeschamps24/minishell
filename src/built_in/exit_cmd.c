@@ -56,7 +56,7 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 		one_arg(tds, tds->arg[1]);
 	else if (nb_args > 2)
 	{
-		too_many_args(data, tds->arg, &error, tds);
+		too_many_args(tds->arg, &error, tds);
 		if(tds->code_exit == 1 && error != -1)
 			return(true);
 	}

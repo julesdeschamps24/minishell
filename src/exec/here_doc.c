@@ -67,6 +67,7 @@ static int	write_heredoc(char *buf, t_tds *tds, t_data *data)
 	else
 		write(tds->fd_r, buf, ft_strlen(buf));
 	write(tds->fd_r, "\n", 1);
+	free(buf);
 	return (0);
 }
 
@@ -88,7 +89,6 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 		}
 		if (write_heredoc(buf, tds, data) == 1)
 			return (1);
-		free(buf);
 	}
 	return (0);
 }
