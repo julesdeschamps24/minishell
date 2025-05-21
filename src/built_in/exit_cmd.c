@@ -1,10 +1,10 @@
 #include "built_in.h"
 #include "free.h"
-#include <stdlib.h>
 #include "libft.h"
 #include "minishell.h"
 #include <readline/history.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static void	too_many_args(char **args, int *error, t_tds *tds)
 {
@@ -57,13 +57,14 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	else if (nb_args > 2)
 	{
 		too_many_args(tds->arg, &error, tds);
-		if(tds->code_exit == 1 && error != -1)
-			return(true);
+		if (tds->code_exit == 1 && error != -1)
+			return (true);
 	}
 	if (error == -1)
 		return (false);
+	error = data->tds->code_exit;
 	free_tds(data->tds);
 	free_data(data);
 	clear_history();
-	exit(tds->code_exit);
+	exit(error);
 }
