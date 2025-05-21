@@ -6,7 +6,7 @@
 #include <readline/history.h>
 #include <stdio.h>
 
-static void	too_many_args(t_data *data, char **args, int *error, t_tds *tds)
+static void	too_many_args(char **args, int *error, t_tds *tds)
 {
 	int	err;
 
