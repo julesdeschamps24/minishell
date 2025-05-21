@@ -12,4 +12,7 @@ void	add_exit_code(char *str, int i, int code);
 char	*expand_heredoc(char *str, t_data *data, bool *valid, int *n);
 int exit_code_size(int code);
 
+void	add_is_ambigous(t_tds *it, t_tds *head);
+void	fill_all_ambious(t_tds *head);
+
 #endif

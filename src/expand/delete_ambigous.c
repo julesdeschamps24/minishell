@@ -1,5 +1,5 @@
-#include "minishell.h"
 #include "free.h"
+#include "minishell.h"
 #include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,7 +19,19 @@ bool	is_in_cmd_root(t_cat cat)
 	return (false);
 }
 
-static void	add_is_ambigous(t_tds *it, t_tds *head)
+void	fill_all_ambious(t_tds *head)
+{
+	if (head->left_root != NULL)
+	{
+		if (head->is_ambigous == true)
+			head->left_root->is_ambigous = true;
+		fill_all_ambious(head->left_root);
+	}
+	if (head->right_root != NULL)
+		fill_all_ambious(head->right_root);
+}
+
+void	add_is_ambigous(t_tds *it, t_tds *head)
 {
 	if (it->left_root != NULL)
 	{

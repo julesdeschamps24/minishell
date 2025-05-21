@@ -115,7 +115,7 @@ void	sort_wildcards(t_wildcards *token)
 		i++;
 	}
 	i = 0;
-	if(token->files != NULL)
+	if (token->files != NULL)
 	{
 		while (token->files[i])
 		{

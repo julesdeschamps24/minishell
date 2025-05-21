@@ -103,6 +103,17 @@ int	expand_monitoring(t_tds *head, t_data *data)
 		additional_tds_data(head);
 		if (expand_dispatch_conditions(head, data, 0) == 1)
 			return (1);
+		if (head->cat != IS_CMD)
+		{
+			add_is_ambigous(data->tds, data->tds);
+			fill_all_ambious(data->tds);
+			if(head->is_ambigous == true)
+			{
+				ft_printf_err("%s : %s", head->cmd, AMBIGOUS_REDIR);
+				return (1);
+				// return (2);
+			}
+		}
 	}
 	return (0);
 }

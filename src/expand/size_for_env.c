@@ -101,18 +101,3 @@ int	size_full_str(char *str, t_data *data)
 	}
 	return (size + 1);
 }
-
-int	which_var(char *name, t_data *data, int name_size)
-{
-	int	i;
-
-	i = 0;
-	while (data->env[i])
-	{
-		if (ft_strncmp(name, data->env[i], (name_size - 1)) == 0
-			&& data->env[i][name_size - 1] == '=')
-			return (i);
-		i++;
-	}
-	return (-1);
-}

@@ -18,7 +18,7 @@ int	add_quotes(char ***str, int i, char quote_type, t_state state)
 		(**str)[i + 2] = add_quote;
 		return (2);
 	}
-	if(quote_type == '\"')
+	if (quote_type == '\"')
 	{
 		(**str)[i] = '"';
 		(**str)[i + 1] = '\'';
@@ -68,4 +68,19 @@ void	remove_quotes(char *str, t_state state, int i, int j)
 		i++;
 	}
 	str[j] = '\0';
+}
+
+int	which_var(char *name, t_data *data, int name_size)
+{
+	int	i;
+
+	i = 0;
+	while (data->env[i])
+	{
+		if (ft_strncmp(name, data->env[i], (name_size - 1)) == 0
+			&& data->env[i][name_size - 1] == '=')
+			return (i);
+		i++;
+	}
+	return (-1);
 }
