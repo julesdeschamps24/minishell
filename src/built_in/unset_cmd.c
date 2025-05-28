@@ -40,10 +40,9 @@ void unset_cmd(t_tds *tds, t_data *data)
     int nb;
 
     i = 1;
-    tds->code_exit = 0;
     if(data->is_env == true)
     {
-        while(tds->arg[i]) //Fait tout les arguments un par un
+        while(tds->arg[i])
         {
             if(ft_strncmp("PATH", tds->arg[i], 5) == 0)
             {
@@ -57,5 +56,6 @@ void unset_cmd(t_tds *tds, t_data *data)
             i++;
         }
     }
+    tds->code_exit = 0;
 }
 

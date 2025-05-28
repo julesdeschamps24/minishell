@@ -16,6 +16,7 @@ void	manage_pipe(t_tds *tds, t_data *data)
 {
 	int	fd[2];
 	int pid;
+	int	status;
 
 	update_following_pipe(tds);
 	if (pipe(fd) == -1)
@@ -27,18 +28,16 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	tds->right_root->fd_r = fd[0];
 	tds->left_root->is_near_pipe = true;
 	tds->right_root->is_near_pipe = true;
-	tds->left_root->code_exit = tds->code_exit;
 	tds->left_root->fd_to_close = fd[0];
-	tds_exec(tds->left_root, data);
-	pid = waitpid(-1, NULL, 0);
-	close(fd[1]);
-	// tds->code_exit = tds->left_root->code_exit;
-	if(tds->code_exit == -1)
-		return;
-	tds->right_root->code_exit = tds->code_exit;
 	tds->right_root->fd_to_close = fd[1];
+	tds_exec(tds->left_root, data);
+	close(fd[1]);
 	tds_exec(tds->right_root, data);
-	pid = waitpid(-1, NULL, 0);
-	tds->code_exit = tds->right_root->code_exit;
 	close(fd[0]);
+	pid = waitpid(-1, &status, 0);
+	WEXITSTATUS(status);
+	tds->code_exit = status;
 }
+
+//Je transmet l'info que je suis dans un pipe, si c'est le cas, le node CMD ne doit pas waitpid, simplement transmettre le pid du processus
+//Je cherche comment wait les process dans le bonne ordre pour avec le exit_code en fonction du processus;

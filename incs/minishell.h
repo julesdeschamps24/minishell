@@ -137,7 +137,7 @@ int					do_access(char *path, char *cmd);
 
 // built_in
 bool				is_built_in(t_tds *tds, t_data *data);
-void				pwd_cmd(void);
+void pwd_cmd(t_tds *tds);
 void				unset_cmd(t_tds *tds, t_data *data);
 void	env_cmd(t_tds *tds, t_data *data); // ok
 void	echo_cmd(t_tds *tds);              // ok
@@ -208,5 +208,6 @@ void manage_parenthesis(t_tds *tds, t_data *data);
 bool is_no_cmd(t_tds *tds);
 
 int	subshell(char *str, t_data *data, t_tds *tds);
+bool	change_fd(t_tds *tds, t_data *data);
 
 #endif

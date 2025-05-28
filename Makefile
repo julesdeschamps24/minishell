@@ -73,6 +73,7 @@ BUILT_IN = cd_cmd.c \
 	exp_replace_insert.c \
 	pwd_cmd.c \
 	unset_cmd.c \
+	update_fd.c 
 
 SIGNAL = signal.c \
 

@@ -30,6 +30,7 @@ void	manage_and(t_tds *tds, t_data *data)
 		else 
 			tds->code_exit = tds->left_root->code_exit;
 	}
+	//////////////////DEUXIEME EXEC
 	if(tds->code_exit == 0)
 	{
 		tds->right_root->code_exit = tds->code_exit;
