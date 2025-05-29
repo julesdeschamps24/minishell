@@ -66,6 +66,7 @@ static void built_in_no_fork(t_tds *tds, t_data *data)
 
 void	manage_cmd(t_tds *tds, t_data *data)
 {
+	//printf("code avant exec = %d\n", tds->code_exit);
 	if (expand_monitoring(tds, data) == 1)
 	{
 		tds->code_exit = 1;

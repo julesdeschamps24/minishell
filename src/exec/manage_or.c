@@ -24,22 +24,34 @@ static void	get_code_exit(t_tds *tds, int nb)
 	}
 }
 
+static	void 	update_right_code(t_tds *tds, int nb)
+{
+	if (tds == NULL)
+        return;
+	tds->code_exit = nb; 
+	if(tds->left_root != NULL)
+	{
+        update_right_code(tds->left_root, nb);
+	}
+	if(tds->right_root != NULL)
+	{
+        update_right_code(tds->right_root, nb);
+	}
+}
+
 void	manage_or(t_tds *tds, t_data *data)
 {
+	t_tds *temp;
+
 	tds_exec(tds->left_root, data);
-	if (is_no_cmd(tds->left_root) == true)
-		tds->code_exit = tds->left_root->code_exit;
-	else
-		get_code_exit(tds, 0);
+	tds->code_exit = tds->left_root->code_exit;
 	if (tds->code_exit == -1)
 		return ;
 	if (tds->code_exit != 0)
 	{
-		tds->right_root->code_exit = tds->code_exit;
+		temp = tds;
+		update_right_code(temp->right_root, tds->code_exit);
 		tds_exec(tds->right_root, data);
-		if (is_no_cmd(tds->right_root) == true)
-			tds->code_exit = tds->right_root->code_exit;
-		else
-			get_code_exit(tds, 1);
+		tds->code_exit = tds->right_root->code_exit;
 	}
 }
