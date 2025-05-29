@@ -13,11 +13,28 @@ static void update_following_pipe(t_tds *tds)
 		tds->right_root->fd_w = tds->fd_w;
 }
 
+
+static	int	take_pid(t_tds	*tds)
+{
+	t_tds *temp;
+	int pid;
+
+	temp = tds;
+	while(temp)
+	{
+		if(temp->cat == IS_CMD)
+			pid = temp->pid_child;
+		temp = temp->left_root;
+	}
+	return(pid);
+}
+
 void	manage_pipe(t_tds *tds, t_data *data)
 {
 	int	fd[2];
 	int pid;
-	int	status;
+	int	status_r;
+	int status_l;
 
 	update_following_pipe(tds);
 	if (pipe(fd) == -1)
@@ -27,18 +44,27 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	}
 	tds->left_root->fd_w = fd[1];
 	tds->right_root->fd_r = fd[0];
+
 	tds->left_root->is_near_pipe = true;
 	tds->right_root->is_near_pipe = true;
+	
 	tds->left_root->fd_to_close = fd[0];
 	tds->right_root->fd_to_close = fd[1];
 	tds_exec(tds->left_root, data);
-	close(fd[1]);
 	tds_exec(tds->right_root, data);
+	close(fd[1]);
 	close(fd[0]);
-	pid = waitpid(-1, &status, 0);
-	WEXITSTATUS(status);
-	tds->code_exit = status;
+	pid = waitpid(take_pid(tds->left_root), &status_l, 0);
+	pid = waitpid(take_pid(tds->right_root), &status_r, 0);
+	WEXITSTATUS(status_l);
+	WEXITSTATUS(status_r);
+	if(status_l == -1)
+	{
+		tds->code_exit = status_l;
+		return;
+	}
+	tds->code_exit = status_r;
 }
 
 //Je transmet l'info que je suis dans un pipe, si c'est le cas, le node CMD ne doit pas waitpid, simplement transmettre le pid du processus
-//Je cherche comment wait les process dans le bonne ordre pour avec le exit_code en fonction du processus;
+//Je cherche comment wait les process dans le bonne ordre pour recup avec le exit_code en fonction du processus;

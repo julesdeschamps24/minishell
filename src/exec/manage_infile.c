@@ -102,15 +102,13 @@ static void infile_no_cmd(t_tds *tds, t_data *data)
 			return;
 		}
 		close(fd);
+		tds->code_exit = 0;
 		return;
 	}
 }
 
 void	manage_infile(t_tds *tds, t_data *data)
 {	
-	int pid;
-	int status;
-
 	if (expand_monitoring(tds, data) == 1)
 		return;
 	if(is_no_cmd(tds) == true)
@@ -121,7 +119,7 @@ void	manage_infile(t_tds *tds, t_data *data)
 	if(update_redir_infile(tds, data) == true)
 	{
 		tds_exec(tds->left_root, data);
-		if (tds->is_near_pipe == false)
+		if(tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
 	}
 	else

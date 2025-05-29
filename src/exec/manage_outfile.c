@@ -56,7 +56,7 @@ static void outfile_no_cmd(t_tds *tds, t_data *data)
 			fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 			if(fd == -1)
 			{
-				tds->code_exit = 0;
+				tds->code_exit = 0; // Est-ce que c'est pas tds->code_exit = -1 si on ne peut pas open ? comme dans les infiles 
 				return;
 			}
 			tds->code_exit = 0;
@@ -73,7 +73,7 @@ static void outfile_no_cmd(t_tds *tds, t_data *data)
 	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if(fd == -1)
 	{
-		tds->code_exit = 0;
+		tds->code_exit = 1;
 		return;
 	}
 	tds->code_exit = 0;
@@ -102,11 +102,6 @@ static bool update_redir_outfile(t_tds *tds, t_data *data)
 }
 void	manage_outfile(t_tds *tds, t_data *data)
 {
-	int pid;
-	int status;
-
-	if(tds->left_root)
-		tds->left_root->code_exit = tds->code_exit;
 	if (expand_monitoring(tds, data) == 1)
 		return;
 	if(is_no_cmd(tds) == true)
@@ -117,7 +112,7 @@ void	manage_outfile(t_tds *tds, t_data *data)
 	if(update_redir_outfile(tds, data) == true)
 	{
 		tds_exec(tds->left_root, data);
-		if (tds->is_near_pipe == false)
+		if(tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
 	}
 	else

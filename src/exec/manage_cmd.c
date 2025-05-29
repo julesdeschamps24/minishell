@@ -45,10 +45,14 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	tds->pid = pid;
 	if (pid == 0)
 		child_process(tds, data);
-	pid = waitpid(-1, &status, 0);
-	WEXITSTATUS(status);
-	tds->code_exit = status;
-
+	if(tds->is_near_pipe == false)
+	{
+		pid = waitpid(-1, &status, 0);
+		WEXITSTATUS(status);
+		tds->code_exit = status;
+		return;
+	}
+	tds->pid_child = pid;
 }
 static void built_in_no_fork(t_tds *tds, t_data *data)
 {
@@ -64,7 +68,10 @@ static void built_in_no_fork(t_tds *tds, t_data *data)
 void	manage_cmd(t_tds *tds, t_data *data)
 {
 	if (expand_monitoring(tds, data) == 1)
+	{
+		tds->code_exit = 1;
 		return ;
+	}
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 		built_in_no_fork(tds, data);
 	else
