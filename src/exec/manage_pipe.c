@@ -16,7 +16,6 @@ static void update_following_pipe(t_tds *tds)
 	}
 }
 
-
 static	int	take_pid(t_tds	*tds)
 {
 	t_tds *temp;
@@ -68,6 +67,3 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	}
 	tds->code_exit = status_r;
 }
-
-//Je transmet l'info que je suis dans un pipe, si c'est le cas, le node CMD ne doit pas waitpid, simplement transmettre le pid du processus
-//Je cherche comment wait les process dans le bonne ordre pour recup avec le exit_code en fonction du processus;

@@ -30,6 +30,7 @@ int	handle_command(char *input, t_data *data)
 		if (data->tds != NULL)
 		{
 			tds_exec(data->tds, data);
+			data->exit_code = data->tds->code_exit;
 			//ft_wait_pid(data->tds, data);
 			// print_tds(data->tds);
 			free_tds(data->tds);

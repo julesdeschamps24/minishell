@@ -12,7 +12,7 @@ static	void child_process(t_tds *tds, t_data *data)
 		if (is_built_in(tds, data) == false && !path)
 		{
 			ft_printf_err("%s: command not found\n", tds->arg[0]);
-			exit (127);
+			exit(127);
 		}
 		else
 		{
@@ -48,8 +48,7 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	if(tds->is_near_pipe == false)
 	{
 		pid = waitpid(-1, &status, 0);
-		WEXITSTATUS(status);
-		tds->code_exit = status;
+		tds->code_exit = WEXITSTATUS(status);
 		return;
 	}
 	tds->pid_child = pid;

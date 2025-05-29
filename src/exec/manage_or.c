@@ -26,7 +26,6 @@ static void	get_code_exit(t_tds *tds, int nb)
 
 void	manage_or(t_tds *tds, t_data *data)
 {
-	tds->left_root->code_exit = tds->code_exit;
 	tds_exec(tds->left_root, data);
 	if (is_no_cmd(tds->left_root) == true)
 		tds->code_exit = tds->left_root->code_exit;
