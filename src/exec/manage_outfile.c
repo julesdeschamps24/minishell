@@ -36,6 +36,51 @@ static bool create_fake_outfile(t_data *data, t_tds *tds)
     return(true);
 }
 
+static void outfile_no_cmd(t_tds *tds, t_data *data)
+{
+	int fd;
+	char max_path[PATH_MAX];
+	char *path;
+
+	if (tds->left_root && data->is_op == false)
+		tds_exec(tds->left_root, data);
+	else
+	{
+		if (getcwd(max_path, PATH_MAX) == NULL)
+		{
+				tds->code_exit = -1;
+				return;
+			}
+			path = ft_strjoin(max_path, "/");
+			path = ft_strjoin(path, tds->cmd);
+			fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+			if(fd == -1)
+			{
+				tds->code_exit = 0;
+				return;
+			}
+			tds->code_exit = 0;
+			close(fd);
+			return;
+	}
+	if(getcwd(max_path, PATH_MAX) == NULL)
+	{
+		tds->code_exit = -1;
+		return;
+	}
+	path = ft_strjoin(max_path, "/");
+	path = ft_strjoin(path, tds->cmd);
+	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if(fd == -1)
+	{
+		tds->code_exit = 0;
+		return;
+	}
+	tds->code_exit = 0;
+	close(fd);
+	return;
+}
+
 static bool update_redir_outfile(t_tds *tds, t_data *data)
 {
 	tds->left_root->is_near_pipe = tds->is_near_pipe;
@@ -59,9 +104,6 @@ void	manage_outfile(t_tds *tds, t_data *data)
 {
 	int pid;
 	int status;
-	int fd;
-	char max_path[PATH_MAX];
-	char *path;
 
 	if(tds->left_root)
 		tds->left_root->code_exit = tds->code_exit;
@@ -69,55 +111,14 @@ void	manage_outfile(t_tds *tds, t_data *data)
 		return;
 	if(is_no_cmd(tds) == true)
 	{
-		if(tds->left_root && data->is_op == false)
-			tds_exec(tds->left_root, data);
-		else
-		{
-			if(getcwd(max_path, PATH_MAX) == NULL)
-			{
-				tds->code_exit = -1;
-				return;
-			}
-			path = ft_strjoin(max_path, "/");
-			path = ft_strjoin(path, tds->cmd);
-			fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			if(fd == -1)
-			{
-				tds->code_exit = 0;
-				return;
-			}
-			tds->code_exit = 0;
-			close(fd);
-			return;
-		}
-		if(getcwd(max_path, PATH_MAX) == NULL)
-			{
-				tds->code_exit = -1;
-				return;
-			}
-			path = ft_strjoin(max_path, "/");
-			path = ft_strjoin(path, tds->cmd);
-			fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			if(fd == -1)
-			{
-				tds->code_exit = 0;
-				return;
-			}
-			tds->code_exit = 0;
-			close(fd);
-			return;
+		outfile_no_cmd(tds, data);
+		return;
 	}
 	if(update_redir_outfile(tds, data) == true)
 	{
 		tds_exec(tds->left_root, data);
-		if(tds->is_near_pipe == true)
+		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
-		else
-		{
-			pid = waitpid(-1, &status, 0);
-			WEXITSTATUS(status);
-			tds->code_exit = status;
-		}
 	}
 	else
 		tds->code_exit = -1;

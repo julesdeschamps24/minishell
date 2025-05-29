@@ -77,54 +77,52 @@ static bool update_redir_infile(t_tds *tds, t_data *data)
 	return(true);
 }
 
+static void infile_no_cmd(t_tds *tds, t_data *data)
+{
+	int fd;
+	char max_path[PATH_MAX];
+	char *path;
+
+	if(tds->left_root && data->is_op == false)
+			tds_exec(tds->left_root, data);
+	else
+	{
+		if(getcwd(max_path, PATH_MAX) == NULL)
+		{
+			tds->code_exit = -1;
+			return;
+		}
+		path = ft_strjoin(max_path, "/");
+		path = ft_strjoin(path, tds->cmd);
+		fd = open(path, O_RDONLY);
+		if(fd == -1)
+		{
+			printf("%s: No such file or directory\n", tds->cmd);
+			tds->code_exit = 1;
+			return;
+		}
+		close(fd);
+		return;
+	}
+}
+
 void	manage_infile(t_tds *tds, t_data *data)
 {	
 	int pid;
 	int status;
-	int fd;
-	char *path;
-	char max_path[PATH_MAX];
 
-	if(tds->left_root)
-		tds->left_root->code_exit= tds->code_exit;
 	if (expand_monitoring(tds, data) == 1)
 		return;
 	if(is_no_cmd(tds) == true)
 	{
-		if(tds->left_root && data->is_op == false)
-			tds_exec(tds->left_root, data);
-		else
-		{
-			if(getcwd(max_path, PATH_MAX) == NULL)
-			{
-				tds->code_exit = -1;
-				return;
-			}
-			path = ft_strjoin(max_path, "/");
-			path = ft_strjoin(path, tds->cmd);
-			fd = open(path, O_RDONLY);
-			if(fd == -1)
-			{
-				printf("%s: No such file or directory\n", tds->cmd);
-				tds->code_exit = 1;
-				return;
-			}
-			close(fd);
-			return;
-		}
+		infile_no_cmd(tds, data);
 		return;
 	}
 	if(update_redir_infile(tds, data) == true)
 	{
 		tds_exec(tds->left_root, data);
-		if(tds->is_near_pipe == true)
+		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
-		else
-		{
-			pid = waitpid(-1, &status, 0);
-			WEXITSTATUS(status);
-			tds->code_exit = status;
-		}
 	}
 	else
 		tds->code_exit = -1;

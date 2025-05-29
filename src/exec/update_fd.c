@@ -1,0 +1,50 @@
+#include "minishell.h"
+
+static	int change_inf_out(t_tds *tds, t_data *data)
+{
+	if (tds->infile)
+	{
+		tds->infile = ft_strjoin(data->pwd, tds->infile);
+		tds->fd_r = open(tds->infile, O_RDONLY | O_CREAT, S_IRUSR | S_IWUSR);
+		if (tds->fd_r == -1)
+		{
+			perror("open");
+			return (false);
+		}
+	}
+	if (tds->outfile)
+	{
+		tds->outfile = ft_strjoin(data->pwd, tds->outfile);
+		tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
+		if (tds->fd_w == -1)
+		{
+			perror("open");
+			return (false);
+		}
+	}
+	return (true);
+}
+
+bool	change_fd(t_tds *tds, t_data *data)
+{
+	if (change_inf_out(tds, data) == false)
+		return(false);
+	if (tds->fd_r != -2)
+	{
+		dup2(tds->fd_r, STDIN_FILENO);
+		close(tds->fd_r);
+	}
+	if (tds->fd_w != -2)
+	{
+		dup2(tds->fd_w, STDOUT_FILENO);
+		close(tds->fd_w);
+	}
+	if (tds->is_here_doc == true)
+	{
+		unlink(tds->infile);
+		free(tds->infile);
+	}
+	if (tds->fd_to_close != -2)
+		close(tds->fd_to_close);
+	return (true);
+}
