@@ -1,4 +1,5 @@
 #include "minishell.h"
+#include <stdio.h>
 
 static void update_following_pipe(t_tds *tds)
 {
@@ -32,7 +33,7 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	tds_exec(tds->left_root, data);
 	pid = waitpid(-1, NULL, 0);
 	close(fd[1]);
-	// tds->code_exit = tds->left_root->code_exit;
+	tds->code_exit = tds->left_root->code_exit;
 	if(tds->code_exit == -1)
 		return;
 	tds->right_root->code_exit = tds->code_exit;

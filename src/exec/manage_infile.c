@@ -1,4 +1,6 @@
 #include "minishell.h"
+#include "expand.h"
+#include <stdio.h>
 
 
 bool is_no_cmd(t_tds *tds)
