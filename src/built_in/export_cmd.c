@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:04 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:58:25 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 18:26:45 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ bool	do_export(char *str, t_data *data)
 	if (!check_str(str, &nb_equal))
 	{
 		ft_printf_err("export: \'%s\': not a valid identifier\n", str);
-		return (true);
+		return (false);
 	}
 	if (str && data->is_env == true && nb_equal != 0)
 	{

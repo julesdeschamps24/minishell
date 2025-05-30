@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tds_exec.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:27 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:53:45 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 17:37:33 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ void	manage_parenthesis(t_tds *tds, t_data *data)
 
 int	tds_exec(t_tds *tds, t_data *data)
 {
-	const manager_func	managers[8] = {manage_cmd, manage_pipe, manage_or,
+	const manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
 		manage_and, manage_infile, manage_outfile,
-		manage_here_doc, manage_parenthesis};
+		manage_here_doc, manage_parenthesis, manage_append};
 
 	if (tds->cat == IS_OR || tds->cat == IS_AND || tds->cat == IS_PIPE)
 		data->is_op = true;

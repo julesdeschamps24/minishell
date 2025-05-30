@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_append.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:42:54 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 18:26:29 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static	bool	create_append_outfile(t_data *data, t_tds *tds)
 	file = ft_strjoin(data->pwd, tds->cmd);
 	if (!file)
 		return (false);
-	fd = open(file, O_WRONLY | O_CREAT | O_APPEND, 0600);
+	fd = open(file, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	if (fd == -1)
 	{
 		free(file);
@@ -52,27 +52,18 @@ static	bool	update_redir_append(t_tds *tds, t_data *data)
 			return (false);
 	}
 	tds->left_root->is_in_outfile = true;
-	if (forward_info(tds) == false)
-		return (false);
+	//if (forward_info(tds) == false)
+	//	return (false);
 	return (true);
 }
 
 void	manage_append(t_tds *tds, t_data *data)
 {
-	int	pid;
-	int	status;
-
 	if (update_redir_append(tds, data) == true)
 	{
 		tds_exec(tds->left_root, data);
-		if (tds->is_near_pipe == true)
+		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
-		else
-		{
-			pid = waitpid(-1, &status, 0);
-			WEXITSTATUS(status);
-			tds->code_exit = status;
-		}
 	}
 	else
 		tds->code_exit = -1;

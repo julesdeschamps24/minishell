@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_path.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:32 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:42:32 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 18:56:46 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ char	*check_path(char *cmd, t_data *data)
 	no_path = 0;
 	if (ft_strchr(cmd, (int) '/') != NULL)
 		return (cmd);
-	if (data->path != NULL)
+	if (data->path != NULL && data->is_env == true)
 	{
 		path = check_path_env(cmd, data, &no_path);
 		if (no_path == -1 || (!path && no_path == 1))
@@ -76,7 +76,7 @@ char	*check_path(char *cmd, t_data *data)
 	}
 	if (!getcwd(pwd, PATH_MAX))
 		return (NULL);
-	cmd = ft_strjoin(cmd, "/");
+	cmd = ft_strjoin("/", cmd);
 	if (!cmd)
 		return (NULL);
 	path = ft_strjoin(pwd, cmd);
@@ -91,7 +91,7 @@ int	do_access(char *path, char *cmd)
 	{
 		printf("%s: command not found\n", cmd);
 		close(STDIN_FILENO);
-		return (0);
+		return (127);
 	}
 	if (access(path, X_OK) == 0)
 		return (1);

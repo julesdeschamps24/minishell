@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:54:30 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 18:58:27 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,14 @@
 static	void	child_process(t_tds *tds, t_data *data)
 {
 	char	*path;
-
+	
+	clear_history();
 	path = check_path(tds->arg[0], data);
+	if (path == NULL && ft_strcmp("ls", tds->cmd) == 0)
+	{
+		ft_printf_err("OOOOOOOH im not a ls\n");
+		exit(0);
+	}
 	if (is_built_in(tds, data) == false && !path)
 	{
 		ft_printf_err("%s: command not found\n", tds->arg[0]);
@@ -40,7 +46,8 @@ static	void	child_process(t_tds *tds, t_data *data)
 		{
 			if (do_access(path, tds->cmd) == 1)
 				execve(path, tds->arg, data->env);
-			exit(-1);
+			ft_printf_err("%s: No such file or directory\n", tds->cmd);
+			exit(127);
 		}
 	}
 }

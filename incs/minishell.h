@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 17:16:06 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/30 17:34:54 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ void				manage_outfile(t_tds *tds, t_data *data);
 void				manage_here_doc(t_tds *tds, t_data *data);
 void				manage_built_in(t_tds *tds, t_data *data);
 void				manage_cmd(t_tds *tds, t_data *data);
+void				manage_append(t_tds *tds, t_data *data);
 // Check_path.c
 char				*check_path_env(char *cmd, t_data *data, int *no_path);
 char				*find_valid_path(char *cmd, char **part_path);
