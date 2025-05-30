@@ -56,7 +56,6 @@ EXEC = tds_exec.c \
 	manage_pipe.c \
 	manage_or.c \
 	manage_built_in.c \
-	ft_wait_pid.c \
 	here_doc.c \
 	check_path.c \
 	subshell.c 
