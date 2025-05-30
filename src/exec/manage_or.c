@@ -1,7 +1,18 @@
-#include "minishell.h"
-#include <stdio.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   manage_or.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:06 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:43:09 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-static void	get_code_exit(t_tds *tds, int nb)
+#include "minishell.h"
+
+static	void	get_code_exit(t_tds *tds, int nb)
 {
 	int	pid;
 	int	status;
@@ -24,24 +35,20 @@ static void	get_code_exit(t_tds *tds, int nb)
 	}
 }
 
-static	void 	update_right_code(t_tds *tds, int nb)
+static	void	update_right_code(t_tds *tds, int nb)
 {
 	if (tds == NULL)
-        return;
-	tds->code_exit = nb; 
-	if(tds->left_root != NULL)
-	{
-        update_right_code(tds->left_root, nb);
-	}
-	if(tds->right_root != NULL)
-	{
-        update_right_code(tds->right_root, nb);
-	}
+		return ;
+	tds->code_exit = nb;
+	if (tds->left_root != NULL)
+		update_right_code(tds->left_root, nb);
+	if (tds->right_root != NULL)
+		update_right_code(tds->right_root, nb);
 }
 
 void	manage_or(t_tds *tds, t_data *data)
 {
-	t_tds *temp;
+	t_tds	*temp;
 
 	tds_exec(tds->left_root, data);
 	tds->code_exit = tds->left_root->code_exit;

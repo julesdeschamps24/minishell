@@ -1,11 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   prompt.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:46:35 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:46:37 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 #include "free.h"
 #include "tokenization.h"
 #include <readline/history.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-// put in exec when all open because of heredoc
 
 int	prompt_display(t_data *data)
 {

@@ -1,11 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   wildcard_manager.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:45:43 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:45:44 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int	update_tds(t_wildcards *token, t_tds *tds, char *str)
 {

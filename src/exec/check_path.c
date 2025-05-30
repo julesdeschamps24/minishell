@@ -1,50 +1,61 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_path.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:42:32 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:42:32 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-
-char *find_valid_path(char *cmd, char **part_path)
+char	*find_valid_path(char *cmd, char **part_path)
 {
-    char *path;
-    int i = 0;
+	char	*path;
+	int		i;
 
-    while (part_path[i])
-    {
-        path = ft_strjoin(part_path[i], cmd);
-        if (access(path, X_OK) == 0)
-        {
-            return path;
-        }
-        free(path);
-        i++;
-    }
-    return NULL;
+	i = 0;
+	while (part_path[i])
+	{
+		path = ft_strjoin(part_path[i], cmd);
+		if (access(path, X_OK) == 0)
+		{
+			return (path);
+		}
+		free(path);
+		i++;
+	}
+	return (NULL);
 }
 
-char *check_path_env(char *cmd, t_data *data, int *no_path)
+char	*check_path_env(char *cmd, t_data *data, int *no_path)
 {
-    char **part_path;
-    char *path;
+	char	**part_path;
+	char	*path;
 
-    part_path = ft_split(data->path + 5, ':');
-    cmd = ft_strjoin("/", cmd);
-    if (!part_path || !cmd)
-    {
-        (*no_path) = -1;
-        return NULL;
-    }
-    path = find_valid_path(cmd, part_path);
-    if (path)
-    {
-        free_s_array(part_path);
-        (*no_path) = 0;
+	part_path = ft_split(data->path + 5, ':');
+	cmd = ft_strjoin("/", cmd);
+	if (!part_path || !cmd)
+	{
+		(*no_path) = -1;
+		return (NULL);
+	}
+	path = find_valid_path(cmd, part_path);
+	if (path)
+	{
+		free_s_array(part_path);
+		(*no_path) = 0;
 		free(cmd);
-        return path;
-    }
+		return (path);
+	}
 	free_s_array(part_path);
-    (*no_path) = 1;
+	(*no_path) = 1;
 	free(cmd);
-    return NULL;
+	return (NULL);
 }
-
 
 char	*check_path(char *cmd, t_data *data)
 {
@@ -58,7 +69,7 @@ char	*check_path(char *cmd, t_data *data)
 	if (data->path != NULL)
 	{
 		path = check_path_env(cmd, data, &no_path);
-		if (no_path == -1 || (!path && no_path ==1))
+		if (no_path == -1 || (!path && no_path == 1))
 			return (NULL);
 		if (no_path == 0)
 			return (path);

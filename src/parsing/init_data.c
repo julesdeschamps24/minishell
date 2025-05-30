@@ -1,9 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_data.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:46:16 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:46:17 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "free.h"
 #include "minishell.h"
-#include <stdlib.h>
 
-// Initialise le ptr sur le path
 static void	path_pointer(t_data *data)
 {
 	int	i;

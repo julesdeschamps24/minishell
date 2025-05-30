@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   update_fd.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:31 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:43:31 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 
-static	int change_inf_out(t_tds *tds, t_data *data)
+static	int	change_inf_out(t_tds *tds, t_data *data)
 {
 	if (tds->infile)
 	{
@@ -28,7 +40,7 @@ static	int change_inf_out(t_tds *tds, t_data *data)
 bool	change_fd(t_tds *tds, t_data *data)
 {
 	if (change_inf_out(tds, data) == false)
-		return(false);
+		return (false);
 	if (tds->fd_r != -2)
 	{
 		dup2(tds->fd_r, STDIN_FILENO);

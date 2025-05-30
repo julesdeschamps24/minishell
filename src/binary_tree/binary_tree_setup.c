@@ -1,12 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   binary_tree_setup.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:39:37 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:39:56 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
 
 static void	priority(t_token *args)
 {
@@ -25,7 +33,7 @@ static void	priority(t_token *args)
 			args->next->priority = 2;
 			args->next->subtype = args->subtype;
 		}
-		else if(args->state == PARENTHESES)
+		else if (args->state == PARENTHESES)
 			args->priority = 4;
 		else
 			args->priority = 3;

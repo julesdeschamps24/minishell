@@ -1,9 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   subshell.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:24 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:54:05 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include "free.h"
 #include "minishell.h"
-#include <stdio.h>
 #include <sys/wait.h>
-#include <unistd.h>
 
 static t_data	*init_subshell_data(char **env)
 {
@@ -52,7 +62,6 @@ int	subshell(char *str, t_data *data, t_tds *tds)
 	}
 	waitpid(-1, &status, 0);
 	status = status >> 8;
-	// data->exit_code = status;
 	tds->code_exit = status;
 	return (0);
 }

@@ -1,9 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ll_token.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:46:26 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:46:27 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "free.h"
 #include "minishell.h"
 #include "tokenization.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 t_token	*last_token(t_token *tok)
 {

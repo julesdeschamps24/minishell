@@ -1,13 +1,13 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
+/*																			*/
+/*														:::	  ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/10 21:28:27 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/13 02:16:31 by judescha         ###   ########.fr       */
-/*                                                                            */
+/*													+:+ +:+		 +:+	 */
+/*   By: adrouin <adrouin@student.42.fr>			+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2025/02/10 21:28:27 by judescha		  #+#	#+#			 */
+/*   Updated: 2025/05/30 16:36:39 by adrouin          ###   ########.fr       */
+/*																			*/
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
@@ -69,6 +69,6 @@ int			ft_toupper(int c);
 int			ft_isspace(char c);
 char		**ft_split_space(char const *s);
 void		free_s_array(char **array);
-void ft_strcat(char *dst, char *src);
+void		ft_strcat(char *dst, char *src);
 
 #endif

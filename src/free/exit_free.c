@@ -1,10 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exit_free.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:45:54 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:45:55 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include <stdlib.h>
-#include <unistd.h>
 
 void	free_data(t_data *data)
 {

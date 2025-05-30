@@ -1,11 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   additional_expand_data.c                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:37 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:43:41 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "libft.h"
 #include "minishell.h"
 #include "expand.h"
 #include "tokenization.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static bool	check_heredoc_quotes(char *str)
 {

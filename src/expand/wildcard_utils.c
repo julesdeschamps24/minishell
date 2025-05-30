@@ -1,11 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   wildcard_utils.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:45:48 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:45:49 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int	size_with_quotes(char *s)
 {

@@ -1,12 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ambigous_checker.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:47 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:43:48 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "expand.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static int	is_var_splited(t_data *data, int var_loc, int name_size)
 {

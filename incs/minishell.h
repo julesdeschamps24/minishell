@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 17:16:06 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
@@ -18,7 +30,7 @@
 # include <sys/wait.h>
 # include <unistd.h>
 
-extern int			status_signal;
+extern int			g_status_signal;
 
 typedef struct s_env_expand
 {
@@ -53,14 +65,14 @@ typedef struct s_tds
 	bool			is_near_pipe;
 	bool			is_in_outfile;
 	bool			is_in_infile;
-	bool 			is_first_pipe;
+	bool			is_first_pipe;
 	int				code_exit;
 	int				pid_child;
 	char			*infile;
 	char			*outfile;
 	pid_t			pid;
 	int				fd_w;
-	int 			fd_to_close;
+	int				fd_to_close;
 	t_cat			cat;
 	struct s_tds	*right_root;
 	struct s_tds	*left_root;
@@ -68,26 +80,26 @@ typedef struct s_tds
 
 typedef struct s_data
 {
-	char **env;
-	char **safe_env;
-	char *path;
-	char **built_in_name;
-	int exit_code;
-	char *old_pwd;
-	char *pwd;
-	bool is_unset;
-	bool is_op;
-	bool is_error_exec;
-	bool is_env;
-	t_tds *tds;
+	char		**env;
+	char		**safe_env;
+	char		*path;
+	char		**built_in_name;
+	int			exit_code;
+	char		*old_pwd;
+	char		*pwd;
+	bool		is_unset;
+	bool		is_op;
+	bool		is_error_exec;
+	bool		is_env;
+	t_tds		*tds;
 }					t_data;
 
 typedef void		(*manager_func)(t_tds *, t_data *);
 typedef void		(*manager_built_in)(t_tds *, t_data *);
 
 // Init
-int	init_data(t_data *data, char **env);
-int handle_command(char *prompt, t_data *data);
+int					init_data(t_data *data, char **env);
+int					handle_command(char *prompt, t_data *data);
 
 // central_parsing
 int					central_parsing(char *prompt, t_data *tree, int i);
@@ -98,7 +110,6 @@ int					syntax_checker(t_token *tok, t_data *data);
 int					prompt_display(t_data *data);
 
 int					parsing(char *prompt, t_data *data);
-
 
 // utils
 t_token				*last_token(t_token *tok);
@@ -138,23 +149,24 @@ int					do_access(char *path, char *cmd);
 
 // built_in
 bool				is_built_in(t_tds *tds, t_data *data);
-void pwd_cmd(t_tds *tds);
+void				pwd_cmd(t_tds *tds);
 void				unset_cmd(t_tds *tds, t_data *data);
-void	env_cmd(t_tds *tds, t_data *data); // ok
-void	echo_cmd(t_tds *tds);              // ok
-void	cd_cmd(t_data *data, t_tds *tds);  // ok
-bool	exit_cmd(t_tds *tds, t_data *data); // ok
+void				env_cmd(t_tds *tds, t_data *data);
+void				echo_cmd(t_tds *tds);
+void				cd_cmd(t_data *data, t_tds *tds);
+bool				exit_cmd(t_tds *tds, t_data *data);
 bool				export_cmd(t_tds *tds, t_data *data);
-bool insert_str(t_data *data, char *str);
-int do_replace(t_data *data, char *str, int j, int i, int count_p);
-bool replace_str(t_data *data, char *str);
+bool				insert_str(t_data *data, char *str);
+int					do_replace(t_data *data, char *str, int j, int i, int count_p);
+bool				replace_str(t_data *data, char *str);
 
 // ll_tds
 t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
-t_token	*add_cmd(t_tds *new, t_token *args, int size, int k);
+t_token				*add_cmd(t_tds *new, t_token *args, int size, int k);
 t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
-t_token				*assign_redirection(t_tds *new, t_token *args, t_subtype sub);
+t_token				*assign_redirection(t_tds *new,
+						t_token *args, t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 
 void				signal_init(void);
@@ -173,42 +185,44 @@ int					convert_dollar_to_env(char **str, t_data *data, t_cat cat,
 void				remove_quotes(char *str, t_state state, int i, int j);
 char				*fill_str(char *old_str, int size, t_data *data,
 						t_state state);
-t_env_expand	init_expand(char *str, int i);
-void	no_dollar_condition(char *str, char *old_str, int *i, int *j);
-void	remove_quotes(char *str, t_state state, int i, int j);
+t_env_expand		init_expand(char *str, int i);
+void				no_dollar_condition(char *str,
+						char *old_str, int *i, int *j);
+void				remove_quotes(char *str, t_state state, int i, int j);
 
 //expand_var
-int name_size(char *str);
-int manage_env_expend(t_tds *head, t_data *data);
-int content_size(char *env_name, t_data *data, int name_size, t_state state);
-int size_full_str(char *str, t_data *data);
-int which_var(char *name, t_data *data, int name_size);
+int					name_size(char *str);
+int					manage_env_expend(t_tds *head, t_data *data);
+int					content_size(char *env_name,
+						t_data *data, int name_size, t_state state);
+int					size_full_str(char *str, t_data *data);
+int					which_var(char *name, t_data *data, int name_size);
 
 // to rm
 void				print_tds(t_tds *tds);
 void				print_tds(t_tds *tds);
 void				print_cat(t_cat cat);
-void	print_array(char **array);
+void				print_array(char **array);
 
 // binary_tree
 bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
-bool	cmd_in(t_token *start);
-int	redirection_counter(t_token *start);
-int	init_parenthesis(t_tds *tds, t_token *token);
+bool				cmd_in(t_token *start);
+int					redirection_counter(t_token *start);
+int					init_parenthesis(t_tds *tds, t_token *token);
 
 //ambigous manager
-int	ambigous_manager(t_tds *tds);
-bool	is_in_cmd_root(t_cat cat);
-void	additional_tds_data(t_tds *tds);
+int					ambigous_manager(t_tds *tds);
+bool				is_in_cmd_root(t_cat cat);
+void				additional_tds_data(t_tds *tds);
 
 //wildcard
 
-void manage_parenthesis(t_tds *tds, t_data *data);
+void				manage_parenthesis(t_tds *tds, t_data *data);
 
-bool is_no_cmd(t_tds *tds);
+bool				is_no_cmd(t_tds *tds);
 
-int	subshell(char *str, t_data *data, t_tds *tds);
-bool	change_fd(t_tds *tds, t_data *data);
+int					subshell(char *str, t_data *data, t_tds *tds);
+bool				change_fd(t_tds *tds, t_data *data);
 
 #endif

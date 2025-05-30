@@ -1,8 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expander.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:44:02 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:52:54 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "expand.h"
 #include "libft.h"
 #include "minishell.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 void	add_exit_code(char *str, int i, int code)
 {
@@ -33,7 +43,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	{
 		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"\'$ ",
 					env.var[1]) != 0) || (state == NORMAL
-					&& env.var[1] == '\0'))
+				&& env.var[1] == '\0'))
 			(*str)[env.i] = '$';
 		if (env.var[0] == '$' && env.var[1] == '?')
 			add_exit_code((*str), env.i, data->exit_code);

@@ -1,42 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   manage_cmd.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:54:30 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include "minishell.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-static	void child_process(t_tds *tds, t_data *data)
+static	void	child_process(t_tds *tds, t_data *data)
 {
-		char *path;
+	char	*path;
 
-		path = check_path(tds->arg[0], data);
-		if (is_built_in(tds, data) == false && !path)
+	path = check_path(tds->arg[0], data);
+	if (is_built_in(tds, data) == false && !path)
+	{
+		ft_printf_err("%s: command not found\n", tds->arg[0]);
+		exit(127);
+	}
+	else
+	{
+		if (!change_fd(tds, data))
+			exit(-1);
+		if (is_built_in(tds, data) == true)
 		{
-			ft_printf_err("%s: command not found\n", tds->arg[0]);
-			exit(127);
+			free(path);
+			manage_built_in(tds, data);
+			exit(tds->code_exit);
 		}
 		else
 		{
-			if (!change_fd(tds, data))
-				exit(-1);
-			if (is_built_in(tds, data) == true)
-			{
-				free(path);
-				manage_built_in(tds, data);
-				exit(tds->code_exit);
-			}
-			else
-			{
-				// TODO Check si path est a null et protect sinon SEGFAULT
-				if (do_access(path, tds->cmd) == 1)
-					execve(path, tds->arg, data->env);
-				exit(-1);
-			}
+			if (do_access(path, tds->cmd) == 1)
+				execve(path, tds->arg, data->env);
+			exit(-1);
 		}
+	}
 }
 
 static void	do_fork_cmd(t_tds *tds, t_data *data)
-{	
-	int pid ;
+{
+	int	pid ;
 	int	status;
 
 	pid = fork();
@@ -45,28 +56,27 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	tds->pid = pid;
 	if (pid == 0)
 		child_process(tds, data);
-	if(tds->is_near_pipe == false)
+	if (tds->is_near_pipe == false)
 	{
 		pid = waitpid(-1, &status, 0);
 		tds->code_exit = WEXITSTATUS(status);
-		return;
+		return ;
 	}
 	tds->pid_child = pid;
 }
-static void built_in_no_fork(t_tds *tds, t_data *data)
+
+static	void	built_in_no_fork(t_tds *tds, t_data *data)
 {
 	if (!change_fd(tds, data))
 	{
 		tds->code_exit = -1;
-		return;
+		return ;
 	}
 	manage_built_in(tds, data);
 }
 
-
 void	manage_cmd(t_tds *tds, t_data *data)
 {
-	//printf("code avant exec = %d\n", tds->code_exit);
 	if (expand_monitoring(tds, data) == 1)
 	{
 		tds->code_exit = 1;

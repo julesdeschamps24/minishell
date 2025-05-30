@@ -1,8 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   size_for_env.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:45:16 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:51:58 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 int	strlen_for_var(char *str, t_state state)
 {
@@ -54,9 +64,8 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 	i = 0;
 	size = 0;
 	if (((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE)
-				|| env_name[0] == '\0')
+		|| env_name[0] == '\0')
 		return (1);
-	// data->exit_code = 143;
 	if (i == 0 && env_name[0] == '?')
 		size = exit_code_size(data->exit_code);
 	if (size != 0)

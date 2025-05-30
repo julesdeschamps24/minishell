@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   var_manager.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:45:31 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:51:21 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "expand.h"
 #include "free.h"
@@ -5,9 +17,6 @@
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
 {
@@ -107,11 +116,10 @@ int	expand_monitoring(t_tds *head, t_data *data)
 		{
 			add_is_ambigous(data->tds, data->tds);
 			fill_all_ambious(data->tds);
-			if(head->is_ambigous == true)
+			if (head->is_ambigous == true)
 			{
 				ft_printf_err("%s : %s", head->cmd, AMBIGOUS_REDIR);
 				return (1);
-				// return (2);
 			}
 		}
 	}

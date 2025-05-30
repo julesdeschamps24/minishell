@@ -1,13 +1,13 @@
 /* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
+/*																			*/
+/*														:::	  ::::::::   */
 /*   redirection_dispatch.c                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/14 16:55:12 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/14 17:51:48 by judescha         ###   ########.fr       */
-/*                                                                            */
+/*													+:+ +:+		 +:+	 */
+/*   By: judescha <marvin@42.fr>					+#+  +:+	   +#+		*/
+/*												+#+#+#+#+#+   +#+		   */
+/*   Created: 2025/05/14 16:55:12 by judescha		  #+#	#+#			 */
+/*   Updated: 2025/05/30 16:45:06 by adrouin          ###   ########.fr       */
+/*																			*/
 /* ************************************************************************** */
 
 #include "error.h"
@@ -17,8 +17,6 @@
 #include "tokenization.h"
 #include "wildcards.h"
 #include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 int	redirection_dispatch(char *str, t_data *data, t_tds *tds)
 {

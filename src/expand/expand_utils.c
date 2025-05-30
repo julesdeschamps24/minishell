@@ -1,7 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expand_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:43:58 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:53:05 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 #include "tokenization.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 int	add_quotes(char ***str, int i, char quote_type, t_state state)
 {
@@ -59,7 +69,7 @@ void	remove_quotes(char *str, t_state state, int i, int j)
 				|| state != S_QUOTE_STATE))
 		{
 			if ((read[i] != '\"' && read[i] != '\'' && state == NORMAL)
-					|| state != NORMAL)
+				|| state != NORMAL)
 			{
 				str[j] = read[i];
 				j++;

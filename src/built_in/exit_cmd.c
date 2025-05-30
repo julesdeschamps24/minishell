@@ -1,10 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exit_cmd.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/30 16:41:19 by adrouin           #+#    #+#             */
+/*   Updated: 2025/05/30 16:41:32 by adrouin          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "built_in.h"
 #include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include <readline/history.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static void	too_many_args(char **args, int *error, t_tds *tds)
 {
