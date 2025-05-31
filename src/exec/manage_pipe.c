@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:17 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 18:57:47 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/05/31 14:13:44 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	int	pid;
 	int	status_r;
 	int	status_l;
+	int code_r;
+	int code_l;
 
 	update_following_pipe(tds);
 	if (pipe(fd) == -1)
@@ -67,12 +69,15 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	close(fd[0]);
 	pid = waitpid(take_pid(tds->left_root), &status_l, 0);
 	pid = waitpid(take_pid(tds->right_root), &status_r, 0);
-	WEXITSTATUS(status_l);
-	WEXITSTATUS(status_r);
-	if (status_l == -1)
+	code_l = WEXITSTATUS(status_l);
+	code_r = WEXITSTATUS(status_r);
+	if (code_l != -1 && code_r != -1)
 	{
-		tds->code_exit = status_l;
+		tds->code_exit = 0;
 		return ;
 	}
-	tds->code_exit = status_r;
+	if (code_l != 0)
+		tds->code_exit = code_l;
+	else
+		tds->code_exit = code_r;
 }
