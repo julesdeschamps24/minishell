@@ -10,16 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "free.h"
 #include "libft.h"
 #include "minishell.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-static	void	child_process(t_tds *tds, t_data *data)
+static void	child_process(t_tds *tds, t_data *data)
 {
 	char	*path;
-	
+
 	clear_history();
 	path = check_path(tds->arg[0], data);
 	if (path == NULL && ft_strcmp("ls", tds->cmd) == 0)
@@ -30,6 +31,8 @@ static	void	child_process(t_tds *tds, t_data *data)
 	if (is_built_in(tds, data) == false && !path)
 	{
 		ft_printf_err("%s: command not found\n", tds->arg[0]);
+		free_tds(data->tds);
+		free_data(data);
 		exit(127);
 	}
 	else
@@ -54,7 +57,7 @@ static	void	child_process(t_tds *tds, t_data *data)
 
 static void	do_fork_cmd(t_tds *tds, t_data *data)
 {
-	int	pid ;
+	int	pid;
 	int	status;
 
 	pid = fork();
@@ -72,7 +75,7 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	tds->pid_child = pid;
 }
 
-static	void	built_in_no_fork(t_tds *tds, t_data *data)
+static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
 	if (!change_fd(tds, data))
 	{
