@@ -3,84 +3,79 @@
 /*                                                        :::      ::::::::   */
 /*   echo_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:40:52 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:41:07 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/04 16:56:52 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static	void	write_str(char **arg)
+static bool is_flag(char *arg)
 {
-	int	i;
-
-	i = 0;
-	while (arg[i])
+	int j;
+	
+	j = 0;
+	if(arg[j] == '-')
 	{
-		printf("%s", arg[i]);
-		if (arg[i +1])
+		j++;
+		while(arg[j] == 'n')
+			j++;
+		if((int)ft_strlen(arg) == j)
+		return (true);
+	}
+	return (false);
+}
+static	int	count_flag(char **arg)
+{
+	int i;
+
+	i = 1;
+	while(arg[i] && is_flag(arg[i]) == true)
+		i++;
+	return(i-1);
+}
+
+static	void	write_with_flag(t_tds *tds)
+{
+	int nb_flag;
+
+	nb_flag = count_flag(tds->arg) +1;
+	if(!(tds->arg[nb_flag]))
+		return;
+	while(tds->arg[nb_flag])
+	{
+		printf("%s", tds->arg[nb_flag]);
+		nb_flag++;
+		if(tds->arg[nb_flag])
 			printf(" ");
-		i++;
 	}
-}
-
-static	void	write_flag_str(char **arg)
-{
-	int	i;
-
-	i = 1;
-	while (arg[i])
-	{
-		if (ft_strcmp(arg[i], "-n") != 0)
-		{
-			write_str(arg + i);
-			break ;
-		}
-		i++;
-	}
-}
-
-static	void	count_setup(char **arg, int *nb_flag, int *nb_arg)
-{
-	int	i;
-	int	nb_arg_no_flag;
-
-	nb_arg_no_flag = 0;
-	(*nb_flag) = 0;
-	i = 1;
-	while (arg[i])
-	{
-		if (ft_strlen(arg[i]) == 2 && arg[i][0] == '-' && arg[i][1] == 'n')
-		{
-			if (nb_arg_no_flag == 0)
-				(*nb_flag)++;
-		}
-		else
-			nb_arg_no_flag += 1;
-		i++;
-	}
-	(*nb_arg) = i;
 }
 
 void	echo_cmd(t_tds *tds)
 {
-	int	nb_flag;
 	int	nb_arg;
+	int i;
 
-	count_setup(tds->arg, &nb_flag, &nb_arg);
-	if (nb_arg == 1)
-		write(1, "\n", 1);
+	if(!tds->arg[1])
+		ft_printf("\n");
 	else
 	{
-		if (nb_flag == 0)
-		{
-			write_str(tds->arg +1);
+		if(is_flag(tds->arg[1]) == true)
+			write_with_flag(tds);
+		else
+		{	i = 1;
+			while(tds->arg[i])
+			{
+				printf("%s", tds->arg[i]);
+				i++;
+				if(tds->arg[i])
+					printf(" ");
+			}
 			printf("\n");
 		}
-		else
-			write_flag_str(tds->arg);
+			
 	}
 	tds->code_exit = 0;
 }
