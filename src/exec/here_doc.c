@@ -14,6 +14,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include <readline/readline.h>
+#include <signal.h>
 
 static int	heredoc_name(t_tds *tds)
 {
@@ -88,6 +89,8 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 	while (1)
 	{
 		buf = readline("> ");
+		// if(g_status_signal == 1)
+			// break;
 		if (!buf)
 			break ;
 		if (ft_strncmp(buf, stop, ft_strlen(stop) + 1) == 0)
@@ -109,6 +112,7 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		return ;
 	if (!tds->left_root)
 	{
+		close(tds->fd_r);
 		unlink(tds->infile);
 		free(tds->infile);
 		return ;
