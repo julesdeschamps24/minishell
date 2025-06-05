@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 18:58:27 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/05 15:19:45 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,11 @@ static void	child_process(t_tds *tds, t_data *data)
 		}
 		else
 		{
-			if (do_access(path, tds->cmd) == 1)
+			if (do_access(path, tds->arg[0]) == 1)
 				execve(path, tds->arg, data->env);
-			ft_printf_err("%s: No such file or directory\n", tds->cmd);
+			if(ft_strcmp("$PWD", tds->cmd) == 0)
+				exit(126);
+			ft_printf_err("%s: No such file or directory\n", tds->arg[0]);
 			exit(127);
 		}
 	}
