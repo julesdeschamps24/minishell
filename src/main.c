@@ -6,7 +6,7 @@
 /*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:47:32 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:47:33 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/03 22:53:02 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ int	main(int ac, char **av, char **env)
 	(void)av;
 	if (ac != 1)
 		return (error_msg(ARG_NUMBER, NULL, 0));
+	signal_init();
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
 		return (1);
 	if (init_data(data, env) == 1)
 		return (error_msg(MEM_ALLOC_MSG, data, 1));
-	signal_init();
 	code = prompt_display(data);
 	return (code);
 }
