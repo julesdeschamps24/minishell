@@ -132,9 +132,8 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 	if (g_status_signal != 0)
 	{
 		close(tds->fd_r);
-		unlink(tds->infile);
-		free(tds->infile);
-		tds_exec(tds, data);
+		if (tds->left_root != NULL)
+			free(tds->left_root->infile);
 		return ;
 	}
 	close(tds->fd_r);
