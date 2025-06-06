@@ -13,6 +13,7 @@
 #include "libft.h"
 #include "free.h"
 #include "minishell.h"
+#include <readline/history.h>
 #include <sys/wait.h>
 
 static t_data	*init_subshell_data(char **env)
@@ -40,6 +41,7 @@ static int	child_process(char *str, t_data *data)
 	if (handle_command(str, isolated) == 1)
 		return (1);
 	exit_code = isolated->exit_code;
+	clear_history();
 	free_data(isolated);
 	free_data(data);
 	exit(exit_code);
