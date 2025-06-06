@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   update_fd.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:31 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:43:31 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/06 18:35:32 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ static	int	change_inf_out(t_tds *tds, t_data *data)
 	if (tds->infile)
 	{
 		tds->infile = ft_strjoin(data->pwd, tds->infile);
-		tds->fd_r = open(tds->infile, O_RDONLY | O_CREAT, S_IRUSR | S_IWUSR);
+		tds->fd_r = open(tds->infile, O_RDONLY | S_IRUSR | S_IWUSR);
 		if (tds->fd_r == -1)
 		{
-			perror("open");
+			perror(tds->infile);
 			return (false);
 		}
 	}
@@ -30,7 +30,7 @@ static	int	change_inf_out(t_tds *tds, t_data *data)
 		tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
 		if (tds->fd_w == -1)
 		{
-			perror("open");
+			perror(tds->outfile);
 			return (false);
 		}
 	}
