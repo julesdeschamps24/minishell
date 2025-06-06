@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:00 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/06 18:09:03 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/06 18:50:50 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,8 @@ static	void	infile_no_cmd(t_tds *tds, t_data *data)
 		fd = open(path, O_RDONLY);
 		if (fd == -1)
 		{
-			printf("%s: No such file or directory\n", tds->cmd);
+			write(2, tds->cmd, ft_strlen(tds->cmd));
+			error_msg(": No such file or directory", NULL, 0);
 			tds->code_exit = 1;
 			return ;
 		}
