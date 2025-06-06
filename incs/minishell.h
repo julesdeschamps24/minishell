@@ -226,4 +226,6 @@ bool				is_no_cmd(t_tds *tds);
 int					subshell(char *str, t_data *data, t_tds *tds);
 bool				change_fd(t_tds *tds, t_data *data);
 
+void sig_init_heredoc(void);
+void	signal_init(void);
 #endif

@@ -12,6 +12,7 @@
 
 #include "libft.h"
 #include "minishell.h"
+#include <fcntl.h>
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
@@ -33,6 +34,7 @@ void	signal_init(void)
 	struct sigaction	sa_int;
 	struct sigaction	sa_quit;
 
+	g_status_signal = 0;
 	memset(&sa_int, 0, sizeof(sa_int));
 	sa_int.sa_handler = int_handler;
 	if (sigaction(SIGINT, &sa_int, NULL) == -1)
@@ -47,6 +49,28 @@ void	signal_init(void)
 	if (sigaction(SIGQUIT, &sa_quit, NULL) == -1)
 	{
 		perror("sigaction(SIGQUIT)");
+		exit(EXIT_FAILURE);
+	}
+}
+
+void heredoc_handler(int sig)
+{
+	write(2, "\n", 1);
+	if(sig == SIGINT)
+	{
+		g_status_signal = 1;
+		close(STDIN_FILENO);
+	}
+}
+
+void sig_init_heredoc(void)
+{
+	struct sigaction	sa;
+	memset(&sa, 0, sizeof(sa));
+	sa.sa_handler = heredoc_handler;
+	if (sigaction(SIGINT, &sa, NULL) == -1)
+	{
+		perror("sigaction(SIGINT)");
 		exit(EXIT_FAILURE);
 	}
 }

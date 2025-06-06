@@ -13,8 +13,12 @@
 #include "expand.h"
 #include "libft.h"
 #include "minishell.h"
+#include "signal.h"
 #include <readline/readline.h>
 #include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 static int	heredoc_name(t_tds *tds)
 {
@@ -83,14 +87,20 @@ static int	write_heredoc(char *buf, t_tds *tds, t_data *data)
 static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 {
 	char	*buf;
+	int		fd_stdin;
 
+	fd_stdin = dup(STDIN_FILENO);
+	sig_init_heredoc();
 	if (heredoc_name(tds) == 1)
 		return (1);
 	while (1)
 	{
 		buf = readline("> ");
-		// if(g_status_signal == 1)
-			// break;
+		if (g_status_signal != 0)
+		{
+			dup2(fd_stdin, STDIN_FILENO);
+			break ;
+		}
 		if (!buf)
 			break ;
 		if (ft_strncmp(buf, stop, ft_strlen(stop) + 1) == 0)
@@ -99,8 +109,12 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 			break ;
 		}
 		if (write_heredoc(buf, tds, data) == 1)
+		{
+			close(fd_stdin);
 			return (1);
+		}
 	}
+	close(fd_stdin);
 	return (0);
 }
 
@@ -116,6 +130,14 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		unlink(tds->infile);
 		free(tds->infile);
 		return ;
+	}
+	if(g_status_signal != 0)
+	{
+		close(tds->fd_r);
+		unlink(tds->infile);
+		free(tds->infile);
+		tds_exec(tds, data);
+		return;
 	}
 	close(tds->fd_r);
 	tds_exec(tds->left_root, data);
