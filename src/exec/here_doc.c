@@ -63,7 +63,7 @@ static bool	is_expand(char *str)
 	return (false);
 }
 
-static int	write_heredoc(char *buf, t_tds *tds, t_data *data)
+static int	write_heredoc(char *buf, t_tds *tds, t_data *data, int fd)
 {
 	int		size;
 	bool	valid;
@@ -74,7 +74,10 @@ static int	write_heredoc(char *buf, t_tds *tds, t_data *data)
 	{
 		buf = expand_heredoc(buf, data, &valid, &size);
 		if (valid == false)
+		{
+			close(fd);
 			return (1);
+		}
 		write(tds->fd_r, buf, size);
 	}
 	else
@@ -89,30 +92,25 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 	char	*buf;
 	int		fd_stdin;
 
-	fd_stdin = dup(STDIN_FILENO);
 	sig_init_heredoc();
+	fd_stdin = dup(STDIN_FILENO);
 	if (heredoc_name(tds) == 1)
 		return (1);
 	while (1)
 	{
 		buf = readline("> ");
-		if (g_status_signal != 0)
+		if (g_status_signal != 0 || !buf)
 		{
 			dup2(fd_stdin, STDIN_FILENO);
 			break ;
 		}
-		if (!buf)
-			break ;
 		if (ft_strncmp(buf, stop, ft_strlen(stop) + 1) == 0)
 		{
 			free(buf);
 			break ;
 		}
-		if (write_heredoc(buf, tds, data) == 1)
-		{
-			close(fd_stdin);
+		if (write_heredoc(buf, tds, data, fd_stdin) == 1)
 			return (1);
-		}
 	}
 	close(fd_stdin);
 	return (0);
@@ -131,13 +129,13 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		free(tds->infile);
 		return ;
 	}
-	if(g_status_signal != 0)
+	if (g_status_signal != 0)
 	{
 		close(tds->fd_r);
 		unlink(tds->infile);
 		free(tds->infile);
 		tds_exec(tds, data);
-		return;
+		return ;
 	}
 	close(tds->fd_r);
 	tds_exec(tds->left_root, data);
