@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_infile.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:00 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:43:04 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/06 18:09:03 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ bool	is_no_cmd(t_tds *tds)
 
 static	bool	forward_info_infile(t_tds *tds)
 {
-	if (tds->is_in_outfile == true)
+	if (tds->is_in_outfile == true || tds->is_near_pipe == true)
 	{
 		tds->left_root->fd_w = tds->fd_w;
 		tds->left_root->is_in_outfile = true;
