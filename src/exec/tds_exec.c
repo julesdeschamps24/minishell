@@ -79,7 +79,6 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 		redir_count--;
 		if(tds->code_exit != 0)
 		{
-			printf("%s\n", tds->cmd);
 			save->code_exit = tds->code_exit;
 			save = tds;
 			save->code_exit = tds->code_exit;
@@ -96,11 +95,14 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			{
 				last->left_root->infile = tds->infile;
 				last->left_root->fd_r = tds->fd_r;
-				if(last->left_root->cat == IS_HEREDOC)
+				if(last->cat == IS_HEREDOC)
 					last->left_root->is_here_doc = true;
 			}
 			else if(tds->cat == IS_HEREDOC)
+			{
+				unlink(tds->infile);
 				free(tds->infile);
+			}
 			tds = last;
 			break ;
 		}
