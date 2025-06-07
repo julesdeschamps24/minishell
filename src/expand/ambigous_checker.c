@@ -54,6 +54,7 @@ int	var_ambigous_checker(char *str, t_data *data, t_tds *tds)
 			if (var_loc == -1)
 			{
 				tds->is_ambigous = true;
+				tds->code_exit = 1;
 				return (0);
 			}
 			result = is_var_splited(data, var_loc, name_size(&str[i]));
