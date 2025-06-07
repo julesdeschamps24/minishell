@@ -94,6 +94,8 @@ static void	built_in_no_fork(t_tds *tds, t_data *data)
 
 void	manage_cmd(t_tds *tds, t_data *data)
 {
+	if(tds->code_exit != 0)
+		return;
 	if (expand_monitoring(tds, data) == 1)
 	{
 		tds->code_exit = 1;

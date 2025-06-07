@@ -77,6 +77,19 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			return (tds);
 		i = 0;
 		redir_count--;
+		if(tds->code_exit != 0)
+		{
+			printf("%s\n", tds->cmd);
+			save->code_exit = tds->code_exit;
+			save = tds;
+			save->code_exit = tds->code_exit;
+			while (tds->left_root && tds->cat != IS_CMD && is_redirection(tds->cat) == true)
+				tds = tds->left_root;
+			if(tds->left_root == NULL)
+				return (tds);
+			tds->left_root->code_exit = save->code_exit;
+			return (tds);
+		}
 		if (i == redir_count)
 		{
 			if (last->left_root)
@@ -88,7 +101,7 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			}
 			else if(tds->cat == IS_HEREDOC)
 				free(tds->infile);
-			tds = last->left_root;
+			tds = last;
 			break ;
 		}
 		if (tds->cat == IS_HEREDOC)
@@ -114,8 +127,10 @@ int	tds_exec(t_tds *tds, t_data *data)
 		tds->code_exit = 130;
 		return (1);
 	}
-	if (tds == NULL)
+	if (tds->left_root == NULL && is_redirection(tds->cat) == true)
 		return (0);
+	if(is_redirection(tds->cat) == true)
+		tds = tds->left_root;
 	if (tds->cat == IS_OR || tds->cat == IS_AND || tds->cat == IS_PIPE)
 		data->is_op = true;
 	managers[tds->cat](tds, data);
