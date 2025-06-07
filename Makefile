@@ -59,6 +59,7 @@ EXEC = tds_exec.c \
 	manage_append.c \
 	here_doc.c \
 	check_path.c \
+	assign_redirection.c \
 	subshell.c 
 
 FREE = exit_free.c \

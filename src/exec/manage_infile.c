@@ -10,11 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "error.h"
+#include "expand.h"
+#include "free.h"
 #include "libft.h"
 #include "minishell.h"
-#include "error.h"
-#include "free.h"
-#include "expand.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 bool	is_no_cmd(t_tds *tds)
 {
@@ -33,101 +35,37 @@ bool	is_no_cmd(t_tds *tds)
 	return (true);
 }
 
-static	bool	forward_info_infile(t_tds *tds)
-{
-	if (tds->is_in_outfile == true || tds->is_near_pipe == true)
-	{
-		tds->left_root->fd_w = tds->fd_w;
-		tds->left_root->is_in_outfile = true;
-		if (tds->outfile)
-		{
-			tds->left_root->outfile = ft_strdup(tds->outfile);
-			if (tds->left_root->outfile == NULL)
-				return (false);
-		}
-	}
-	if (tds->left_root->is_here_doc)
-		tds->left_root->is_here_doc = tds->is_here_doc;
-	return (true);
-}
-
-static	bool	create_fake_infile(t_data *data, t_tds *tds)
-{
-	char	*file;
-	int		fd;
-
-	file = ft_strjoin(data->pwd, tds->cmd);
-	if (!file)
-		return (false);
-	fd = open(file, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
-	if (fd == -1)
-		return (false);
-	close(fd);
-	tds->left_root->infile = ft_strdup(tds->infile);
-	if (tds->left_root->infile == NULL)
-		return (false);
-	return (true);
-}
-
-static	bool	update_redir_infile(t_tds *tds, t_data *data)
-{
-	tds->left_root->is_near_pipe = tds->is_near_pipe;
-	if (tds->is_in_infile == false)
-	{
-		tds->left_root->infile = ft_strdup(tds->cmd);
-		if (tds->left_root->infile == NULL)
-			return (false);
-	}
-	else
-	{
-		if (create_fake_infile(data, tds) == false)
-			return (false);
-	}
-	tds->left_root->is_in_infile = true;
-	if (forward_info_infile(tds) == false)
-		return (false);
-	return (true);
-}
-
-static	void	infile_no_cmd(t_tds *tds, t_data *data)
+static void	get_infile(t_tds *tds)
 {
 	int		fd;
 	char	max_path[PATH_MAX];
 	char	*path;
+	char *tmp;
 
-		if (getcwd(max_path, PATH_MAX) == NULL)
-		{
-			tds->code_exit = -1;
-			return ;
-		}
-		path = ft_strjoin(max_path, "/");
-		path = ft_strjoin(path, tds->cmd);
-		fd = open(path, O_RDONLY);
-		if (fd == -1)
-		{
-			ft_printf_err("%s : No such file or directory\n");
-			tds->code_exit = 1;
-			return ;
-		}
-		close(fd);
-		tds->code_exit = 0;
+	if (getcwd(max_path, PATH_MAX) == NULL)
+	{
+		tds->code_exit = -1;
 		return ;
+	}
+	tmp = ft_strjoin(max_path, "/");
+	path = ft_strjoin(tmp, tds->cmd);
+	free(tmp);
+	fd = open(path, O_RDONLY);
+	free(path);
+	if (fd == -1)
+	{
+		ft_printf_err("%s : No such file or directory\n", tds->cmd);
+		tds->code_exit = 1;
+		return ;
+	}
+	close(fd);
+	tds->code_exit = 0;
+	return ;
 }
 
 void	manage_infile(t_tds *tds, t_data *data)
 {
 	if (expand_monitoring(tds, data) == 1)
 		return ;
-	if (is_no_cmd(tds) == true)
-	{
-		infile_no_cmd(tds, data);
-		return ;
-	}
-	if (update_redir_infile(tds, data) == true)
-	{
-		if (tds->is_near_pipe == false)
-			tds->code_exit = tds->left_root->code_exit;
-	}
-	else
-		tds->code_exit = -1;
+	get_infile(tds);
 }
