@@ -32,18 +32,7 @@ static int	heredoc_name(t_tds *tds)
 			return (1);
 		tds->fd_r = open(tds->infile, O_WRONLY | O_CREAT | O_EXCL, 0644);
 		if (tds->fd_r != -1 && tds->fd_r != EEXIST)
-		{
-			if (tds->left_root != NULL)
-			{
-				tds->left_root->is_here_doc = true;
-				tds->left_root->fd_r = tds->fd_r;
-				tds->left_root->infile = ft_strdup(tds->infile);
-				free(tds->infile);
-				if (!tds->left_root->infile)
-					return (1);
-			}
 			break ;
-		}
 		free(tds->infile);
 	}
 	return (0);
@@ -122,20 +111,12 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		return ;
 	if (heredoc_data(tds->cmd, tds, data) == 1)
 		return ;
-	if (!tds->left_root)
+	if (g_status_signal != 0)
 	{
 		close(tds->fd_r);
 		unlink(tds->infile);
 		free(tds->infile);
 		return ;
 	}
-	if (g_status_signal != 0)
-	{
-		close(tds->fd_r);
-		if (tds->left_root != NULL)
-			free(tds->left_root->infile);
-		return ;
-	}
 	close(tds->fd_r);
-	tds_exec(tds->left_root, data);
 }

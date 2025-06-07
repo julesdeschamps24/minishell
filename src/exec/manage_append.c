@@ -61,7 +61,7 @@ void	manage_append(t_tds *tds, t_data *data)
 {
 	if (update_redir_append(tds, data) == true)
 	{
-		tds_exec(tds->left_root, data);
+		// tds_exec(tds->left_root, data);
 		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
 	}

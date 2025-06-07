@@ -10,7 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
+#include "error.h"
+#include "free.h"
 #include "expand.h"
 
 bool	is_no_cmd(t_tds *tds)
@@ -92,10 +95,10 @@ static	void	infile_no_cmd(t_tds *tds, t_data *data)
 	char	max_path[PATH_MAX];
 	char	*path;
 
-	if (tds->left_root && data->is_op == false)
-		tds_exec(tds->left_root, data);
-	else
-	{
+	// if (tds->left_root && data->is_op == false)
+		// tds_exec(tds->left_root, data);
+	// else
+	// {
 		if (getcwd(max_path, PATH_MAX) == NULL)
 		{
 			tds->code_exit = -1;
@@ -106,15 +109,14 @@ static	void	infile_no_cmd(t_tds *tds, t_data *data)
 		fd = open(path, O_RDONLY);
 		if (fd == -1)
 		{
-			write(2, tds->cmd, ft_strlen(tds->cmd));
-			error_msg(": No such file or directory", NULL, 0);
+			ft_printf_err("%s : No such file or directory\n");
 			tds->code_exit = 1;
 			return ;
 		}
 		close(fd);
 		tds->code_exit = 0;
 		return ;
-	}
+	// }
 }
 
 void	manage_infile(t_tds *tds, t_data *data)
@@ -128,7 +130,7 @@ void	manage_infile(t_tds *tds, t_data *data)
 	}
 	if (update_redir_infile(tds, data) == true)
 	{
-		tds_exec(tds->left_root, data);
+		// tds_exec(tds->left_root, data);
 		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
 	}

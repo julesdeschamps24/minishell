@@ -228,4 +228,5 @@ bool				change_fd(t_tds *tds, t_data *data);
 
 void sig_init_heredoc(void);
 void	signal_init(void);
+bool	is_redirection(t_cat cat);
 #endif

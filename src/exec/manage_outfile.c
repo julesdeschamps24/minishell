@@ -56,10 +56,10 @@ static	void	outfile_no_cmd(t_tds *tds, t_data *data)
 	char	max_path[PATH_MAX];
 	char	*path;
 
-	if (tds->left_root && data->is_op == false)
-		tds_exec(tds->left_root, data);
-	else
-	{
+	// if (tds->left_root && data->is_op == false)
+		// tds_exec(tds->left_root, data);
+	// else
+	// {
 		if (getcwd(max_path, PATH_MAX) == NULL)
 		{
 			tds->code_exit = -1;
@@ -76,7 +76,7 @@ static	void	outfile_no_cmd(t_tds *tds, t_data *data)
 		tds->code_exit = 0;
 		close(fd);
 		return ;
-	}
+	// }
 	if (getcwd(max_path, PATH_MAX) == NULL)
 	{
 		tds->code_exit = -1;
@@ -126,7 +126,7 @@ void	manage_outfile(t_tds *tds, t_data *data)
 	}
 	if (update_redir_outfile(tds, data) == true)
 	{
-		tds_exec(tds->left_root, data);
+		// tds_exec(tds->left_root, data);
 		if (tds->is_near_pipe == false)
 			tds->code_exit = tds->left_root->code_exit;
 	}
