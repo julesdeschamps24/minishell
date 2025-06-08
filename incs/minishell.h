@@ -62,6 +62,7 @@ typedef struct s_tds
 	bool			is_exit;
 	bool			is_here_doc;
 	bool			heredoc_expand;
+	bool			is_append;
 	bool			is_near_pipe;
 	bool			is_in_outfile;
 	bool			is_in_infile;
