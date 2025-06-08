@@ -59,8 +59,32 @@ static void	child_process(t_tds *tds, t_data *data)
 			if (do_access(path, tds->arg[0]) == 1)
 				execve(path, tds->arg, data->env);
 			if (ft_strcmp("$PWD", tds->cmd) == 0)
+			{
+				if (tds->is_here_doc == true)
+				{
+					unlink(tds->infile);
+					free(tds->infile);
+				}
+				if (tds->outfile)
+					free(tds->outfile);
+				if (tds->infile)
+					free(tds->infile);
+				free_tds(data->tds);
+				free_data(data);
 				exit(126);
+			}
+			if (tds->is_here_doc == true)
+			{
+				unlink(tds->infile);
+				free(tds->infile);
+			}
+			if (tds->outfile)
+				free(tds->outfile);
+			if (tds->infile)
+				free(tds->infile);
 			ft_printf_err("%s: No such file or directory\n", tds->arg[0]);
+			free_tds(data->tds);
+			free_data(data);
 			exit(127);
 		}
 	}
