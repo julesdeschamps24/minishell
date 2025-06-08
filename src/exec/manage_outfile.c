@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 static void	update_outfile(t_tds *tds)
@@ -32,7 +33,8 @@ static void	update_outfile(t_tds *tds)
 	free(path);
 	if (fd == -1)
 	{
-		tds->code_exit = 0;
+		perror(tds->cmd);
+		tds->code_exit = 1;
 		return ;
 	}
 	tds->code_exit = 0;
