@@ -18,6 +18,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+char *full_path(char *s, char *tmp)
+{
+	char *path;
+
+	if(s[0] != '/')
+		path = ft_strjoin(tmp, s);
+	else
+		path = ft_strdup(s);
+	return (path);
+}
+
 static void	get_infile(t_tds *tds)
 {
 	int		fd;
@@ -31,7 +42,7 @@ static void	get_infile(t_tds *tds)
 		return ;
 	}
 	tmp = ft_strjoin(max_path, "/");
-	path = ft_strjoin(tmp, tds->cmd);
+	path = full_path(tds->cmd, tmp);
 	free(tmp);
 	fd = open(path, O_RDONLY);
 	free(path);

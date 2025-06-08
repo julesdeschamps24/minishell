@@ -45,10 +45,7 @@ static t_tds	*update_tds_index(t_tds *tds, int *rc)
 	return (tds);
 }
 
-// static t_tds 	*fix_good_order(t_tds *tds, t_tds *last, t_data *data, int redir_count)
-// {}
-
-static t_tds *redirection_error(t_tds *tds, t_tds *start)
+static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 {
 	start->code_exit = tds->code_exit;
 	while (tds->left_root && tds->left_root->cat != IS_CMD
@@ -66,6 +63,31 @@ void	update_outfile(t_tds *tds, t_tds *last)
 	{
 		last->left_root->outfile = tds->outfile;
 		last->left_root->fd_w = tds->fd_w;
+	}
+}
+
+void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
+{
+	if (last->left_root)
+	{
+		last->left_root->infile = tds->infile;
+		last->left_root->fd_r = tds->fd_r;
+		if (tds == start && tds->cat == IS_HEREDOC)
+		{
+			last->left_root->is_here_doc = true;
+		}
+		else if (tds->cat == IS_HEREDOC)
+		{
+			close(tds->fd_r);
+			unlink(tds->infile);
+			free(tds->infile);
+		}
+	}
+	else if (tds->cat == IS_HEREDOC)
+	{
+		close(tds->fd_r);
+		unlink(tds->infile);
+		free(tds->infile);
 	}
 }
 
@@ -91,30 +113,9 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			return (redirection_error(tds, start));
 		if (tds->cat == IS_OUTFILE || tds->cat == IS_APPEND)
 			update_outfile(tds, last);
-		if (redir_count == 0)
-		{
-			if (last->left_root)
-			{
-				last->left_root->infile = tds->infile;
-				last->left_root->fd_r = tds->fd_r;
-				if (last->cat == IS_HEREDOC)
-					last->left_root->is_here_doc = true;
-			}
-			else if (tds->cat == IS_HEREDOC)
-			{
-				unlink(tds->infile);
-				free(tds->infile);
-			}
-			tds = last;
-			break ;
-		}
-		if (tds->cat == IS_HEREDOC)
-		{
-			close(tds->fd_r);
-			unlink(tds->infile);
-			free(tds->infile);
-		}
+		if (tds->cat == IS_INFILE || tds->cat == IS_HEREDOC)
+			update_infile(tds, last, start);
 		tds = start;
 	}
-	return (tds);
+	return (last);
 }

@@ -27,7 +27,7 @@ static void	update_outfile(t_tds *tds)
 		return ;
 	}
 	tmp = ft_strjoin(max_path, "/");
-	path = ft_strjoin(tmp, tds->cmd);
+	path = full_path(tds->cmd, tmp);
 	free(tmp);
 	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	free(path);

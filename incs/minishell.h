@@ -122,6 +122,8 @@ int					check_first_tok(t_token *tok, int valid);
 int					assign_sub(t_token *tok, int valid);
 int					tree_setup(t_token *args, t_data *data);
 int					init_tds(t_data *data, t_token *tok);
+char *full_path(char *s, char *tmp);
+
 // void printTree(t_token *root, int level);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 t_token				*built_tree(t_token *head, t_token *tail);
