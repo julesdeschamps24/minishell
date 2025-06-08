@@ -60,6 +60,15 @@ static t_tds *redirection_error(t_tds *tds, t_tds *start)
 	return (tds);
 }
 
+void	update_outfile(t_tds *tds, t_tds *last)
+{
+	if (last->left_root)
+	{
+		last->left_root->outfile = tds->outfile;
+		last->left_root->fd_w = tds->fd_w;
+	}
+}
+
 t_tds	*set_redirection(t_tds *tds, t_data *data)
 {
 	int					redir_count;
@@ -80,6 +89,8 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			return (tds);
 		if (tds->code_exit != 0)
 			return (redirection_error(tds, start));
+		if (tds->cat == IS_OUTFILE || tds->cat == IS_APPEND)
+			update_outfile(tds, last);
 		if (redir_count == 0)
 		{
 			if (last->left_root)

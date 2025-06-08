@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <stdlib.h>
 
 static	bool	forward_info(t_tds *tds)
 {
@@ -50,44 +51,26 @@ static	bool	create_fake_outfile(t_data *data, t_tds *tds)
 
 // Est-ce que c'est pas tds->code_exit = -1 si on ne peut pas open ? comme dans les infiles 
 
-static	void	outfile_no_cmd(t_tds *tds, t_data *data)
+static	void	outfile_no_cmd(t_tds *tds)
 {
 	int		fd;
 	char	max_path[PATH_MAX];
 	char	*path;
+	char *tmp;
 
-	// if (tds->left_root && data->is_op == false)
-		// tds_exec(tds->left_root, data);
-	// else
-	// {
-		if (getcwd(max_path, PATH_MAX) == NULL)
-		{
-			tds->code_exit = -1;
-			return ;
-		}
-		path = ft_strjoin(max_path, "/");
-		path = ft_strjoin(path, tds->cmd);
-		fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-		if (fd == -1)
-		{
-			tds->code_exit = 0;
-			return ;
-		}
-		tds->code_exit = 0;
-		close(fd);
-		return ;
-	// }
 	if (getcwd(max_path, PATH_MAX) == NULL)
 	{
 		tds->code_exit = -1;
 		return ;
 	}
-	path = ft_strjoin(max_path, "/");
-	path = ft_strjoin(path, tds->cmd);
+	tmp = ft_strjoin(max_path, "/");
+	path = ft_strjoin(tmp, tds->cmd);
+	free(tmp);
 	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	free(path);
 	if (fd == -1)
 	{
-		tds->code_exit = 1;
+		tds->code_exit = 0;
 		return ;
 	}
 	tds->code_exit = 0;
@@ -119,17 +102,17 @@ void	manage_outfile(t_tds *tds, t_data *data)
 {
 	if (expand_monitoring(tds, data) == 1)
 		return ;
-	if (is_no_cmd(tds) == true)
-	{
-		outfile_no_cmd(tds, data);
-		return ;
-	}
-	if (update_redir_outfile(tds, data) == true)
-	{
+	// if (is_no_cmd(tds) == true)
+	// {
+	outfile_no_cmd(tds);
+		// return ;
+	// }
+	// if (update_redir_outfile(tds, data) == true)
+	// {
 		// tds_exec(tds->left_root, data);
-		if (tds->is_near_pipe == false)
-			tds->code_exit = tds->left_root->code_exit;
-	}
-	else
-		tds->code_exit = -1;
+		// if (tds->is_near_pipe == false)
+			// tds->code_exit = tds->left_root->code_exit;
+	// }
+	// else
+		// tds->code_exit = -1;
 }
