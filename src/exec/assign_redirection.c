@@ -2,6 +2,7 @@
 #include "minishell.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 static int	counter_for_redirection(t_tds *tds)
@@ -57,12 +58,17 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 	return (tds);
 }
 
-void	update_outfile(t_tds *tds, t_tds *last)
+void	update_outfile(t_tds *tds, t_tds *last, t_tds *start)
 {
 	if (last->left_root)
 	{
-		last->left_root->outfile = tds->cmd;
-		last->left_root->fd_w = tds->fd_w;
+		if(tds == start)
+		{
+			if(tds->cat == IS_APPEND)
+				tds->left_root->is_append = true;
+			last->left_root->outfile = strdup(tds->cmd);
+			last->left_root->fd_w = tds->fd_w;
+		}
 	}
 }
 
@@ -70,12 +76,11 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 {
 	if (last->left_root)
 	{
-		if(tds->cat == IS_INFILE)
-			last->left_root->infile = tds->cmd;
-		if(tds->cat == IS_HEREDOC)
-			last->left_root->infile = tds->infile;
-		if (tds == start && tds->cat == IS_HEREDOC)
+		if(tds->cat == IS_INFILE && tds == start)
+			last->left_root->infile = strdup(tds->cmd);
+		if(tds->cat == IS_HEREDOC && tds == start)
 		{
+			last->left_root->infile = tds->infile;
 			last->left_root->is_here_doc = true;
 		}
 		else if (tds->cat == IS_HEREDOC)
@@ -114,7 +119,7 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 		if (tds->code_exit != 0)
 			return (redirection_error(tds, start));
 		if (tds->cat == IS_OUTFILE || tds->cat == IS_APPEND)
-			update_outfile(tds, last);
+			update_outfile(tds, last, start);
 		if (tds->cat == IS_INFILE || tds->cat == IS_HEREDOC)
 			update_infile(tds, last, start);
 		tds = start;

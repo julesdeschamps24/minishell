@@ -38,7 +38,10 @@ static int	change_inf_out(t_tds *tds, t_data *data)
 		free(tds->outfile);
 		tds->outfile = ft_strjoin(data->pwd, tmp);
 		free(tmp);
-		tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
+		if(tds->is_append == true)
+			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		else
+			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
 		if (tds->fd_w == -1)
 		{
 			perror(tds->outfile);
@@ -56,16 +59,15 @@ bool	change_fd(t_tds *tds, t_data *data)
 	{
 		dup2(tds->fd_r, STDIN_FILENO);
 		close(tds->fd_r);
+		if (tds->is_here_doc == true)
+			unlink(tds->infile);
+		free(tds->infile);
 	}
 	if (tds->fd_w != -2)
 	{
 		dup2(tds->fd_w, STDOUT_FILENO);
 		close(tds->fd_w);
-	}
-	if (tds->is_here_doc == true)
-	{
-		unlink(tds->infile);
-		free(tds->infile);
+		free(tds->outfile);
 	}
 	if (tds->fd_to_close != -2)
 		close(tds->fd_to_close);

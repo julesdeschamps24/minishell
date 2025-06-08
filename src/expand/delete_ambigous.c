@@ -58,7 +58,7 @@ void	add_is_ambigous(t_tds *it, t_tds *head)
 			add_is_ambigous(it->right_root, head);
 	}
 	if ((head->cat == IS_APPEND || head->cat == IS_OUTFILE
-			|| head->cat == IS_INFILE || head->cat == IS_HEREDOC)
+			|| head->cat == IS_INFILE)
 		&& it->is_ambigous == true)
 		head->is_ambigous = true;
 }
