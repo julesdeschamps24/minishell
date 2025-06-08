@@ -18,29 +18,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-bool	is_no_cmd(t_tds *tds)
-{
-	t_tds	*temp;
-	int		i;
-
-	i = 0;
-	temp = tds;
-	while (temp)
-	{
-		if (temp->cat == IS_CMD)
-			return (false);
-		temp = temp->left_root;
-		i++;
-	}
-	return (true);
-}
-
 static void	get_infile(t_tds *tds)
 {
 	int		fd;
 	char	max_path[PATH_MAX];
 	char	*path;
-	char *tmp;
+	char	*tmp;
 
 	if (getcwd(max_path, PATH_MAX) == NULL)
 	{
@@ -54,7 +37,7 @@ static void	get_infile(t_tds *tds)
 	free(path);
 	if (fd == -1)
 	{
-		ft_printf_err("%s : No such file or directory\n", tds->cmd);
+		perror(tds->cmd);
 		tds->code_exit = 1;
 		return ;
 	}
