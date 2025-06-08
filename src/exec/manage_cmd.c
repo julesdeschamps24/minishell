@@ -30,7 +30,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	}
 	if (is_built_in(tds, data) == false && !path)
 	{
-		if(tds->is_here_doc == true)
+		if (tds->is_here_doc == true)
 		{
 			unlink(tds->infile);
 			free(tds->infile);
@@ -54,7 +54,7 @@ static void	child_process(t_tds *tds, t_data *data)
 		{
 			if (do_access(path, tds->arg[0]) == 1)
 				execve(path, tds->arg, data->env);
-			if(ft_strcmp("$PWD", tds->cmd) == 0)
+			if (ft_strcmp("$PWD", tds->cmd) == 0)
 				exit(126);
 			ft_printf_err("%s: No such file or directory\n", tds->arg[0]);
 			exit(127);
@@ -94,8 +94,8 @@ static void	built_in_no_fork(t_tds *tds, t_data *data)
 
 void	manage_cmd(t_tds *tds, t_data *data)
 {
-	if(tds->code_exit != 0)
-		return;
+	if (tds->code_exit != 0)
+		return ;
 	if (expand_monitoring(tds, data) == 1)
 	{
 		tds->code_exit = 1;
@@ -106,7 +106,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	else
 	{
 		do_fork_cmd(tds, data);
-		if(tds->is_here_doc == true)
+		if (tds->is_here_doc == true)
 		{
 			unlink(tds->infile);
 			free(tds->infile);

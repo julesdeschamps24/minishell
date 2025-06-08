@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "free.h"
+#include "minishell.h"
 #include "tokenization.h"
 #include <readline/history.h>
 
@@ -23,13 +23,13 @@ int	prompt_display(t_data *data)
 	while (1)
 	{
 		input = readline("[minishell] > ");
-		if (!input || input == NULL)
+		if (input == NULL)
 		{
-			if (input == NULL)
-				printf("exit\n");
+			write(2, "exit\n", 5);
 			break ;
 		}
 		handle_command(input, data);
+		free(input);
 	}
 	clear_history();
 	exit_code = data->exit_code;

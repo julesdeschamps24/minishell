@@ -61,7 +61,7 @@ void	update_outfile(t_tds *tds, t_tds *last)
 {
 	if (last->left_root)
 	{
-		last->left_root->outfile = tds->outfile;
+		last->left_root->outfile = tds->cmd;
 		last->left_root->fd_w = tds->fd_w;
 	}
 }
@@ -70,8 +70,10 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 {
 	if (last->left_root)
 	{
-		last->left_root->infile = tds->infile;
-		last->left_root->fd_r = tds->fd_r;
+		if(tds->cat == IS_INFILE)
+			last->left_root->infile = tds->cmd;
+		if(tds->cat == IS_HEREDOC)
+			last->left_root->infile = tds->infile;
 		if (tds == start && tds->cat == IS_HEREDOC)
 		{
 			last->left_root->is_here_doc = true;

@@ -45,6 +45,5 @@ int	handle_command(char *input, t_data *data)
 		}
 	}
 	add_history(input);
-	free(input);
 	return (0);
 }
