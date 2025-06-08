@@ -62,12 +62,14 @@ bool	change_fd(t_tds *tds, t_data *data)
 		if (tds->is_here_doc == true)
 			unlink(tds->infile);
 		free(tds->infile);
+		tds->infile = NULL;
 	}
 	if (tds->fd_w != -2)
 	{
 		dup2(tds->fd_w, STDOUT_FILENO);
 		close(tds->fd_w);
 		free(tds->outfile);
+		tds->outfile = NULL;
 	}
 	if (tds->fd_to_close != -2)
 		close(tds->fd_to_close);
