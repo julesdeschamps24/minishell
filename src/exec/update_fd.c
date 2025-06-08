@@ -14,6 +14,7 @@
 #include "minishell.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 static int	change_inf_out(t_tds *tds, t_data *data)
 {

@@ -18,7 +18,7 @@ static int	counter_for_redirection(t_tds *tds)
 	return (i);
 }
 
-static t_tds	*last_tds_node(t_tds *tds)
+static t_tds	*last_tds_node(t_tds *tds, t_tds *start)
 {
 	t_tds	*tmp;
 
@@ -28,6 +28,11 @@ static t_tds	*last_tds_node(t_tds *tds)
 		tmp = tmp->left_root;
 		if (tmp != NULL && is_redirection(tmp->cat) == true)
 			tds = tds->left_root;
+	}
+	if(tds->left_root)
+	{
+		tds->left_root->fd_r = start->fd_r;
+		tds->left_root->fd_w = start->fd_w;
 	}
 	return (tds);
 }
@@ -108,7 +113,7 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 			manage_parenthesis, manage_append};
 
 	start = tds;
-	last = last_tds_node(tds);
+	last = last_tds_node(tds, start);
 	redir_count = counter_for_redirection(tds);
 	while (redir_count > 0)
 	{

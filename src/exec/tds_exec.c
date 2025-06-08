@@ -35,8 +35,6 @@ bool	is_redirection(t_cat cat)
 	return (false);
 }
 
-
-
 int	tds_exec(t_tds *tds, t_data *data)
 {
 	const manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
@@ -49,7 +47,8 @@ int	tds_exec(t_tds *tds, t_data *data)
 		tds->code_exit = 130;
 		return (1);
 	}
-	if ((tds->left_root == NULL && is_redirection(tds->cat) == true) || tds->code_exit != 0)
+	if ((tds->left_root == NULL && is_redirection(tds->cat) == true)
+		|| tds->code_exit != 0)
 		return (0);
 	if (is_redirection(tds->cat) == true)
 		tds = tds->left_root;
