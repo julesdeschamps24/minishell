@@ -41,7 +41,7 @@ void	add_var_content(char **str, t_env_expand env, t_data *data,
 	j = which_var(&env.var[1], data, i);
 	if (j < 0)
 	{
-		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"\'$ ",
+		if ((state == D_QUOTE_STATE && (size_t)ft_strchr("\"\'$ .",
 					env.var[1]) != 0) || (state == NORMAL
 				&& env.var[1] == '\0'))
 			(*str)[env.i] = '$';

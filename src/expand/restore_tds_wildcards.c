@@ -27,7 +27,10 @@ int	fill_redirection(t_wildcards *token, t_tds *tds)
 			return (-1);
 	}
 	else if (ft_strvlen(token->files) > 1)
+	{
 		tds->is_ambigous = true;
+		tds->code_exit = 1;
+	}
 	return (0);
 }
 

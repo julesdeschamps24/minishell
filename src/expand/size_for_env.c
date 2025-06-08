@@ -51,7 +51,7 @@ int	name_size(char *str)
 	size = 1;
 	if (str[0] == '$' && str[1] == '?')
 		return (2);
-	while ((size_t)ft_strchr("$ \'\"\\", str[size]) == 0)
+	while ((size_t)ft_strchr("$ \'\"\\.", str[size]) == 0)
 		size++;
 	return (size);
 }
@@ -63,7 +63,7 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 
 	i = 0;
 	size = 0;
-	if (((size_t)ft_strchr(" \'\"", env_name[0]) != 0 && state == D_QUOTE_STATE)
+	if (((size_t)ft_strchr(" \'\".", env_name[0]) != 0 && state == D_QUOTE_STATE)
 		|| env_name[0] == '\0')
 		return (1);
 	if (i == 0 && env_name[0] == '?')

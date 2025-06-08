@@ -18,24 +18,6 @@
 #include "tokenization.h"
 #include "wildcards.h"
 
-int	manage_ambigous_error(t_tds *it, t_tds *head, char *err_str)
-{
-	if (it->left_root != NULL)
-	{
-		if (is_in_cmd_root(head->cat) == false)
-			manage_ambigous_error(it->left_root, it, err_str);
-		else
-			manage_ambigous_error(it->left_root, head, err_str);
-	}
-	if (it->left_root == NULL && it->already_print != true)
-	{
-		it->is_ambigous = true;
-		ft_printf_err("%s : %s", err_str, AMBIGOUS_REDIR);
-	}
-	it->already_print = true;
-	return (0);
-}
-
 int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
 	char	*expand_str;

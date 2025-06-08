@@ -16,6 +16,7 @@
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
+#include <stdio.h>
 
 static int	is_var_splited(t_data *data, int var_loc, int name_size)
 {
@@ -39,6 +40,22 @@ static int	is_var_splited(t_data *data, int var_loc, int name_size)
 	return (0);
 }
 
+static int	is_ambigous(t_tds *tds)
+{
+	bool	amb;
+
+	if ((tds->cmd[0] != '\"' && tds->cmd[1] == '$') || tds->cmd[0] == '$')
+		amb = true;
+	else
+		amb = false;
+	if (amb == true)
+	{
+		tds->code_exit = 1;
+		tds->is_ambigous = true;
+	}
+	return (0);
+}
+
 int	var_ambigous_checker(char *str, t_data *data, t_tds *tds)
 {
 	int	i;
@@ -52,14 +69,13 @@ int	var_ambigous_checker(char *str, t_data *data, t_tds *tds)
 		{
 			var_loc = which_var(&str[i + 1], data, name_size(&str[i]));
 			if (var_loc == -1)
-			{
-				tds->is_ambigous = true;
-				tds->code_exit = 1;
-				return (0);
-			}
+				return (is_ambigous(tds));
 			result = is_var_splited(data, var_loc, name_size(&str[i]));
 			if (result == 2)
+			{
+				tds->code_exit = 1;
 				tds->is_ambigous = true;
+			}
 			if (result == 1)
 				return (1);
 		}

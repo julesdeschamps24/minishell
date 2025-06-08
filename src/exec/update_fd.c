@@ -10,14 +10,21 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
 #include <stdio.h>
+#include <stdlib.h>
 
-static	int	change_inf_out(t_tds *tds, t_data *data)
+static int	change_inf_out(t_tds *tds, t_data *data)
 {
+	char *tmp;
+
 	if (tds->infile)
 	{
-		tds->infile = ft_strjoin(data->pwd, tds->infile);
+		tmp = ft_strdup(tds->infile);
+		free(tds->infile);
+		tds->infile = ft_strjoin(data->pwd, tmp);
+		free(tmp);
 		tds->fd_r = open(tds->infile, O_RDONLY | S_IRUSR | S_IWUSR);
 		if (tds->fd_r == -1)
 		{
@@ -27,7 +34,10 @@ static	int	change_inf_out(t_tds *tds, t_data *data)
 	}
 	if (tds->outfile)
 	{
-		tds->outfile = ft_strjoin(data->pwd, tds->outfile);
+		tmp = ft_strdup(tds->outfile);
+		free(tds->outfile);
+		tds->outfile = ft_strjoin(data->pwd, tmp);
+		free(tmp);
 		tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
 		if (tds->fd_w == -1)
 		{

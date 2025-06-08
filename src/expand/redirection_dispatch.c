@@ -38,6 +38,8 @@ int	redirection_dispatch(char *str, t_data *data, t_tds *tds)
 			return (i);
 		}
 		free(tds->cmd);
+		tds->infile = NULL;
+		tds->outfile = NULL;
 		tds->cmd = expand_str;
 	}
 	remove_quotes(tds->cmd, NORMAL, 0, 0);
