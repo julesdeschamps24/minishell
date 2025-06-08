@@ -65,15 +65,15 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 
 void	update_outfile(t_tds *tds, t_tds *last, t_tds *start)
 {
+	//a supprimer
+	// last->left_root->fd_w = tds->fd_w;
 	if (last->left_root)
 	{
-		if(tds == start)
-		{
-			if(tds->cat == IS_APPEND)
-				tds->left_root->is_append = true;
-			last->left_root->outfile = strdup(tds->cmd);
-			last->left_root->fd_w = tds->fd_w;
-		}
+		if(last->left_root->outfile)
+			free(last->left_root->outfile);
+		last->left_root->outfile = strdup(tds->cmd);
+		if(tds == start && tds->cat == IS_APPEND)
+			tds->left_root->is_append = true;
 	}
 }
 
