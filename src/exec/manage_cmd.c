@@ -35,6 +35,10 @@ static void	child_process(t_tds *tds, t_data *data)
 			unlink(tds->infile);
 			free(tds->infile);
 		}
+		if (tds->outfile)
+			free(tds->outfile);
+		if (tds->infile)
+			free(tds->infile);
 		ft_printf_err("%s: command not found\n", tds->arg[0]);
 		free_tds(data->tds);
 		free_data(data);
@@ -112,9 +116,9 @@ void	manage_cmd(t_tds *tds, t_data *data)
 			free(tds->infile);
 			tds->infile = NULL;
 		}
-		if (tds->infile)
-			free(tds->infile);
 		if (tds->outfile)
 			free(tds->outfile);
+		if (tds->infile)
+			free(tds->infile);
 	}
 }
