@@ -50,7 +50,8 @@ static void	child_process(t_tds *tds, t_data *data)
 			exit(-1);
 		if (is_built_in(tds, data) == true)
 		{
-			free(path);
+			if(path)
+				free(path);
 			manage_built_in(tds, data);
 			exit(tds->code_exit);
 		}
@@ -69,6 +70,8 @@ static void	child_process(t_tds *tds, t_data *data)
 					free(tds->outfile);
 				if (tds->infile)
 					free(tds->infile);
+				if(path)
+					free(path);
 				free_tds(data->tds);
 				free_data(data);
 				exit(126);
@@ -83,6 +86,8 @@ static void	child_process(t_tds *tds, t_data *data)
 			if (tds->infile)
 				free(tds->infile);
 			ft_printf_err("%s: No such file or directory\n", tds->arg[0]);
+			if(path)
+				free(path);
 			free_tds(data->tds);
 			free_data(data);
 			exit(127);

@@ -10,7 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
+#include <stdlib.h>
 
 char	*find_valid_path(char *cmd, char **part_path)
 {
@@ -22,9 +24,7 @@ char	*find_valid_path(char *cmd, char **part_path)
 	{
 		path = ft_strjoin(part_path[i], cmd);
 		if (access(path, X_OK) == 0)
-		{
 			return (path);
-		}
 		free(path);
 		i++;
 	}
@@ -62,10 +62,11 @@ char	*check_path(char *cmd, t_data *data)
 	char	*path;
 	int		no_path;
 	char	pwd[PATH_MAX];
+	char	*tmp;
 
 	no_path = 0;
 	if (ft_strchr(cmd, (int) '/') != NULL)
-		return (cmd);
+		return (ft_strdup(cmd));
 	if (data->path != NULL && data->is_env == true)
 	{
 		path = check_path_env(cmd, data, &no_path);
@@ -76,10 +77,11 @@ char	*check_path(char *cmd, t_data *data)
 	}
 	if (!getcwd(pwd, PATH_MAX))
 		return (NULL);
-	cmd = ft_strjoin("/", cmd);
-	if (!cmd)
+	tmp = ft_strjoin("/", cmd);
+	if (!tmp)
 		return (NULL);
-	path = ft_strjoin(pwd, cmd);
+	path = ft_strjoin(pwd, tmp);
+	free(tmp);
 	if (!path)
 		return (NULL);
 	return (path);
