@@ -12,7 +12,7 @@ static	void	update_following_pipe(t_tds *tds)
 	}
 	else if (tds->is_first_pipe == 1)
 	{
-		// close(tds->fd_w);
+		// close(tds->fd_r);
 		tds->right_root->fd_w = tds->fd_w;
 		tds->left_root->is_first_pipe = tds->is_first_pipe;
 	}
