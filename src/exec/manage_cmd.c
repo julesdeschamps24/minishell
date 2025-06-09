@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/06 18:46:33 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/09 21:53:46 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ void print_error(char *ref, char *msg)
 		err_msg = calloc(sizeof(char), size + 1);
 		ft_sprintf(err_msg, "%s%s", ref, msg);
 		write(2, err_msg, size);
+		free(err_msg);
 	}
 }
 

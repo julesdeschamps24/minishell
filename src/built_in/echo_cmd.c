@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:40:52 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/04 16:56:52 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/09 21:38:33 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,12 +68,13 @@ void	echo_cmd(t_tds *tds)
 		{	i = 1;
 			while(tds->arg[i])
 			{
-				printf("%s", tds->arg[i]);
+				write(1, tds->arg[i], ft_strlen(tds->arg[i]));
+				//printf("%s", tds->arg[i]);
 				i++;
 				if(tds->arg[i])
-					printf(" ");
+					write(1, " ", 1);
 			}
-			printf("\n");
+				write(1, "\n", 1);
 		}
 			
 	}
