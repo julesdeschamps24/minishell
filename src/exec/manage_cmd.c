@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "error.h"
 #include "free.h"
 #include "libft.h"
-#include "error.h"
 #include "minishell.h"
 #include "tokenization.h"
 #include <stdio.h>
@@ -28,12 +28,18 @@ static void	close_process(t_tds *tds, char *path)
 	if (tds->infile)
 		free(tds->infile);
 	if (tds->fd_r != -2)
+	{
+		printf("fils in cmd: fd_1: close: %d\n", tds->fd_r);
 		close(tds->fd_r);
+	}
 	if (tds->fd_w != -2)
+	{
+		printf("fils in cmd: fd_2: close: %d\n", tds->fd_w);
 		close(tds->fd_w);
+	}
 	if (tds->fd_to_close != -2)
 		close(tds->fd_to_close);
-	if(path)
+	if (path)
 		free(path);
 	tds->outfile = NULL;
 	tds->infile = NULL;
@@ -42,12 +48,12 @@ static void	close_process(t_tds *tds, char *path)
 	tds->fd_to_close = -2;
 }
 
-void print_error(char *ref, char *msg)
+void	print_error(char *ref, char *msg)
 {
-	char *err_msg;
-	int size;
+	char	*err_msg;
+	int		size;
 
-	if(ref == NULL)
+	if (ref == NULL)
 		write(2, msg, sizeof(msg));
 	else
 	{
@@ -138,6 +144,39 @@ static void	built_in_no_fork(t_tds *tds, t_data *data)
 	manage_built_in(tds, data);
 }
 
+t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe)
+{
+	t_tds	*res;
+	t_tds	*ret;
+
+	if (!head)
+		return (NULL);
+	if (head->cat == IS_PIPE)
+		last_pipe = head;
+	if (head == tds)
+	{
+		ret = last_pipe;
+		last_pipe = NULL;
+		return (ret);
+	}
+	res = find_last_pipe(tds, head->right_root, last_pipe);
+	if (res)
+		return (res);
+	res = find_last_pipe(tds, head->left_root, last_pipe);
+	if (res)
+		return (res);
+	return (NULL);
+}
+
+void	close_unused_fd(t_tds *tds, t_tds *head)
+{
+	t_tds	*last_pipe;
+
+	last_pipe = find_last_pipe(tds, head, NULL);
+	if (last_pipe)
+		printf("last pipe: %s\n", last_pipe->right_root->cmd);
+}
+
 void	manage_cmd(t_tds *tds, t_data *data)
 {
 	if (tds->code_exit != 0)
@@ -149,6 +188,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	}
 	if (tds->is_ambigous == true)
 		return ;
+	close_unused_fd(tds, data->tds);
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 		built_in_no_fork(tds, data);
 	else
