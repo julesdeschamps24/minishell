@@ -60,7 +60,6 @@ void print_error(char *ref, char *msg)
 
 static void	child_process(t_tds *tds, t_data *data)
 {
-	int exit_status;
 	char	*path;
 
 	clear_history();
@@ -74,7 +73,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	if (is_built_in(tds, data) == false && !path)
 	{
 		close_process(tds, path);
-		ft_printf_err("%s: command not found\n", tds->arg[0]);
+		print_error(tds->arg[0], NO_CMD);
 		free_tds(data->tds);
 		free_data(data);
 		exit(127);
@@ -86,10 +85,6 @@ static void	child_process(t_tds *tds, t_data *data)
 		if (is_built_in(tds, data) == true)
 		{
 			manage_built_in(tds, data);
-			// close_process(tds, path);
-			// exit_status = tds->code_exit;
-			// free_tds(data->tds);
-			// free_data(data);
 			exit(tds->code_exit);
 		}
 		else
