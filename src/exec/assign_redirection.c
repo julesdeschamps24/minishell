@@ -29,7 +29,7 @@ static t_tds	*last_tds_node(t_tds *tds, t_tds *start)
 		if (tmp != NULL && is_redirection(tmp->cat) == true)
 			tds = tds->left_root;
 	}
-	if(tds->left_root)
+	if (tds->left_root)
 	{
 		tds->left_root->fd_r = start->fd_r;
 		tds->left_root->fd_w = start->fd_w;
@@ -63,33 +63,52 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 	return (tds);
 }
 
-void	update_outfile(t_tds *tds, t_tds *last, t_tds *start)
+void	update_outfile(t_tds *tds, t_tds *last)
 {
-	//a supprimer
-	// last->left_root->fd_w = tds->fd_w;
 	if (last->left_root)
 	{
-		if(last->left_root->outfile)
+		if (last->left_root->outfile)
 			free(last->left_root->outfile);
+		// a supprimer
+		// last->left_root->fd_w = tds->fd_w;
 		last->left_root->outfile = strdup(tds->cmd);
-		if(tds == start && tds->cat == IS_APPEND)
+		if (tds->cat == IS_APPEND)
 			tds->left_root->is_append = true;
+		else
+			tds->left_root->is_append = false;
 	}
+}
+
+static bool	heredoc_last_infile(t_tds *tds, t_tds *start)
+{
+	while (start)
+	{
+		if ((start->cat == IS_INFILE || start->cat == IS_HEREDOC)
+			&& tds != start)
+			return (false);
+		else if (start == tds)
+			return (true);
+		start = start->left_root;
+	}
+	return (false);
 }
 
 void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 {
 	if (last->left_root)
 	{
-		if(tds->cat == IS_INFILE && tds == start)
+		if (last->left_root->infile)
+			free(last->left_root->infile);
+		if (tds->cat == IS_INFILE)
 			last->left_root->infile = strdup(tds->cmd);
-		if(tds->cat == IS_HEREDOC && tds == start)
+		else if (heredoc_last_infile(tds, start) == true)
 		{
 			last->left_root->infile = tds->infile;
 			last->left_root->is_here_doc = true;
 		}
-		else if (tds->cat == IS_HEREDOC)
+		else
 		{
+			last->left_root->infile = NULL;
 			close(tds->fd_r);
 			unlink(tds->infile);
 			free(tds->infile);
@@ -124,7 +143,7 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 		if (tds->code_exit != 0)
 			return (redirection_error(tds, start));
 		if (tds->cat == IS_OUTFILE || tds->cat == IS_APPEND)
-			update_outfile(tds, last, start);
+			update_outfile(tds, last);
 		if (tds->cat == IS_INFILE || tds->cat == IS_HEREDOC)
 			update_infile(tds, last, start);
 		tds = start;
