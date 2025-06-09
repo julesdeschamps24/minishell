@@ -106,7 +106,7 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 			last->left_root->infile = tds->infile;
 			last->left_root->is_here_doc = true;
 		}
-		else
+		else if(tds->cat == IS_HEREDOC)
 		{
 			last->left_root->infile = NULL;
 			close(tds->fd_r);
