@@ -58,7 +58,7 @@ typedef struct s_tds
 	char			**arg;
 	int				fd_r;
 	bool			is_ambigous;
-	bool			already_print;
+	bool			empty_cmd;
 	bool			is_exit;
 	bool			is_here_doc;
 	bool			heredoc_expand;
@@ -219,7 +219,6 @@ int					init_parenthesis(t_tds *tds, t_token *token);
 //ambigous manager
 int					ambigous_manager(t_tds *tds);
 bool				is_in_cmd_root(t_cat cat);
-void				additional_tds_data(t_tds *tds);
 
 //wildcard
 

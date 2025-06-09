@@ -11,10 +11,11 @@
 /* ************************************************************************** */
 
 #include "error.h"
+#include "expand.h"
 #include "libft.h"
 #include "minishell.h"
-#include "expand.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 static bool	check_heredoc_quotes(char *str)
 {
@@ -49,13 +50,33 @@ static bool	check_exit_code(char *str)
 	return (false);
 }
 
-void	additional_tds_data(t_tds *tds)
+static void	is_empty(t_tds *tds)
+{
+	int	i;
+
+	i = 1;
+	while (tds->cmd[i])
+	{
+		if (ft_strchr("\'\"$?", tds->cmd[i]))
+			return ;
+		i++;
+	}
+	if(i > 1)
+		tds->is_ambigous = true;
+}
+
+void	additional_tds_data(t_tds *tds, t_data *data)
 {
 	int	i;
 
 	i = 0;
 	if (tds->cat == IS_CMD)
 	{
+		if (tds->cmd[0] == '$' && ft_strvlen(tds->arg) == 1)
+		{
+			if (which_var(&tds->cmd[1], data, name_size(&tds->cmd[0])) == -1)
+				is_empty(tds);
+		}
 		while (tds->arg[i] != NULL)
 		{
 			if (check_exit_code(tds->arg[i]) == true)

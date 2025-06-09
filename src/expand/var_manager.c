@@ -17,6 +17,7 @@
 #include "minishell.h"
 #include "tokenization.h"
 #include "wildcards.h"
+#include <stdio.h>
 
 int	expand_dispatch(char **str, t_data *data, t_cat cat, t_tds *tds)
 {
@@ -91,7 +92,7 @@ int	expand_monitoring(t_tds *head, t_data *data)
 {
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
 	{
-		additional_tds_data(head);
+		additional_tds_data(head, data);
 		if (expand_dispatch_conditions(head, data, 0) == 1)
 			return (1);
 		if (head->cat != IS_CMD)

@@ -13,6 +13,7 @@
 #include "expand.h"
 #include "libft.h"
 #include "minishell.h"
+#include <stdio.h>
 
 void	add_exit_code(char *str, int i, int code)
 {

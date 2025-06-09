@@ -15,7 +15,7 @@
 
 # include "minishell.h"
 
-void	additional_tds_data(t_tds *tds);
+void	additional_tds_data(t_tds *tds, t_data *data);
 int		ambigous_redir_check(char *str, t_data *data, t_tds *tds);
 int		redirection_dispatch(char *str, t_data *data, t_tds *tds);
 int		var_ambigous_checker(char *str, t_data *data, t_tds *tds);
