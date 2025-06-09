@@ -12,13 +12,55 @@
 
 #include "free.h"
 #include "libft.h"
+#include "error.h"
 #include "minishell.h"
+#include "tokenization.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
+static void	close_process(t_tds *tds, char *path)
+{
+	if (tds->is_here_doc == true)
+		unlink(tds->infile);
+	if (tds->outfile)
+		free(tds->outfile);
+	if (tds->infile)
+		free(tds->infile);
+	if (tds->fd_r != -2)
+		close(tds->fd_r);
+	if (tds->fd_w != -2)
+		close(tds->fd_w);
+	if (tds->fd_to_close != -2)
+		close(tds->fd_to_close);
+	if(path)
+		free(path);
+	tds->outfile = NULL;
+	tds->infile = NULL;
+	tds->fd_w = -2;
+	tds->fd_r = -2;
+	tds->fd_to_close = -2;
+}
+
+void print_error(char *ref, char *msg)
+{
+	char *err_msg;
+	int size;
+
+	if(ref == NULL)
+		write(2, msg, sizeof(msg));
+	else
+	{
+		size = ft_strlen(ref) + ft_strlen(msg);
+		err_msg = calloc(sizeof(char), size + 1);
+		ft_sprintf(err_msg, "%s%s", ref, msg);
+		write(2, err_msg, size);
+	}
+}
+
 static void	child_process(t_tds *tds, t_data *data)
 {
+	int exit_status;
 	char	*path;
 
 	clear_history();
@@ -26,16 +68,12 @@ static void	child_process(t_tds *tds, t_data *data)
 	if (path == NULL && ft_strcmp("ls", tds->cmd) == 0)
 	{
 		ft_printf_err("OOOOOOOH im not a ls\n");
+		close_process(tds, path);
 		exit(0);
 	}
 	if (is_built_in(tds, data) == false && !path)
 	{
-		if (tds->is_here_doc == true)
-			unlink(tds->infile);
-		if (tds->outfile)
-			free(tds->outfile);
-		if (tds->infile)
-			free(tds->infile);
+		close_process(tds, path);
 		ft_printf_err("%s: command not found\n", tds->arg[0]);
 		free_tds(data->tds);
 		free_data(data);
@@ -47,9 +85,11 @@ static void	child_process(t_tds *tds, t_data *data)
 			exit(-1);
 		if (is_built_in(tds, data) == true)
 		{
-			if(path)
-				free(path);
 			manage_built_in(tds, data);
+			// close_process(tds, path);
+			// exit_status = tds->code_exit;
+			// free_tds(data->tds);
+			// free_data(data);
 			exit(tds->code_exit);
 		}
 		else
@@ -58,27 +98,13 @@ static void	child_process(t_tds *tds, t_data *data)
 				execve(path, tds->arg, data->env);
 			if (ft_strcmp("$PWD", tds->cmd) == 0)
 			{
-				if (tds->is_here_doc == true)
-					unlink(tds->infile);
-				if (tds->outfile)
-					free(tds->outfile);
-				if (tds->infile)
-					free(tds->infile);
-				if(path)
-					free(path);
+				close_process(tds, path);
 				free_tds(data->tds);
 				free_data(data);
 				exit(126);
 			}
-			if (tds->is_here_doc == true)
-				unlink(tds->infile);
-			if (tds->outfile)
-				free(tds->outfile);
-			if (tds->infile)
-				free(tds->infile);
-			ft_printf_err("%s: No such file or directory\n", tds->arg[0]);
-			if(path)
-				free(path);
+			close_process(tds, path);
+			print_error(tds->arg[0], NO_FILL);
 			free_tds(data->tds);
 			free_data(data);
 			exit(127);
@@ -125,8 +151,8 @@ void	manage_cmd(t_tds *tds, t_data *data)
 		tds->code_exit = 1;
 		return ;
 	}
-	if(tds->is_ambigous == true)
-		return;
+	if (tds->is_ambigous == true)
+		return ;
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 		built_in_no_fork(tds, data);
 	else

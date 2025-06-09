@@ -14,6 +14,7 @@
 # define ERROR_H
 
 # define AMBIGOUS_REDIR "ambigous redirect\n"
+# define NO_FILL ": No such file or directory\n"
 # define WRONG_PAR "syntax error, invalid parenthesis\n"
 # define MEM_ALLOC_MSG "Error: Memory allocation failed.\n"
 # define UNCLOSED_PAR "syntax error, unclosed parenthesis\n"

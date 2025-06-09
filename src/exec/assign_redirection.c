@@ -70,7 +70,10 @@ void	update_outfile(t_tds *tds, t_tds *last)
 	if (last->left_root)
 	{
 		if (last->left_root->outfile)
+		{
 			free(last->left_root->outfile);
+			last->left_root->outfile = NULL;
+		}
 		if (last->left_root->fd_w != -2)
 		{
 			close(last->left_root->fd_w);
@@ -115,7 +118,10 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 			last->left_root->fd_r = -2;
 		}
 		if (last->left_root->infile)
+		{
 			free(last->left_root->infile);
+			last->left_root->infile = NULL;
+		}
 		if (tds->cat == IS_INFILE)
 			last->left_root->infile = strdup(tds->cmd);
 		else if (heredoc_last_infile(tds, start) == true)
@@ -124,10 +130,7 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 			last->left_root->is_here_doc = true;
 		}
 		else if (tds->cat == IS_HEREDOC)
-		{
 			destroy_heredoc(tds);
-			last->left_root->infile = NULL;
-		}
 	}
 	else if (tds->cat == IS_HEREDOC)
 		destroy_heredoc(tds);
