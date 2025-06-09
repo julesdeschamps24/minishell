@@ -11,8 +11,9 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <unistd.h>
 
-static	void	update_following_pipe(t_tds *tds)
+static void	update_following_pipe(t_tds *tds)
 {
 	if (tds->is_first_pipe == 0)
 	{
@@ -27,7 +28,7 @@ static	void	update_following_pipe(t_tds *tds)
 	}
 }
 
-static	int	take_pid(t_tds	*tds)
+static int	take_pid(t_tds *tds)
 {
 	t_tds	*temp;
 	int		pid;
@@ -48,8 +49,8 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	int	pid;
 	int	status_r;
 	int	status_l;
-	int code_r;
-	int code_l;
+	int	code_r;
+	int	code_l;
 
 	update_following_pipe(tds);
 	if (pipe(fd) == -1)
@@ -63,7 +64,12 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	tds->right_root->is_near_pipe = true;
 	tds->left_root->fd_to_close = fd[0];
 	tds->right_root->fd_to_close = fd[1];
-	tds_exec(tds->left_root, data);
+	if (tds->left_root->cat == IS_PIPE)
+	{
+		close(fd[0]);
+		close(fd[1]);
+		tds_exec(tds->left_root, data);
+	}
 	tds_exec(tds->right_root, data);
 	close(fd[1]);
 	close(fd[0]);

@@ -1,5 +1,6 @@
 #include "libft.h"
 #include "minishell.h"
+#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -33,6 +34,7 @@ static t_tds	*last_tds_node(t_tds *tds, t_tds *start)
 	{
 		tds->left_root->fd_r = start->fd_r;
 		tds->left_root->fd_w = start->fd_w;
+		tds->left_root->fd_to_close = start->fd_to_close;
 	}
 	return (tds);
 }
@@ -69,8 +71,11 @@ void	update_outfile(t_tds *tds, t_tds *last)
 	{
 		if (last->left_root->outfile)
 			free(last->left_root->outfile);
-		// a supprimer
-		// last->left_root->fd_w = tds->fd_w;
+		if (last->left_root->fd_w != -2)
+		{
+			close(last->left_root->fd_w);
+			last->left_root->fd_w = -2;
+		}
 		last->left_root->outfile = strdup(tds->cmd);
 		if (tds->cat == IS_APPEND)
 			tds->left_root->is_append = true;
@@ -93,10 +98,22 @@ static bool	heredoc_last_infile(t_tds *tds, t_tds *start)
 	return (false);
 }
 
+void	destroy_heredoc(t_tds *tds)
+{
+	close(tds->fd_r);
+	unlink(tds->infile);
+	free(tds->infile);
+}
+
 void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 {
 	if (last->left_root)
 	{
+		if (last->left_root->fd_r != -2)
+		{
+			close(last->left_root->fd_r);
+			last->left_root->fd_r = -2;
+		}
 		if (last->left_root->infile)
 			free(last->left_root->infile);
 		if (tds->cat == IS_INFILE)
@@ -106,20 +123,14 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 			last->left_root->infile = tds->infile;
 			last->left_root->is_here_doc = true;
 		}
-		else if(tds->cat == IS_HEREDOC)
+		else if (tds->cat == IS_HEREDOC)
 		{
+			destroy_heredoc(tds);
 			last->left_root->infile = NULL;
-			close(tds->fd_r);
-			unlink(tds->infile);
-			free(tds->infile);
 		}
 	}
 	else if (tds->cat == IS_HEREDOC)
-	{
-		close(tds->fd_r);
-		unlink(tds->infile);
-		free(tds->infile);
-	}
+		destroy_heredoc(tds);
 }
 
 t_tds	*set_redirection(t_tds *tds, t_data *data)

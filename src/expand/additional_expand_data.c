@@ -61,7 +61,7 @@ static void	is_empty(t_tds *tds)
 			return ;
 		i++;
 	}
-	if(i > 1)
+	if (i > 1)
 		tds->is_ambigous = true;
 }
 
