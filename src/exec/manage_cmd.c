@@ -55,6 +55,7 @@ void print_error(char *ref, char *msg)
 		err_msg = calloc(sizeof(char), size + 1);
 		ft_sprintf(err_msg, "%s%s", ref, msg);
 		write(2, err_msg, size);
+		free(err_msg);
 	}
 }
 
