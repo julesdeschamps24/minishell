@@ -31,10 +31,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	if (is_built_in(tds, data) == false && !path)
 	{
 		if (tds->is_here_doc == true)
-		{
 			unlink(tds->infile);
-			free(tds->infile);
-		}
 		if (tds->outfile)
 			free(tds->outfile);
 		if (tds->infile)
@@ -62,10 +59,7 @@ static void	child_process(t_tds *tds, t_data *data)
 			if (ft_strcmp("$PWD", tds->cmd) == 0)
 			{
 				if (tds->is_here_doc == true)
-				{
 					unlink(tds->infile);
-					free(tds->infile);
-				}
 				if (tds->outfile)
 					free(tds->outfile);
 				if (tds->infile)
@@ -77,10 +71,7 @@ static void	child_process(t_tds *tds, t_data *data)
 				exit(126);
 			}
 			if (tds->is_here_doc == true)
-			{
 				unlink(tds->infile);
-				free(tds->infile);
-			}
 			if (tds->outfile)
 				free(tds->outfile);
 			if (tds->infile)
@@ -142,11 +133,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	{
 		do_fork_cmd(tds, data);
 		if (tds->is_here_doc == true)
-		{
 			unlink(tds->infile);
-			free(tds->infile);
-			tds->infile = NULL;
-		}
 		if (tds->outfile)
 			free(tds->outfile);
 		if (tds->infile)
