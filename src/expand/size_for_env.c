@@ -63,8 +63,8 @@ int	content_size(char *env_name, t_data *data, int name_size, t_state state)
 
 	i = 0;
 	size = 0;
-	if (((size_t)ft_strchr(" \'\".", env_name[0]) != 0 && state == D_QUOTE_STATE)
-		|| env_name[0] == '\0')
+	if (((size_t)ft_strchr(" \'\".", env_name[0]) != 0
+			&& state == D_QUOTE_STATE) || env_name[0] == '\0')
 		return (1);
 	if (i == 0 && env_name[0] == '?')
 		size = exit_code_size(data->exit_code);
