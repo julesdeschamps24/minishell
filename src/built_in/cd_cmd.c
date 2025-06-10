@@ -12,42 +12,31 @@
 
 #include "minishell.h"
 
-void	cd_cmd(t_data *data, t_tds *tds)
+static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 {
-	int		dir;
-	char	path[PATH_MAX];
-
 	if (getcwd(path, PATH_MAX) == NULL)
-	{
-		tds->code_exit = -1;
-		return ;
-	}
+		return (-1);
 	data->old_pwd = ft_strdup(path);
 	if (data->old_pwd == NULL)
+		return (-1);
+	if (chdir(tds->arg[1]) == -1)
+		return (-1);
+	if (getcwd(path, PATH_MAX) == NULL)
+		return (-1);
+	data->pwd = ft_strdup(path);
+	if (data->pwd == NULL)
+		return (-1);
+	return (0);
+}
+
+void	cd_cmd(t_data *data, t_tds *tds)
+{
+	char	path[PATH_MAX];
+
+	if (update_pwd_and_oldpwd(data, tds, path) == -1)
 	{
 		tds->code_exit = -1;
 		return ;
 	}
-	dir = chdir(tds->arg[1]);
-	if (dir == -1)
-	{
-		tds->code_exit = -1;
-		return ;
-	}
-	else if (dir == 0)
-	{
-		if (getcwd(path, PATH_MAX) == NULL)
-		{
-			tds->code_exit = -1;
-			return ;
-		}
-		data->pwd = ft_strdup(path);
-		if (data->pwd == NULL)
-		{
-			tds->code_exit = -1;
-			return ;
-		}
-		tds->code_exit = 0;
-		return ;
-	}
+	tds->code_exit = 0;
 }
