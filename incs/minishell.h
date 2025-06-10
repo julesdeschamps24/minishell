@@ -74,6 +74,7 @@ typedef struct s_tds
 	pid_t			pid;
 	int				fd_w;
 	int				fd_to_close;
+	int 			last_fd;
 	t_cat			cat;
 	struct s_tds	*right_root;
 	struct s_tds	*left_root;

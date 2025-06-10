@@ -59,7 +59,7 @@ bool	change_fd(t_tds *tds, t_data *data)
 	if (tds->fd_r != -2)
 	{
 		dup2(tds->fd_r, STDIN_FILENO);
-		printf("fils to fd: fd_1: close: %d\n", tds->fd_r);
+		// printf("fils to fd: fd_1: close: %d\n", tds->fd_r);
 		close(tds->fd_r);
 		if (tds->is_here_doc == true)
 			unlink(tds->infile);
@@ -69,7 +69,7 @@ bool	change_fd(t_tds *tds, t_data *data)
 	if (tds->fd_w != -2)
 	{
 		dup2(tds->fd_w, STDOUT_FILENO);
-		printf("fils to fd: fd_2: close: %d\n", tds->fd_w);
+		// printf("fils to fd: fd_2: close: %d\n", tds->fd_w);
 		close(tds->fd_w);
 		free(tds->outfile);
 		tds->outfile = NULL;
@@ -77,7 +77,7 @@ bool	change_fd(t_tds *tds, t_data *data)
 	if (tds->fd_to_close != -2)
 	{
 		close(tds->fd_to_close);
-		printf("fils to fd: to close: close: %d\n", tds->fd_to_close);
+		// printf("fils to fd: to close: close: %d\n", tds->fd_to_close);
 	}
 	return (true);
 }
