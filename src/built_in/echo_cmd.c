@@ -12,43 +12,44 @@
 
 #include "minishell.h"
 
-static bool is_flag(char *arg)
+static	bool	is_flag(char *arg)
 {
-	int j;
-	
+	int	j;
+
 	j = 0;
-	if(arg[j] == '-')
+	if (arg[j] == '-')
 	{
 		j++;
-		while(arg[j] == 'n')
+		while (arg[j] == 'n')
 			j++;
-		if((int)ft_strlen(arg) == j)
-		return (true);
+		if ((int)ft_strlen(arg) == j)
+			return (true);
 	}
 	return (false);
 }
+
 static	int	count_flag(char **arg)
 {
-	int i;
+	int	i;
 
 	i = 1;
-	while(arg[i] && is_flag(arg[i]) == true)
+	while (arg[i] && is_flag(arg[i]) == true)
 		i++;
-	return(i-1);
+	return (i - 1);
 }
 
 static	void	write_with_flag(t_tds *tds)
 {
-	int nb_flag;
+	int	nb_flag;
 
-	nb_flag = count_flag(tds->arg) +1;
-	if(!(tds->arg[nb_flag]))
-		return;
-	while(tds->arg[nb_flag])
+	nb_flag = count_flag(tds->arg) + 1;
+	if (!(tds->arg[nb_flag]))
+		return ;
+	while (tds->arg[nb_flag])
 	{
 		printf("%s", tds->arg[nb_flag]);
 		nb_flag++;
-		if(tds->arg[nb_flag])
+		if (tds->arg[nb_flag])
 			printf(" ");
 	}
 }
@@ -56,26 +57,26 @@ static	void	write_with_flag(t_tds *tds)
 void	echo_cmd(t_tds *tds)
 {
 	int	nb_arg;
-	int i;
+	int	i;
 
-	if(!tds->arg[1])
+	if (!tds->arg[1])
 		ft_printf("\n");
 	else
 	{
-		if(is_flag(tds->arg[1]) == true)
+		if (is_flag(tds->arg[1]) == true)
 			write_with_flag(tds);
 		else
-		{	i = 1;
-			while(tds->arg[i])
+		{
+			i = 1;
+			while (tds->arg[i])
 			{
 				printf("%s", tds->arg[i]);
 				i++;
-				if(tds->arg[i])
+				if (tds->arg[i])
 					printf(" ");
 			}
 			printf("\n");
 		}
-			
 	}
 	tds->code_exit = 0;
 }
