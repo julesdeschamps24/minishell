@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:46:16 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:46:17 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/10 15:55:05 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "free.h"
 #include "minishell.h"
 
-static void	path_pointer(t_data *data)
+void	path_pointer(t_data *data)
 {
 	int	i;
 

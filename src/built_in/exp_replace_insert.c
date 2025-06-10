@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exp_replace_insert.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:41:59 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/10 16:33:12 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int	do_replace(t_data *data, char *str, int j, int i, int count_p)
 	}
 	else if (!ft_strncmp(str, data->env[j], i) && data->env[j][i] == '=')
 	{
+		free(data->env[j]);
 		data->env[j] = ft_strdup(str);
 		if (data->env[j] == NULL)
 			return (false);
@@ -92,6 +93,9 @@ bool	insert_str(t_data *data, char *str)
 	temp[i] = ft_strdup(str);
 	if (temp[i] == NULL)
 		return (false);
+	free_s_array(data->env);
 	data->env = temp;
+	data->safe_env = data->env;
+	path_pointer(data);
 	return (true);
 }
