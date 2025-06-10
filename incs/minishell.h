@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 17:34:54 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/10 15:55:23 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -232,4 +232,5 @@ bool				change_fd(t_tds *tds, t_data *data);
 void sig_init_heredoc(void);
 void	signal_init(void);
 bool	is_redirection(t_cat cat);
+void	path_pointer(t_data *data);
 #endif
