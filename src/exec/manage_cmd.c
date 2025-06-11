@@ -28,27 +28,15 @@ static void	close_process(t_tds *tds, char *path)
 	if (tds->infile)
 		free(tds->infile);
 	if (tds->fd_r != -2)
-	{
-		// printf("fils in cmd: fd_1: close: %d\n", tds->fd_r);
 		close(tds->fd_r);
-	}
 	if (tds->fd_w != -2)
-	{
-		// printf("fils in cmd: fd_2: close: %d\n", tds->fd_w);
 		close(tds->fd_w);
-	}
-	if(tds->last_fd != -2)
-		close(tds->last_fd);
-	if (tds->fd_to_close != -2)
-		close(tds->fd_to_close);
 	if (path)
 		free(path);
 	tds->outfile = NULL;
 	tds->infile = NULL;
 	tds->fd_w = -2;
 	tds->fd_r = -2;
-	tds->last_fd = -2;
-	tds->fd_to_close = -2;
 }
 
 void	print_error(char *ref, char *msg)
@@ -119,6 +107,12 @@ void	close_unused_fd(t_tds *tds, t_tds *head)
 
 	last_pipe = find_last_pipe(tds, head, NULL);
 	close_fd(head, last_pipe);
+	if (tds->fd_to_close != -2)
+		close(tds->fd_to_close);
+	tds->fd_to_close = -2;
+	if(tds->last_fd != -2)
+		close(tds->last_fd);
+	tds->last_fd = -2;
 }
 
 static void	child_process(t_tds *tds, t_data *data)
