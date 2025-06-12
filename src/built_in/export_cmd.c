@@ -6,21 +6,14 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:04 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 18:26:45 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/12 14:06:53 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-bool	check_str(char *str, int *nb_equal)
+static bool	check_str_follow(char *str, int i, int *nb_equal)
 {
-	int	i;
-
-	i = 0;
-	if ((str[i] < 'a'
-			|| str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_')
-		return (false);
-	i++;
 	while (str[i])
 	{
 		if (str[i] == '+')
@@ -47,6 +40,18 @@ bool	check_str(char *str, int *nb_equal)
 	return (true);
 }
 
+bool	check_str(char *str, int *nb_equal)
+{
+	int	i;
+
+	i = 0;
+	if ((str[i] < 'a'
+			|| str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z') && str[i] != '_')
+		return (false);
+	i++;
+	return (check_str_follow(str, i, nb_equal));
+}
+
 bool	is_already_in_comp(char *str, char *env, int i, int count_p)
 {
 	if (count_p != 0)
@@ -58,30 +63,6 @@ bool	is_already_in_comp(char *str, char *env, int i, int count_p)
 	{
 		if (ft_strncmp(str, env, i) == 0 && env[i] == '=')
 			return (true);
-	}
-	return (false);
-}
-
-bool	is_already_in(char **env, char *str)
-{
-	int	i;
-	int	j;
-	int	count_p;
-
-	j = 0;
-	i = 0;
-	count_p = 0;
-	while (str[i] != '=')
-	{
-		if (str[i] == '+')
-			count_p++;
-		i++;
-	}
-	while (env[j])
-	{
-		if (is_already_in_comp(str, env[j], i, count_p) == true)
-			return (true);
-		j++;
 	}
 	return (false);
 }

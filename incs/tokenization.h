@@ -6,14 +6,14 @@
 /*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:38:03 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 17:18:31 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/12 13:58:23 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TOKENIZATION_H
 # define TOKENIZATION_H
 
-#include <stdbool.h>
+# include <stdbool.h>
 
 typedef enum s_type
 {

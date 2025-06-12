@@ -6,11 +6,35 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/10 16:33:12 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/12 14:06:47 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+bool	is_already_in(char **env, char *str)
+{
+	int	i;
+	int	j;
+	int	count_p;
+
+	j = -1;
+	i = -1;
+	count_p = -1;
+	while (str[i] != '=')
+	{
+		if (str[i] == '+')
+			count_p++;
+		i++;
+	}
+	while (env[j])
+	{
+		if (is_already_in_comp(str, env[j], i, count_p) == true)
+			return (true);
+		j++;
+	}
+	return (false);
+}
 
 bool	replace_str(t_data *data, char *str)
 {

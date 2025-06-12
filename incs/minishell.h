@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/10 15:55:23 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/12 14:06:40 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ typedef struct s_tds
 	pid_t			pid;
 	int				fd_w;
 	int				fd_to_close;
-	int 			last_fd;
+	int				last_fd;
 	t_cat			cat;
 	struct s_tds	*right_root;
 	struct s_tds	*left_root;
@@ -96,8 +96,8 @@ typedef struct s_data
 	t_tds		*tds;
 }					t_data;
 
-typedef void		(*manager_func)(t_tds *, t_data *);
-typedef void		(*manager_built_in)(t_tds *, t_data *);
+typedef void		(*t_manager_func)(t_tds *, t_data *);
+typedef void		(*t_manager_built_in)(t_tds *, t_data *);
 
 // Init
 int					init_data(t_data *data, char **env);
@@ -124,7 +124,7 @@ int					check_first_tok(t_token *tok, int valid);
 int					assign_sub(t_token *tok, int valid);
 int					tree_setup(t_token *args, t_data *data);
 int					init_tds(t_data *data, t_token *tok);
-char *full_path(char *s, char *tmp);
+char				*full_path(char *s, char *tmp);
 
 // void printTree(t_token *root, int level);
 void				ft_wait_pid(t_tds *tds, t_data *data);
@@ -135,7 +135,7 @@ t_token				*lowest_token(t_token *node, t_token *tail, int min,
 int					get_type(t_token *node);
 int					ft_lstsize(t_token *lst);
 int					tds_exec(t_tds *node, t_data *data);
-t_tds	*set_redirection(t_tds *tds, t_data *data);
+t_tds				*set_redirection(t_tds *tds, t_data *data);
 
 // manage part
 void				manage_pipe(t_tds *tds, t_data *data);
@@ -165,6 +165,7 @@ bool				export_cmd(t_tds *tds, t_data *data);
 bool				insert_str(t_data *data, char *str);
 int					do_replace(t_data *data, char *str, int j, int i, int count_p);
 bool				replace_str(t_data *data, char *str);
+bool				is_already_in(char **env, char *str);
 
 // ll_tds
 t_tds				*new_tds(void);
@@ -230,8 +231,8 @@ bool				is_no_cmd(t_tds *tds);
 int					subshell(char *str, t_data *data, t_tds *tds);
 bool				change_fd(t_tds *tds, t_data *data);
 
-void sig_init_heredoc(void);
-void	signal_init(void);
-bool	is_redirection(t_cat cat);
-void	path_pointer(t_data *data);
+void				sig_init_heredoc(void);
+void				signal_init(void);
+bool				is_redirection(t_cat cat);
+void				path_pointer(t_data *data);
 #endif
