@@ -101,7 +101,8 @@ typedef void		(*t_manager_built_in)(t_tds *, t_data *);
 
 // Init
 int					init_data(t_data *data, char **env);
-int					handle_command(char *prompt, t_data *data);
+// int					handle_command(char *prompt, t_data *data);
+int	handle_command(char *input, t_data *data, bool malloc);
 
 // central_parsing
 int					central_parsing(char *prompt, t_data *tree, int i);

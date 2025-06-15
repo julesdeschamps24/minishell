@@ -28,7 +28,7 @@ int	prompt_display(t_data *data)
 			write(2, "exit\n", 5);
 			break ;
 		}
-		handle_command(input, data);
+		handle_command(input, data, false);
 		free(input);
 	}
 	clear_history();

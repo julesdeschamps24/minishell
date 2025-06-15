@@ -14,36 +14,19 @@
 #include "free.h"
 #include "minishell.h"
 #include <readline/history.h>
+#include <stdlib.h>
 #include <sys/wait.h>
 
-static t_data	*init_subshell_data(char **env)
-{
-	t_data	*data;
-
-	data = ft_calloc(sizeof(t_data), 1);
-	if (!data)
-		return (0);
-	if (init_data(data, env) == 1)
-		return (NULL);
-	signal_init();
-	return (data);
-}
-
-static int	child_process(char *str, t_data *data)
+static int	child_process(char *str, t_data *isolated)
 {
 	int		exit_code;
-	t_data	*isolated;
 
-	isolated = init_subshell_data(data->env);
-	if (!isolated)
-		return (1);
-	free_tds(data->tds);
-	if (handle_command(str, isolated) == 1)
+	free_tds(isolated->tds);
+	if (handle_command(str, isolated, true) == 1)
 		return (1);
 	exit_code = isolated->exit_code;
 	clear_history();
 	free_data(isolated);
-	free_data(data);
 	exit(exit_code);
 }
 

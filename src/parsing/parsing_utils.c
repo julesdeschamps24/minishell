@@ -41,7 +41,7 @@ static int	parenthesis_check(t_token *tok)
 	}
 	if (tok->next != NULL)
 	{
-		if (tok->next->type != OPERATOR || ft_strncmp(tok->prev->content, "|",
+		if (tok->next->type != OPERATOR || ft_strncmp(tok->next->content, "|",
 				2) == 0)
 		{
 			ft_printf_err("%s", WRONG_PAR);
