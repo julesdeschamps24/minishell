@@ -55,6 +55,17 @@ static t_tds	*update_tds_index(t_tds *tds, int *rc)
 
 static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 {
+	t_tds	*tmp;
+
+	tmp = start;
+	while (tmp)
+	{
+		if (tmp->infile)
+			free(tmp->infile);
+		if (tmp->outfile)
+			free(tmp->outfile);
+		tmp = tmp->left_root;
+	}
 	start->code_exit = tds->code_exit;
 	while (tds->left_root && tds->left_root->cat != IS_CMD
 		&& is_redirection(tds->cat) == true)
@@ -138,9 +149,9 @@ void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
 
 t_tds	*set_redirection(t_tds *tds, t_data *data)
 {
-	int					redir_count;
-	t_tds				*start;
-	t_tds				*last;
+	int						redir_count;
+	t_tds					*start;
+	t_tds					*last;
 	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
 			manage_and, manage_infile, manage_outfile, manage_here_doc,
 			manage_parenthesis, manage_append};
