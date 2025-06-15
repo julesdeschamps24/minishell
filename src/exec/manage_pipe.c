@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
-static	void	update_following_pipe(t_tds *tds)
+static void	update_following_pipe(t_tds *tds)
 {
 	if (tds->is_first_pipe == 0)
 	{
@@ -12,7 +12,7 @@ static	void	update_following_pipe(t_tds *tds)
 	}
 	else if (tds->is_first_pipe == 1)
 	{
-		if(tds->left_root->cat == IS_CMD)
+		if (tds->left_root->cat == IS_CMD)
 		{
 			tds->left_root->last_fd = tds->fd_w;
 		}
@@ -21,31 +21,37 @@ static	void	update_following_pipe(t_tds *tds)
 	}
 }
 
-static	int	take_pid(t_tds	*tds)
+static void	return_code(t_tds *tds)
 {
 	t_tds	*temp;
 	int		pid;
+	int		status_r;
+	int		code_r;
 
-	temp = tds;
+	temp = tds->right_root;
 	while (temp)
 	{
+		if (temp->cat != IS_CMD)
+		{
+			if (temp->code_exit != 0)
+			{
+				tds->code_exit = temp->code_exit;
+				return ;
+			}
+		}
 		if (temp->cat == IS_CMD)
 			pid = temp->pid_child;
 		temp = temp->left_root;
 	}
-	return (pid);
+	waitpid(pid, &status_r, 0);
+	code_r = WEXITSTATUS(status_r);
+	tds->code_exit = code_r;
 }
 
 void	manage_pipe(t_tds *tds, t_data *data)
 {
 	int	fd[2];
-	int	pid;
-	int	status_r;
-	int	status_l;
-	int code_r;
-	int code_l;
 
-	//on perd l'avant dernier pipe car update_following_pipe
 	update_following_pipe(tds);
 	if (pipe(fd) == -1)
 	{
@@ -58,21 +64,7 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	tds->right_root->fd_to_close = fd[1];
 	tds_exec(tds->left_root, data);
 	tds_exec(tds->right_root, data);
-	// printf("processus principal: fd_2: close: %d\n", fd[1]);
-	// printf("processus principal: fd_1: close: %d\n", fd[0]);
 	close(fd[1]);
 	close(fd[0]);
-	pid = waitpid(take_pid(tds->left_root), &status_l, 0);
-	pid = waitpid(take_pid(tds->right_root), &status_r, 0);
-	code_l = WEXITSTATUS(status_l);
-	code_r = WEXITSTATUS(status_r);
-	if (code_l != -1 && code_r != -1)
-	{
-		tds->code_exit = 0;
-		return ;
-	}
-	if (code_l != 0)
-		tds->code_exit = code_l;
-	else
-		tds->code_exit = code_r;
+	return_code(tds);
 }

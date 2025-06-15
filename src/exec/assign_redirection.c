@@ -141,7 +141,7 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 	int					redir_count;
 	t_tds				*start;
 	t_tds				*last;
-	const manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
+	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
 			manage_and, manage_infile, manage_outfile, manage_here_doc,
 			manage_parenthesis, manage_append};
 
