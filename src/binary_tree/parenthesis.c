@@ -14,6 +14,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 int	init_parenthesis(t_tds *tds, t_token *token)
 {

@@ -15,6 +15,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 static void	priority(t_token *args)
 {

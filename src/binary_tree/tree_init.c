@@ -1,19 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   tree_init.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:40:39 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:40:40 by adrouin          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "error.h"
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <stdio.h>
 
 int	tds_for_operator(t_tds *tds, t_token *start, t_token *begin, t_cat type)
 {
@@ -130,7 +119,7 @@ int	create_tds(t_tds *tds, t_token *start, t_token *end)
 		if (add_redirection(tds, start) == 1)
 			return (1);
 	}
-	if (start->priority == 4)
+	if (start->priority == 4 && tds->cat == 0)
 	{
 		if (init_parenthesis(tds, start) == 1)
 			return (1);
