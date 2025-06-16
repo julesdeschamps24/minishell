@@ -28,7 +28,7 @@ int	main(int ac, char **av, char **env)
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)
 		return (1);
-	if (init_data(data, env) == 1)
+	if (init_data(data, env, 0) == 1)
 		return (error_msg(MEM_ALLOC_MSG, data, 1));
 	code = prompt_display(data);
 	return (code);

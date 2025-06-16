@@ -100,7 +100,7 @@ typedef void		(*t_manager_func)(t_tds *, t_data *);
 typedef void		(*t_manager_built_in)(t_tds *, t_data *);
 
 // Init
-int					init_data(t_data *data, char **env);
+int	init_data(t_data *data, char **env, int i);
 // int					handle_command(char *prompt, t_data *data);
 int	handle_command(char *input, t_data *data, bool malloc);
 
