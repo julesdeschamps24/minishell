@@ -111,6 +111,7 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		return ;
 	if (heredoc_data(tds->cmd, tds, data) == 1)
 		return ;
+	signal_init();
 	if (g_status_signal != 0)
 	{
 		close(tds->fd_r);

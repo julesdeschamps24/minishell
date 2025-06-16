@@ -165,6 +165,18 @@ static void	child_process(t_tds *tds, t_data *data)
 	}
 }
 
+void handle_child_status(int status)
+{
+    if (WIFSIGNALED(status))
+    {
+        int sig = WTERMSIG(status);
+        if (sig == SIGINT)
+            write(1, "\n", 1);
+        else if (sig == SIGQUIT)
+            write(1, "Quit (core dumped)\n", 19);
+    }
+}
+
 static void	do_fork_cmd(t_tds *tds, t_data *data)
 {
 	int	pid;
@@ -179,6 +191,7 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	if (tds->is_near_pipe == false)
 	{
 		pid = waitpid(-1, &status, 0);
+		// handle_child_status(status);
 		tds->code_exit = WEXITSTATUS(status);
 		return ;
 	}

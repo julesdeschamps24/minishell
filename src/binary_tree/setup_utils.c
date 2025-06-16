@@ -60,20 +60,11 @@ t_token	*assign_redirection(t_tds *new, t_token *args, t_subtype sub)
 	if (sub == HEREDOC)
 		new->cat = IS_HEREDOC;
 	else if (sub == R_IN)
-	{
 		new->cat = IS_INFILE;
-		new->infile = new->cmd;
-	}
 	else if (sub == R_OUT)
-	{
 		new->cat = IS_OUTFILE;
-		new->outfile = new->cmd;
-	}
 	else
-	{
 		new->cat = IS_APPEND;
-		new->outfile = new->cmd;
-	}
 	return (update_token(args, 2));
 }
 

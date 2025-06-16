@@ -64,6 +64,8 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 			free(tmp->infile);
 		if (tmp->outfile)
 			free(tmp->outfile);
+		tmp->infile = NULL;
+		tmp->outfile = NULL;
 		tmp = tmp->left_root;
 	}
 	start->code_exit = tds->code_exit;
