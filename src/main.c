@@ -24,6 +24,8 @@ int	main(int ac, char **av, char **env)
 	(void)av;
 	if (ac != 1)
 		return (error_msg(ARG_NUMBER, NULL, 0));
+	rl_catch_signals = 0;
+	rl_catch_sigwinch = 0;
 	signal_init(0);
 	data = ft_calloc(sizeof(t_data), 1);
 	if (!data)

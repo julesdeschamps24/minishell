@@ -86,8 +86,6 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 		return (1);
 	while (1)
 	{
-		rl_catch_signals  = 0;
-		rl_catch_sigwinch = 0;
 		buf = readline("> ");
 		if (g_status_signal != 0 || !buf)
 		{

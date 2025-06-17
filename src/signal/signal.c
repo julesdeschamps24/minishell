@@ -29,7 +29,7 @@ static void	int_handler(int signal)
 	}
 }
 
-void	heredoc_handler(int sig)
+static void	heredoc_handler(int sig)
 {
 	if (sig == SIGINT)
 	{
@@ -42,7 +42,10 @@ void	heredoc_handler(int sig)
 static void child_quit_handler(int sig)
 {
     if (sig == SIGQUIT)
+	{
+		write(1, "Quit\n", 5);
         exit(131); 
+	}
 }
 
 void	reset_signals_child(void)

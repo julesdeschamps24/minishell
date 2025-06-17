@@ -50,6 +50,11 @@ static void	return_code(t_tds *tds)
 		write(1, "\n", 1);
 		tds->code_exit = 130;
 	}
+	else if(WIFSIGNALED(status_r) && WTERMSIG(status_r) == SIGQUIT)
+	{
+		write(1, "Quit\n", 5);
+		tds->code_exit = 131;
+	}
 	else
 		tds->code_exit = code_r;
 }

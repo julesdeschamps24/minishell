@@ -175,6 +175,11 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 			write(1, "\n", 1);
 			tds->code_exit = 130;
 		}
+		else if(WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
+		{
+			write(1, "Quit\n", 5);
+			tds->code_exit = 131;
+		}
 		else
 			tds->code_exit = WEXITSTATUS(status);
 		return ;
