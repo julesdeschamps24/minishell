@@ -64,6 +64,7 @@ static int	init_built_in(t_data *data)
 static int	fill_env_i(t_data *data)
 {
 	char		path[PATH_MAX];
+	const char  *path_val = "/usr/local/bin:/usr/bin:/bin";
 
 	if (!getcwd(path, PATH_MAX))
 		return (1);
@@ -74,7 +75,12 @@ static int	fill_env_i(t_data *data)
 	if (!data->env[0])
 		return (1);
 	ft_sprintf(data->env[0], "PWD=%s", path);
-	data->env[1] = NULL;
+	data->env[1] = calloc(sizeof(char), ft_strlen(path_val) + 6);
+	if (!data->env[1])
+		return (1);
+	ft_sprintf(data->env[1], "PATH=%s", path_val);
+	data->env[2] = NULL;
+	data->is_env = true;
 	return (0);
 }
 
