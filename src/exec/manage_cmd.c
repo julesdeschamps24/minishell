@@ -15,6 +15,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include "tokenization.h"
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -171,14 +172,13 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	int	pid;
 	int	status;
 
-	parent_sigint_control(1);
 	pid = fork();
 	if (pid == -1)
 		exit(-1);
 	tds->pid = pid;
 	if (pid == 0)
 		child_process(tds, data);
-	parent_sigint_control(0);
+	parent_sigint_control();
 	if (tds->is_near_pipe == false)
 	{
 		pid = waitpid(pid, &status, 0);

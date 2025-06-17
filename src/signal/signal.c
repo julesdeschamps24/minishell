@@ -68,30 +68,18 @@ void	reset_signals_child(void)
 	}
 }
 
-void	parent_sigint_control(int enable)
+void	parent_sigint_control(void)
 {
-	static struct sigaction	old_act;
-	struct sigaction		sa;
+	struct sigaction	sa;
 
-	if (enable == 0)
+	memset(&sa, 0, sizeof(sa));
+	sa.sa_handler = SIG_IGN;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	if (sigaction(SIGINT, &sa, NULL) == -1)
 	{
-		memset(&sa, 0, sizeof(sa));
-		sa.sa_handler = SIG_IGN;
-		sigemptyset(&sa.sa_mask);
-		sa.sa_flags = 0;
-		if (sigaction(SIGINT, &sa, &old_act) == -1)
-		{
-			perror("sigaction");
-			exit(EXIT_FAILURE);
-		}
-	}
-	else
-	{
-		if (sigaction(SIGINT, &old_act, NULL) == -1)
-		{
-			perror("sigaction");
-			exit(EXIT_FAILURE);
-		}
+		perror("sigaction");
+		exit(EXIT_FAILURE);
 	}
 }
 

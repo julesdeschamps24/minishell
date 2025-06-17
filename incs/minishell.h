@@ -178,7 +178,6 @@ t_token				*assign_redirection(t_tds *new, t_token *args,
 						t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 
-void				signal_init(void);
 void				free_array(char **array);
 
 // expand_var
@@ -234,8 +233,9 @@ int					subshell(char *str, t_data *data, t_tds *tds);
 bool				change_fd(t_tds *tds, t_data *data);
 
 void				sig_init_heredoc(void);
-void				signal_init(void);
+void				signal_init(int mode);
 bool				is_redirection(t_cat cat);
 void				path_pointer(t_data *data);
-void reset_signals_child(void);
+void				reset_signals_child(void);
+void parent_sigint_control();
 #endif
