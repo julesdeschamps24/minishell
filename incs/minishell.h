@@ -82,27 +82,27 @@ typedef struct s_tds
 
 typedef struct s_data
 {
-	char		**env;
-	char		**safe_env;
-	char		*path;
-	char		**built_in_name;
-	int			exit_code;
-	char		*old_pwd;
-	char		*pwd;
-	bool		is_unset;
-	bool		is_op;
-	bool		is_error_exec;
-	bool		is_env;
-	t_tds		*tds;
+	char			**env;
+	char			**safe_env;
+	char			*path;
+	char			**built_in_name;
+	int				exit_code;
+	char			*old_pwd;
+	char			*pwd;
+	bool			is_unset;
+	bool			is_op;
+	bool			is_error_exec;
+	bool			is_env;
+	t_tds			*tds;
 }					t_data;
 
 typedef void		(*t_manager_func)(t_tds *, t_data *);
 typedef void		(*t_manager_built_in)(t_tds *, t_data *);
 
 // Init
-int	init_data(t_data *data, char **env, int i);
+int					init_data(t_data *data, char **env, int i);
 // int					handle_command(char *prompt, t_data *data);
-int	handle_command(char *input, t_data *data, bool malloc);
+int					handle_command(char *input, t_data *data, bool malloc);
 
 // central_parsing
 int					central_parsing(char *prompt, t_data *tree, int i);
@@ -164,7 +164,8 @@ void				cd_cmd(t_data *data, t_tds *tds);
 bool				exit_cmd(t_tds *tds, t_data *data);
 bool				export_cmd(t_tds *tds, t_data *data);
 bool				insert_str(t_data *data, char *str);
-int					do_replace(t_data *data, char *str, int j, int i, int count_p);
+int					do_replace(t_data *data, char *str, int j, int i,
+						int count_p);
 bool				replace_str(t_data *data, char *str);
 bool				is_already_in(char **env, char *str);
 
@@ -173,8 +174,8 @@ t_tds				*new_tds(void);
 int					create_tds(t_tds *tds, t_token *start, t_token *end);
 t_token				*add_cmd(t_tds *new, t_token *args, int size, int k);
 t_token				*add_operator(t_tds *new, t_token *args, t_cat op);
-t_token				*assign_redirection(t_tds *new,
-						t_token *args, t_subtype sub);
+t_token				*assign_redirection(t_tds *new, t_token *args,
+						t_subtype sub);
 void				ft_wait_pid(t_tds *tds, t_data *data);
 
 void				signal_init(void);
@@ -194,15 +195,15 @@ void				remove_quotes(char *str, t_state state, int i, int j);
 char				*fill_str(char *old_str, int size, t_data *data,
 						t_state state);
 t_env_expand		init_expand(char *str, int i);
-void				no_dollar_condition(char *str,
-						char *old_str, int *i, int *j);
+void				no_dollar_condition(char *str, char *old_str, int *i,
+						int *j);
 void				remove_quotes(char *str, t_state state, int i, int j);
 
-//expand_var
+// expand_var
 int					name_size(char *str);
 int					manage_env_expend(t_tds *head, t_data *data);
-int					content_size(char *env_name,
-						t_data *data, int name_size, t_state state);
+int					content_size(char *env_name, t_data *data, int name_size,
+						t_state state);
 int					size_full_str(char *str, t_data *data);
 int					which_var(char *name, t_data *data, int name_size);
 
@@ -219,11 +220,11 @@ bool				cmd_in(t_token *start);
 int					redirection_counter(t_token *start);
 int					init_parenthesis(t_tds *tds, t_token *token);
 
-//ambigous manager
+// ambigous manager
 int					ambigous_manager(t_tds *tds);
 bool				is_in_cmd_root(t_cat cat);
 
-//wildcard
+// wildcard
 
 void				manage_parenthesis(t_tds *tds, t_data *data);
 
@@ -236,4 +237,5 @@ void				sig_init_heredoc(void);
 void				signal_init(void);
 bool				is_redirection(t_cat cat);
 void				path_pointer(t_data *data);
+void reset_signals_child(void);
 #endif

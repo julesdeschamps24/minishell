@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:31 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/17 12:02:18 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/06 18:35:32 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,12 @@
 static int	change_inf_out(t_tds *tds, t_data *data)
 {
 	char *tmp;
-	char	path[PATH_MAX];
 
-	if (!getcwd(path, PATH_MAX))
-		return (false);
 	if (tds->infile)
 	{
 		tmp = ft_strdup(tds->infile);
 		free(tds->infile);
-		tds->infile = ft_strjoin(path, tmp);
+		tds->infile = ft_strjoin(data->pwd, tmp);
 		free(tmp);
 		tds->fd_r = open(tds->infile, O_RDONLY | S_IRUSR | S_IWUSR);
 		if (tds->fd_r == -1)
@@ -40,8 +37,7 @@ static int	change_inf_out(t_tds *tds, t_data *data)
 	{
 		tmp = ft_strdup(tds->outfile);
 		free(tds->outfile);
-		tds->outfile = ft_strjoin(path, "/"); //free plus tard le tds_>outfile
-		tds->outfile = ft_strjoin(tds->outfile, tmp);
+		tds->outfile = ft_strjoin(data->pwd, tmp);
 		free(tmp);
 		if(tds->is_append == true)
 			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
