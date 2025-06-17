@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:12 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:41:14 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/17 11:31:20 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ static	void	print_tab(char **env)
 	i = 0;
 	while (env[i])
 	{
-		printf("%s\n", env[i]);
+		write(1, env[i], ft_strlen(env[i]));
+		write(1, "\n", 1);
 		i++;
 	}
 }
@@ -28,7 +29,7 @@ void	env_cmd(t_tds *tds, t_data *data)
 {
 	if (data->is_env == false)
 	{
-		printf("No such file or directory\n");
+		write(1, "No such file or directory\n", 27);
 		tds->code_exit = 127;
 	}
 	else

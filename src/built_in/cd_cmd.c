@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:40:48 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/17 11:06:09 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/17 12:14:54 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 		return (1);
 	if(stat(path, &info) != 0)
 		return(1);
-	if(S_ISDIR(info.st_mode))
+	if(S_ISDIR(info.st_mode) != 0)
 	{
-		printf("Ce n'est pas un répertoire. \n", tds->cmd);
+		printf("Ce n'est pas un répertoire. \n");
 		return(1);
 	}
 	if (chdir(tds->arg[1]) == -1)

@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/12 14:06:47 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/17 13:28:48 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ bool	is_already_in(char **env, char *str)
 	int	j;
 	int	count_p;
 
-	j = -1;
-	i = -1;
-	count_p = -1;
+	j = 0;
+	i = 0;
+	count_p = 0;
 	while (str[i] != '=')
 	{
 		if (str[i] == '+')
