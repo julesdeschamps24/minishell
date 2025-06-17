@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/09 21:53:46 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/16 23:41:15 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,20 +80,20 @@ t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe)
 	return (NULL);
 }
 
-void close_fd(t_tds *start, t_tds *last)
+void	close_fd(t_tds *start, t_tds *last)
 {
-	if(start != last)
+	if (start != last)
 	{
-		if(start->left_root)
+		if (start->left_root)
 			close_fd(start->left_root, last);
-		if(start->right_root)
+		if (start->right_root)
 			close_fd(start->right_root, last);
-		if(start->fd_r != -2)
+		if (start->fd_r != -2)
 		{
 			close(start->fd_r);
 			start->fd_r = -2;
 		}
-		if(start->fd_w != -2)
+		if (start->fd_w != -2)
 		{
 			close(start->fd_w);
 			start->fd_w = -2;
@@ -110,7 +110,7 @@ void	close_unused_fd(t_tds *tds, t_tds *head)
 	if (tds->fd_to_close != -2)
 		close(tds->fd_to_close);
 	tds->fd_to_close = -2;
-	if(tds->last_fd != -2)
+	if (tds->last_fd != -2)
 		close(tds->last_fd);
 	tds->last_fd = -2;
 }
@@ -120,6 +120,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	char	*path;
 
 	clear_history();
+	reset_signals_child();
 	path = check_path(tds->arg[0], data);
 	close_unused_fd(tds, data->tds);
 	if (path == NULL && ft_strcmp("ls", tds->cmd) == 0)
@@ -165,33 +166,24 @@ static void	child_process(t_tds *tds, t_data *data)
 	}
 }
 
-void handle_child_status(int status)
-{
-    if (WIFSIGNALED(status))
-    {
-        int sig = WTERMSIG(status);
-        if (sig == SIGINT)
-            write(1, "\n", 1);
-        else if (sig == SIGQUIT)
-            write(1, "Quit (core dumped)\n", 19);
-    }
-}
-
 static void	do_fork_cmd(t_tds *tds, t_data *data)
 {
 	int	pid;
 	int	status;
 
+	parent_sigint_control(1);
 	pid = fork();
 	if (pid == -1)
 		exit(-1);
 	tds->pid = pid;
 	if (pid == 0)
 		child_process(tds, data);
+	parent_sigint_control(0);
 	if (tds->is_near_pipe == false)
 	{
-		pid = waitpid(-1, &status, 0);
-		// handle_child_status(status);
+		pid = waitpid(pid, &status, 0);
+		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
+			write(1, "\n", 1);
 		tds->code_exit = WEXITSTATUS(status);
 		return ;
 	}
@@ -207,7 +199,6 @@ static void	built_in_no_fork(t_tds *tds, t_data *data)
 	}
 	manage_built_in(tds, data);
 }
-
 
 void	manage_cmd(t_tds *tds, t_data *data)
 {
