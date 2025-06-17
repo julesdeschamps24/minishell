@@ -81,7 +81,6 @@ static int	heredoc_data(char *stop, t_tds *tds, t_data *data)
 	char	*buf;
 	int		fd_stdin;
 
-	sig_init_heredoc();
 	fd_stdin = dup(STDIN_FILENO);
 	if (heredoc_name(tds) == 1)
 		return (1);
@@ -109,9 +108,10 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 {
 	if (expand_monitoring(tds, data) == 1)
 		return ;
+	signal_init(1);
 	if (heredoc_data(tds->cmd, tds, data) == 1)
 		return ;
-	signal_init();
+	signal_init(0);
 	if (g_status_signal != 0)
 	{
 		close(tds->fd_r);

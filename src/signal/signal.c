@@ -39,17 +39,10 @@ void	heredoc_handler(int sig)
 	}
 }
 
-void	sig_init_heredoc(void)
+static void child_quit_handler(int sig)
 {
-	struct sigaction	sa;
-
-	memset(&sa, 0, sizeof(sa));
-	sa.sa_handler = heredoc_handler;
-	if (sigaction(SIGINT, &sa, NULL) == -1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
+    if (sig == SIGQUIT)
+        exit(131); 
 }
 
 void	reset_signals_child(void)
@@ -96,13 +89,13 @@ void	signal_init(int mode)
 		sa.sa_handler = int_handler;
 		if (sigaction(SIGINT, &sa, NULL) == -1)
 		{
-			perror("sigaction(SIGINT)");
+			perror("sigaction");
 			exit(EXIT_FAILURE);
 		}
 		sa.sa_handler = SIG_IGN;
 		if (sigaction(SIGQUIT, &sa, NULL) == -1)
 		{
-			perror("sigaction(SIGQUIT)");
+			perror("sigaction");
 			exit(EXIT_FAILURE);
 		}
 	}
@@ -112,13 +105,13 @@ void	signal_init(int mode)
 		sa.sa_handler = heredoc_handler;
 		if (sigaction(SIGINT, &sa, NULL) == -1)
 		{
-			perror("sigaction(SIGINT) heredoc");
+			perror("sigaction");
 			exit(EXIT_FAILURE);
 		}
 		sa.sa_handler = SIG_IGN;
 		if (sigaction(SIGQUIT, &sa, NULL) == -1)
 		{
-			perror("sigaction(SIGQUIT) heredoc");
+			perror("sigaction");
 			exit(EXIT_FAILURE);
 		}
 	}

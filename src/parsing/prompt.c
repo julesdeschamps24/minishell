@@ -22,7 +22,7 @@ int	prompt_display(t_data *data)
 
 	while (1)
 	{
-		signal_init();
+		signal_init(0);
 		input = readline("[minishell] > ");
 		if (input == NULL)
 		{
