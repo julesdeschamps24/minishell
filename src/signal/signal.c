@@ -23,7 +23,7 @@ static void	int_handler(int signal)
 	if (signal == SIGINT)
 	{
 		rl_replace_line("", 0);
-		write(1, "\n", 1);
+		write(1, "^C\n", 3);
 		rl_on_new_line();
 		rl_redisplay();
 	}
@@ -33,7 +33,7 @@ void	heredoc_handler(int sig)
 {
 	if (sig == SIGINT)
 	{
-		write(1, "\n", 1);
+		write(1, "^C", 2);
 		g_status_signal = 1;
 		close(STDIN_FILENO);
 	}
@@ -59,6 +59,12 @@ void	reset_signals_child(void)
 		perror("sigaction");
 		exit(EXIT_FAILURE);
 	}
+	sa.sa_handler = child_quit_handler;
+    if (sigaction(SIGQUIT, &sa, NULL) == -1)
+    {
+        perror("sigaction");
+        exit(EXIT_FAILURE);
+    }
 }
 
 void	parent_sigint_control(void)
@@ -66,10 +72,15 @@ void	parent_sigint_control(void)
 	struct sigaction	sa;
 
 	memset(&sa, 0, sizeof(sa));
-	sa.sa_handler = SIG_IGN;
 	sigemptyset(&sa.sa_mask);
+	sa.sa_handler = SIG_IGN;
 	sa.sa_flags = 0;
 	if (sigaction(SIGINT, &sa, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+	if (sigaction(SIGQUIT, &sa, NULL) == -1)
 	{
 		perror("sigaction");
 		exit(EXIT_FAILURE);

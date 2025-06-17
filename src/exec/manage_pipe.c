@@ -46,8 +46,12 @@ static void	return_code(t_tds *tds)
 	waitpid(pid, &status_r, 0);
 	code_r = WEXITSTATUS(status_r);
 	if (WIFSIGNALED(status_r) && WTERMSIG(status_r) == SIGINT)
+	{
 		write(1, "\n", 1);
-	tds->code_exit = code_r;
+		tds->code_exit = 130;
+	}
+	else
+		tds->code_exit = code_r;
 }
 
 void	manage_pipe(t_tds *tds, t_data *data)

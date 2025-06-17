@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   manage_cmd.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:42:58 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/16 23:41:15 by judescha         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "error.h"
 #include "free.h"
 #include "libft.h"
@@ -183,8 +171,12 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	{
 		pid = waitpid(pid, &status, 0);
 		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
+		{
 			write(1, "\n", 1);
-		tds->code_exit = WEXITSTATUS(status);
+			tds->code_exit = 130;
+		}
+		else
+			tds->code_exit = WEXITSTATUS(status);
 		return ;
 	}
 	tds->pid_child = pid;
