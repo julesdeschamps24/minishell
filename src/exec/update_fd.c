@@ -16,16 +16,10 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-static int	change_inf_out(t_tds *tds, t_data *data)
+static int	change_inf_out(t_tds *tds)
 {
-	char *tmp;
-
 	if (tds->infile)
 	{
-		tmp = ft_strdup(tds->infile);
-		free(tds->infile);
-		tds->infile = ft_strjoin(data->pwd, tmp);
-		free(tmp);
 		tds->fd_r = open(tds->infile, O_RDONLY | S_IRUSR | S_IWUSR);
 		if (tds->fd_r == -1)
 		{
@@ -35,14 +29,11 @@ static int	change_inf_out(t_tds *tds, t_data *data)
 	}
 	if (tds->outfile)
 	{
-		tmp = ft_strdup(tds->outfile);
-		free(tds->outfile);
-		tds->outfile = ft_strjoin(data->pwd, tmp);
-		free(tmp);
-		if(tds->is_append == true)
+		if (tds->is_append == true)
 			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT | O_APPEND, 0644);
 		else
-			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
+			tds->fd_w = open(tds->outfile, O_WRONLY | O_CREAT,
+					S_IRUSR | S_IWUSR);
 		if (tds->fd_w == -1)
 		{
 			perror(tds->outfile);
@@ -52,9 +43,9 @@ static int	change_inf_out(t_tds *tds, t_data *data)
 	return (true);
 }
 
-bool	change_fd(t_tds *tds, t_data *data)
+bool	change_fd(t_tds *tds)
 {
-	if (change_inf_out(tds, data) == false)
+	if (change_inf_out(tds) == false)
 		return (false);
 	if (tds->fd_w != -2)
 	{

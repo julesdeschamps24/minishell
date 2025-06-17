@@ -112,12 +112,6 @@ static void	child_process(t_tds *tds, t_data *data)
 	reset_signals_child();
 	path = check_path(tds->arg[0], data);
 	close_unused_fd(tds, data->tds);
-	if (path == NULL && ft_strcmp("ls", tds->cmd) == 0)
-	{
-		ft_printf_err("OOOOOOOH im not a ls\n");
-		close_process(tds, path);
-		exit(0);
-	}
 	if (is_built_in(tds, data) == false && !path)
 	{
 		close_process(tds, path);
@@ -128,7 +122,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	}
 	else
 	{
-		if (!change_fd(tds, data))
+		if (!change_fd(tds))
 			exit(-1);
 		if (is_built_in(tds, data) == true)
 		{
@@ -189,7 +183,7 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 
 static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
-	if (!change_fd(tds, data))
+	if (!change_fd(tds))
 	{
 		tds->code_exit = -1;
 		return ;
