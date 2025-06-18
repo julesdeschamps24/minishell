@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:46:16 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/16 20:11:56 by judescha         ###   ########.fr       */
+/*   Created: 2025/06/18 03:47:21 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:47:21 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static int	init_built_in(t_data *data)
 static int	fill_env_i(t_data *data)
 {
 	char		path[PATH_MAX];
-	const char  *path_val = "/usr/local/bin:/usr/bin:/bin";
+	const char	*path_val = "/usr/local/bin:/usr/bin:/bin";
 
 	if (!getcwd(path, PATH_MAX))
 		return (1);

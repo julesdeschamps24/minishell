@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_command.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:46:11 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:50:49 by adrouin          ###   ########.fr       */
+/*   Created: 2025/06/18 03:47:45 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:47:45 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	handle_command(char *input, t_data *data, bool malloc)
 	{
 		if (data->tds != NULL)
 		{
-			if(malloc == true)
+			if (malloc == true)
 				free(input);
 			tds_exec(data->tds, data);
 			data->exit_code = data->tds->code_exit;
