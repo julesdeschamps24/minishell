@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   assign_redirection.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/18 03:24:23 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:24:24 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include "minishell.h"
 #include <dirent.h>
@@ -78,85 +90,14 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 	return (tds);
 }
 
-void	update_outfile(t_tds *tds, t_tds *last)
-{
-	if (last->left_root)
-	{
-		if (last->left_root->outfile)
-		{
-			free(last->left_root->outfile);
-			last->left_root->outfile = NULL;
-		}
-		if (last->left_root->fd_w != -2)
-		{
-			close(last->left_root->fd_w);
-			last->left_root->fd_w = -2;
-		}
-		last->left_root->outfile = strdup(tds->cmd);
-		if (tds->cat == IS_APPEND)
-			tds->left_root->is_append = true;
-		else
-			tds->left_root->is_append = false;
-	}
-}
-
-static bool	heredoc_last_infile(t_tds *tds, t_tds *start)
-{
-	while (start)
-	{
-		if ((start->cat == IS_INFILE || start->cat == IS_HEREDOC)
-			&& tds != start)
-			return (false);
-		else if (start == tds)
-			return (true);
-		start = start->left_root;
-	}
-	return (false);
-}
-
-void	destroy_heredoc(t_tds *tds)
-{
-	close(tds->fd_r);
-	unlink(tds->infile);
-	free(tds->infile);
-}
-
-void	update_infile(t_tds *tds, t_tds *last, t_tds *start)
-{
-	if (last->left_root)
-	{
-		if (last->left_root->fd_r != -2)
-		{
-			close(last->left_root->fd_r);
-			last->left_root->fd_r = -2;
-		}
-		if (last->left_root->infile)
-		{
-			free(last->left_root->infile);
-			last->left_root->infile = NULL;
-		}
-		if (tds->cat == IS_INFILE)
-			last->left_root->infile = strdup(tds->cmd);
-		else if (heredoc_last_infile(tds, start) == true)
-		{
-			last->left_root->infile = tds->infile;
-			last->left_root->is_here_doc = true;
-		}
-		else if (tds->cat == IS_HEREDOC)
-			destroy_heredoc(tds);
-	}
-	else if (tds->cat == IS_HEREDOC)
-		destroy_heredoc(tds);
-}
-
 t_tds	*set_redirection(t_tds *tds, t_data *data)
 {
 	int						redir_count;
 	t_tds					*start;
 	t_tds					*last;
 	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
-			manage_and, manage_infile, manage_outfile, manage_here_doc,
-			manage_parenthesis, manage_append};
+		manage_and, manage_infile, manage_outfile, manage_here_doc,
+		manage_parenthesis, manage_append};
 
 	start = tds;
 	last = last_tds_node(tds, start);
@@ -170,9 +111,9 @@ t_tds	*set_redirection(t_tds *tds, t_data *data)
 		if (tds->code_exit != 0)
 			return (redirection_error(tds, start));
 		if (tds->cat == IS_OUTFILE || tds->cat == IS_APPEND)
-			update_outfile(tds, last);
+			update_outfile_ass(tds, last);
 		if (tds->cat == IS_INFILE || tds->cat == IS_HEREDOC)
-			update_infile(tds, last, start);
+			update_infile_ass(tds, last, start);
 		tds = start;
 	}
 	return (last);

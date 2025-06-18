@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tds_exec.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:43:27 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 17:37:33 by adrouin          ###   ########.fr       */
+/*   Created: 2025/06/18 03:45:18 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:45:18 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ bool	is_redirection(t_cat cat)
 int	tds_exec(t_tds *tds, t_data *data)
 {
 	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
-			manage_and, manage_infile, manage_outfile, manage_here_doc,
-			manage_parenthesis, manage_append};
+		manage_and, manage_infile, manage_outfile, manage_here_doc,
+		manage_parenthesis, manage_append};
 
 	tds = set_redirection(tds, data);
 	if (g_status_signal != 0)

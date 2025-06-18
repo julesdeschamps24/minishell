@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   manage_cmd.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/18 03:43:06 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:43:07 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "error.h"
 #include "free.h"
 #include "libft.h"
@@ -8,100 +20,32 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-static void	close_process(t_tds *tds, char *path)
+static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 {
-	if (tds->is_here_doc == true)
-		unlink(tds->infile);
-	if (tds->outfile)
-		free(tds->outfile);
-	if (tds->infile)
-		free(tds->infile);
-	if (tds->fd_r != -2)
-		close(tds->fd_r);
-	if (tds->fd_w != -2)
-		close(tds->fd_w);
-	if (path)
-		free(path);
-	tds->outfile = NULL;
-	tds->infile = NULL;
-	tds->fd_w = -2;
-	tds->fd_r = -2;
-}
-
-void	print_error(char *ref, char *msg)
-{
-	char	*err_msg;
-	int		size;
-
-	if (ref == NULL)
-		write(2, msg, sizeof(msg));
+	if (!change_fd(tds))
+		exit(-1);
+	if (is_built_in(tds, data) == true)
+	{
+		manage_built_in(tds, data);
+		exit(tds->code_exit);
+	}
 	else
 	{
-		size = ft_strlen(ref) + ft_strlen(msg);
-		err_msg = calloc(sizeof(char), size + 1);
-		ft_sprintf(err_msg, "%s%s", ref, msg);
-		write(2, err_msg, size);
-		free(err_msg);
-	}
-}
-
-t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe)
-{
-	t_tds	*res;
-	t_tds	*ret;
-
-	if (!head)
-		return (NULL);
-	if (head->cat == IS_PIPE)
-		last_pipe = head;
-	if (head == tds)
-	{
-		ret = last_pipe;
-		last_pipe = NULL;
-		return (ret);
-	}
-	res = find_last_pipe(tds, head->right_root, last_pipe);
-	if (res)
-		return (res);
-	res = find_last_pipe(tds, head->left_root, last_pipe);
-	if (res)
-		return (res);
-	return (NULL);
-}
-
-void	close_fd(t_tds *start, t_tds *last)
-{
-	if (start != last)
-	{
-		if (start->left_root)
-			close_fd(start->left_root, last);
-		if (start->right_root)
-			close_fd(start->right_root, last);
-		if (start->fd_r != -2)
+		if (do_access(path, tds->arg[0]) == 1)
+			execve(path, tds->arg, data->env);
+		if (ft_strcmp("$PWD", tds->cmd) == 0)
 		{
-			close(start->fd_r);
-			start->fd_r = -2;
+			close_process(tds, path);
+			free_tds(data->tds);
+			free_data(data);
+			exit(126);
 		}
-		if (start->fd_w != -2)
-		{
-			close(start->fd_w);
-			start->fd_w = -2;
-		}
+		close_process(tds, path);
+		print_error(tds->arg[0], NO_FILL);
+		free_tds(data->tds);
+		free_data(data);
+		exit(127);
 	}
-}
-
-void	close_unused_fd(t_tds *tds, t_tds *head)
-{
-	t_tds	*last_pipe;
-
-	last_pipe = find_last_pipe(tds, head, NULL);
-	close_fd(head, last_pipe);
-	if (tds->fd_to_close != -2)
-		close(tds->fd_to_close);
-	tds->fd_to_close = -2;
-	if (tds->last_fd != -2)
-		close(tds->last_fd);
-	tds->last_fd = -2;
 }
 
 static void	child_process(t_tds *tds, t_data *data)
@@ -121,32 +65,7 @@ static void	child_process(t_tds *tds, t_data *data)
 		exit(127);
 	}
 	else
-	{
-		if (!change_fd(tds))
-			exit(-1);
-		if (is_built_in(tds, data) == true)
-		{
-			manage_built_in(tds, data);
-			exit(tds->code_exit);
-		}
-		else
-		{
-			if (do_access(path, tds->arg[0]) == 1)
-				execve(path, tds->arg, data->env);
-			if (ft_strcmp("$PWD", tds->cmd) == 0)
-			{
-				close_process(tds, path);
-				free_tds(data->tds);
-				free_data(data);
-				exit(126);
-			}
-			close_process(tds, path);
-			print_error(tds->arg[0], NO_FILL);
-			free_tds(data->tds);
-			free_data(data);
-			exit(127);
-		}
-	}
+		manage_real_cmd(tds, data, path);
 }
 
 static void	do_fork_cmd(t_tds *tds, t_data *data)
@@ -164,18 +83,7 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 	if (tds->is_near_pipe == false)
 	{
 		pid = waitpid(pid, &status, 0);
-		if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
-		{
-			write(1, "\n", 1);
-			tds->code_exit = 130;
-		}
-		else if(WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
-		{
-			write(1, "Quit\n", 5);
-			tds->code_exit = 131;
-		}
-		else
-			tds->code_exit = WEXITSTATUS(status);
+		check_return_status(tds, status);
 		return ;
 	}
 	tds->pid_child = pid;

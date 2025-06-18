@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_infile.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:43:00 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/06 18:50:50 by adrouin          ###   ########.fr       */
+/*   Created: 2025/06/18 03:43:45 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:43:45 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char *full_path(char *s, char *tmp)
+char	*full_path(char *s, char *tmp)
 {
-	char *path;
+	char	*path;
 
-	if(s[0] != '/')
+	if (s[0] != '/')
 		path = ft_strjoin(tmp, s);
 	else
 		path = ft_strdup(s);

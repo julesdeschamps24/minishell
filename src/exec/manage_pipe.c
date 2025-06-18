@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   manage_pipe.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/18 03:44:14 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:44:16 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minishell.h"
 #include <stdio.h>
 #include <unistd.h>
@@ -21,13 +33,32 @@ static void	update_following_pipe(t_tds *tds)
 	}
 }
 
+void	check_return_status(t_tds *tds, int status)
+{
+	int	code;
+
+	code = WEXITSTATUS(status);
+	if (WIFSIGNALED(status) && WTERMSIG(status) == SIGINT)
+	{
+		write(1, "\n", 1);
+		tds->code_exit = 130;
+	}
+	else if (WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
+	{
+		write(1, "Quit\n", 1);
+		tds->code_exit = 131;
+	}
+	else
+		tds->code_exit = code;
+}
+
 static void	return_code(t_tds *tds)
 {
 	t_tds	*temp;
 	int		pid;
 	int		status_r;
-	int		code_r;
 
+	status_r = 0;
 	temp = tds->right_root;
 	while (temp)
 	{
@@ -44,19 +75,7 @@ static void	return_code(t_tds *tds)
 		temp = temp->left_root;
 	}
 	waitpid(pid, &status_r, 0);
-	code_r = WEXITSTATUS(status_r);
-	if (WIFSIGNALED(status_r) && WTERMSIG(status_r) == SIGINT)
-	{
-		write(1, "\n", 1);
-		tds->code_exit = 130;
-	}
-	else if(WIFSIGNALED(status_r) && WTERMSIG(status_r) == SIGQUIT)
-	{
-		write(1, "Quit\n", 5);
-		tds->code_exit = 131;
-	}
-	else
-		tds->code_exit = code_r;
+	check_return_status(tds, status_r);
 }
 
 void	manage_pipe(t_tds *tds, t_data *data)

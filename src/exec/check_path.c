@@ -65,7 +65,7 @@ char	*check_path(char *cmd, t_data *data)
 	char	*tmp;
 
 	no_path = 0;
-	if (ft_strchr(cmd, (int) '/') != NULL)
+	if (ft_strchr(cmd, '/') != NULL)
 		return (ft_strdup(cmd));
 	if (data->path != NULL && data->is_env == true)
 	{
@@ -82,8 +82,6 @@ char	*check_path(char *cmd, t_data *data)
 		return (NULL);
 	path = ft_strjoin(pwd, tmp);
 	free(tmp);
-	if (!path)
-		return (NULL);
 	return (path);
 }
 
