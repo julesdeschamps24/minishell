@@ -238,4 +238,18 @@ bool				is_redirection(t_cat cat);
 void				path_pointer(t_data *data);
 void				reset_signals_child(void);
 void parent_sigint_control();
+
+
+//redir
+void	update_outfile_ass(t_tds *tds, t_tds *last);
+void	update_infile_ass(t_tds *tds, t_tds *last, t_tds *start);
+
+//cmd
+void	close_unused_fd(t_tds *tds, t_tds *head);
+void	close_process(t_tds *tds, char *path);
+void	check_return_status(t_tds *tds, int status);
+void	print_error(char *ref, char *msg);
+
+
+
 #endif

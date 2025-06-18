@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signal.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:47:28 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:47:28 by adrouin          ###   ########.fr       */
+/*   Created: 2025/06/18 03:52:12 by judescha          #+#    #+#             */
+/*   Updated: 2025/06/18 03:52:12 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,37 +39,6 @@ static void	heredoc_handler(int sig)
 	}
 }
 
-static void child_quit_handler(int sig)
-{
-    if (sig == SIGQUIT)
-	{
-		write(1, "Quit\n", 5);
-        exit(131); 
-	}
-}
-
-void	reset_signals_child(void)
-{
-	struct sigaction	sa;
-
-	memset(&sa, 0, sizeof(sa));
-	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = 0;
-	sa.sa_handler = SIG_DFL;
-	if (sigaction(SIGINT, &sa, NULL) == -1 || sigaction(SIGQUIT, &sa, NULL) ==
-		-1)
-	{
-		perror("sigaction");
-		exit(EXIT_FAILURE);
-	}
-	sa.sa_handler = child_quit_handler;
-    if (sigaction(SIGQUIT, &sa, NULL) == -1)
-    {
-        perror("sigaction");
-        exit(EXIT_FAILURE);
-    }
-}
-
 void	parent_sigint_control(void)
 {
 	struct sigaction	sa;
@@ -90,6 +59,22 @@ void	parent_sigint_control(void)
 	}
 }
 
+void	shell_mode(struct sigaction sa)
+{
+	sa.sa_handler = int_handler;
+	if (sigaction(SIGINT, &sa, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+	sa.sa_handler = SIG_IGN;
+	if (sigaction(SIGQUIT, &sa, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+}
+
 void	signal_init(int mode)
 {
 	struct sigaction	sa;
@@ -99,20 +84,7 @@ void	signal_init(int mode)
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = SA_RESTART;
 	if (mode == 0)
-	{
-		sa.sa_handler = int_handler;
-		if (sigaction(SIGINT, &sa, NULL) == -1)
-		{
-			perror("sigaction");
-			exit(EXIT_FAILURE);
-		}
-		sa.sa_handler = SIG_IGN;
-		if (sigaction(SIGQUIT, &sa, NULL) == -1)
-		{
-			perror("sigaction");
-			exit(EXIT_FAILURE);
-		}
-	}
+		shell_mode(sa);
 	else if (mode == 1)
 	{
 		sa.sa_flags = 0;

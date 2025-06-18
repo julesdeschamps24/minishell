@@ -45,7 +45,7 @@ void	check_return_status(t_tds *tds, int status)
 	}
 	else if (WIFSIGNALED(status) && WTERMSIG(status) == SIGQUIT)
 	{
-		write(1, "Quit\n", 1);
+		write(1, "Quit\n", 5);
 		tds->code_exit = 131;
 	}
 	else
