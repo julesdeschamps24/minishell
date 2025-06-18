@@ -56,6 +56,9 @@ static t_tds	*update_tds_index(t_tds *tds, int *rc)
 	int	i;
 
 	i = 0;
+	if (tds->last_fd != -2)
+		close(tds->last_fd);
+	tds->last_fd = -2;
 	while (i < ((*rc) - 1))
 	{
 		tds = tds->left_root;

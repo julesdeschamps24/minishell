@@ -24,7 +24,7 @@ static void	update_following_pipe(t_tds *tds)
 	}
 	else if (tds->is_first_pipe == 1)
 	{
-		if (tds->left_root->cat == IS_CMD)
+		if (tds->left_root->cat != IS_PIPE)
 		{
 			tds->left_root->last_fd = tds->fd_w;
 		}
