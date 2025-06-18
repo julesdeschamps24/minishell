@@ -60,6 +60,8 @@ EXEC = tds_exec.c \
 	here_doc.c \
 	check_path.c \
 	assign_redirection.c \
+	modif_redirection.c \
+	close_fd_in_cmd.c \
 	subshell.c 
 
 FREE = exit_free.c \
@@ -77,6 +79,7 @@ BUILT_IN = cd_cmd.c \
 	update_fd.c 
 
 SIGNAL = signal.c \
+		 child_signal.c \
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(BINARY_DIR), $(BINARY_TREE)) \
