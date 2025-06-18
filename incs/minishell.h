@@ -168,6 +168,7 @@ int					do_replace(t_data *data, char *str, int j, int i,
 						int count_p);
 bool				replace_str(t_data *data, char *str);
 bool				is_already_in(char **env, char *str);
+bool				is_already_in_comp(char *str, char *env, int i, int count_p);
 
 // ll_tds
 t_tds				*new_tds(void);

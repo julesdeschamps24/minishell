@@ -1,17 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cd_cmd.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/30 16:40:48 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/17 12:14:54 by adrouin          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "minishell.h"
-
 static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 {
 	struct stat info;
@@ -21,11 +7,15 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	data->old_pwd = ft_strdup(path);
 	if (data->old_pwd == NULL)
 		return (1);
-	if(stat(path, &info) != 0)
+	char *tt=ft_strdup(path);
+	tt = ft_strjoin(path, "/");
+	tt = ft_strjoin(tt, tds->arg[1]);
+	if(stat(tt, &info) != 0)
 		return(1);
-	if(S_ISDIR(info.st_mode) != 0)
+	int sol = S_ISDIR(info.st_mode);
+	if(S_ISDIR(info.st_mode) == 0)
 	{
-		printf("Ce n'est pas un répertoire. \n");
+		printf("Not a directory\n");
 		return(1);
 	}
 	if (chdir(tds->arg[1]) == -1)

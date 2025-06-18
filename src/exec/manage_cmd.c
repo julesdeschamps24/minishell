@@ -91,12 +91,23 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 
 static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
+
+	int original_stdin = dup(STDIN_FILENO);
+    int original_stdout = dup(STDOUT_FILENO);
+
 	if (!change_fd(tds))
 	{
 		tds->code_exit = -1;
 		return ;
 	}
 	manage_built_in(tds, data);
+	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
+	{
+        dup2(original_stdin, STDIN_FILENO);
+        dup2(original_stdout, STDOUT_FILENO);
+        close(original_stdin);
+        close(original_stdout);
+    }
 }
 
 void	manage_cmd(t_tds *tds, t_data *data)
