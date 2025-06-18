@@ -91,12 +91,18 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 
 static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
-	int original_stdin = dup(STDIN_FILENO);
-    int original_stdout = dup(STDOUT_FILENO);
+	int	original_stdin;
+	int	original_stdout;
 
+	original_stdin = dup(STDIN_FILENO);
+    original_stdout = dup(STDOUT_FILENO);
 	if (!change_fd(tds))
 	{
-		tds->code_exit = -1;
+		dup2(original_stdin, STDIN_FILENO);
+        dup2(original_stdout, STDOUT_FILENO);
+        close(original_stdin);
+        close(original_stdout);
+		tds->code_exit = 1;
 		return ;
 	}
 	manage_built_in(tds, data);
