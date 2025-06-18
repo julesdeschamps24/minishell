@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_cmd.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: judescha <marvin@d42.fr>                   +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 03:43:06 by judescha          #+#    #+#             */
-/*   Updated: 2025/06/18 03:43:07 by judescha         ###   ########.fr       */
+/*   Updated: 2025/06/18 18:01:56 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,6 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 
 static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
-
 	int original_stdin = dup(STDIN_FILENO);
     int original_stdout = dup(STDOUT_FILENO);
 
