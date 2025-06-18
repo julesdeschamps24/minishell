@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:40:52 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/10 17:12:24 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/18 18:00:29 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ static	void	write_with_flag(t_tds *tds)
 
 void	echo_cmd(t_tds *tds)
 {
-	int	nb_arg;
 	int	i;
 
 	if (!tds->arg[1])
