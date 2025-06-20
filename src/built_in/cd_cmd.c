@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 17:55:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/19 11:15:11 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/20 14:42:19 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 {
 	if (getcwd(path, PATH_MAX) == NULL)
 		return (1);
-	free(data->old_pwd);
+	if (data->old_pwd != NULL)
+        free(data->old_pwd);
 	data->old_pwd = ft_strdup(path);
 	if (!data->old_pwd)
 		return (1);
@@ -60,7 +61,8 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 		return (1);
 	if (getcwd(path, PATH_MAX) == NULL)
 		return (1);
-	free(data->pwd);
+	if(data->pwd != NULL)
+		free(data->pwd);
 	data->pwd = ft_strdup(path);
 	if (!data->pwd)
 		return (1);
