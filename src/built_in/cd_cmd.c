@@ -6,37 +6,65 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 17:55:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/18 18:00:43 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/20 14:42:19 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
-{
-	struct stat info;
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <limits.h>
 
-	if (getcwd(path, PATH_MAX) == NULL)
+static int	is_valid_directory(const char *base_path, const char *arg)
+{
+	struct stat	info;
+	char		*tmp;
+	char		*full_path;
+	int			ret;
+
+	ret = 1;
+	tmp = ft_strjoin(base_path, "/");
+	if (!tmp)
 		return (1);
-	data->old_pwd = ft_strdup(path);
-	if (data->old_pwd == NULL)
+	full_path = ft_strjoin(tmp, arg);
+	free(tmp);
+	if (!full_path)
 		return (1);
-	char *tt=ft_strdup(path);
-	tt = ft_strjoin(path, "/");
-	tt = ft_strjoin(tt, tds->arg[1]);
-	if(stat(tt, &info) != 0)
-		return(1);
-	if(S_ISDIR(info.st_mode) == 0)
+	if (stat(full_path, &info) != 0)
+		ret = 1;
+	else if (S_ISDIR(info.st_mode) == 0)
 	{
 		printf("Not a directory\n");
-		return(1);
+		ret = 1;
 	}
+	else
+		ret = 0;
+	free(full_path);
+	return (ret);
+}
+
+static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
+{
+	if (getcwd(path, PATH_MAX) == NULL)
+		return (1);
+	if (data->old_pwd != NULL)
+        free(data->old_pwd);
+	data->old_pwd = ft_strdup(path);
+	if (!data->old_pwd)
+		return (1);
+	if (is_valid_directory(path, tds->arg[1]))
+		return (1);
 	if (chdir(tds->arg[1]) == -1)
 		return (1);
 	if (getcwd(path, PATH_MAX) == NULL)
 		return (1);
+	if(data->pwd != NULL)
+		free(data->pwd);
 	data->pwd = ft_strdup(path);
-	if (data->pwd == NULL)
+	if (!data->pwd)
 		return (1);
 	return (0);
 }

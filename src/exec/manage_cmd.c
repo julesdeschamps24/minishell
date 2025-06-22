@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 03:43:06 by judescha          #+#    #+#             */
-/*   Updated: 2025/06/18 18:01:56 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/19 11:21:40 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,22 +91,28 @@ static void	do_fork_cmd(t_tds *tds, t_data *data)
 
 static void	built_in_no_fork(t_tds *tds, t_data *data)
 {
-	int original_stdin = dup(STDIN_FILENO);
-    int original_stdout = dup(STDOUT_FILENO);
+	int	original_stdin;
+	int	original_stdout;
 
+	original_stdin = dup(STDIN_FILENO);
+	original_stdout = dup(STDOUT_FILENO);
 	if (!change_fd(tds))
 	{
-		tds->code_exit = -1;
+		dup2(original_stdin, STDIN_FILENO);
+		dup2(original_stdout, STDOUT_FILENO);
+		close(original_stdin);
+		close(original_stdout);
+		tds->code_exit = 1;
 		return ;
 	}
 	manage_built_in(tds, data);
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 	{
-        dup2(original_stdin, STDIN_FILENO);
-        dup2(original_stdout, STDOUT_FILENO);
-        close(original_stdin);
-        close(original_stdout);
-    }
+		dup2(original_stdin, STDIN_FILENO);
+		dup2(original_stdout, STDOUT_FILENO);
+		close(original_stdin);
+		close(original_stdout);
+	}
 }
 
 void	manage_cmd(t_tds *tds, t_data *data)
