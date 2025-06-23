@@ -26,7 +26,7 @@ static int	is_valid_directory(char *base_path, char *arg)
 	int			ret;
 
 	ret = 1;
-	if(base_path[ft_strlen(base_path)-1] != '/')
+	if (base_path[ft_strlen(base_path) - 1] != '/')
 	{
 		tmp = ft_strjoin(base_path, "/");
 		if (!tmp)
@@ -68,6 +68,15 @@ static int	update_env(t_data *data)
 			ft_sprintf(tmp, "PWD=%s", data->pwd);
 			data->env[i] = tmp;
 		}
+		if (strncmp(data->env[i], "OLDPWD=", 7) == 0)
+		{
+			free(data->env[i]);
+			tmp = calloc(sizeof(char), ft_strlen(data->old_pwd) + 8);
+			if (!tmp)
+				return (1);
+			ft_sprintf(tmp, "OLDPWD=%s", data->old_pwd);
+			data->env[i] = tmp;
+		}
 		i++;
 	}
 	return (0);
@@ -80,6 +89,7 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	if (data->old_pwd != NULL)
 		free(data->old_pwd);
 	data->old_pwd = ft_strdup(path);
+	printf("%s\n", path);
 	if (!data->old_pwd)
 		return (1);
 	if (is_valid_directory(path, tds->arg[1]))
@@ -98,7 +108,7 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	return (0);
 }
 
-static int update_is_path(t_data *data, t_tds *tds, char *path[PATH_MAX])
+static int	update_is_path(t_data *data, t_tds *tds, char *path[PATH_MAX])
 {
 	if (is_valid_directory(tds->arg[1], tds->arg[1]))
 		return (1);
@@ -116,12 +126,13 @@ static int update_is_path(t_data *data, t_tds *tds, char *path[PATH_MAX])
 	data->pwd = ft_strdup(tds->arg[1]);
 	if (!data->pwd)
 		return (1);
-	return (0);	
+	return (0);
 }
 
 void	cd_cmd(t_data *data, t_tds *tds)
 {
 	char	path[PATH_MAX];
+
 	if (ft_strncmp("/home/", tds->arg[1], 6) == 0)
 		update_is_path(data, tds, path);
 	else if (update_pwd_and_oldpwd(data, tds, path) == 1)
