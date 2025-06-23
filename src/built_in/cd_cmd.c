@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 17:55:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/21 12:34:41 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 16:34:17 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,16 @@ static int	is_valid_directory(char *base_path, char *arg)
 	int			ret;
 
 	ret = 1;
-	tmp = ft_strjoin(base_path, "/");
-	if (!tmp)
-		return (1);
-	full_path = ft_strjoin(tmp, arg);
-	free(tmp);
+	if(base_path[ft_strlen(base_path)-1] != '/')
+	{
+		tmp = ft_strjoin(base_path, "/");
+		if (!tmp)
+			return (1);
+		full_path = ft_strjoin(tmp, arg);
+		free(tmp);
+	}
+	else
+		full_path = ft_strdup(base_path);
 	if (!full_path)
 		return (1);
 	if (stat(full_path, &info) != 0)
@@ -69,11 +74,33 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	return (0);
 }
 
+static int update_is_path(t_data *data, t_tds *tds, char *path[PATH_MAX])
+{
+	if (is_valid_directory(tds->arg[1], tds->arg[1]))
+		return (1);
+	if (chdir(tds->arg[1]) == -1)
+		return (1);
+	if (getcwd(path, PATH_MAX) == NULL)
+		return (1);
+	if (data->old_pwd != NULL)
+		free(data->old_pwd);
+	data->old_pwd = ft_strdup(path);
+	if (!data->old_pwd)
+		return (1);
+	if (data->pwd != NULL)
+		free(data->pwd);
+	data->pwd = ft_strdup(tds->arg[1]);
+	if (!data->pwd)
+		return (1);
+	return (0);	
+}
+
 void	cd_cmd(t_data *data, t_tds *tds)
 {
 	char	path[PATH_MAX];
-
-	if (update_pwd_and_oldpwd(data, tds, path) == 1)
+	if (ft_strncmp("/home/", tds->arg[1], 6) == 0)
+		update_is_path(data, tds, path);
+	else if (update_pwd_and_oldpwd(data, tds, path) == 1)
 	{
 		tds->code_exit = 1;
 		return ;

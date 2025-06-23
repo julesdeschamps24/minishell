@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 15:22:20 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 16:38:41 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,7 +156,7 @@ int					do_access(char *path, char *cmd);
 
 // built_in
 bool				is_built_in(t_tds *tds, t_data *data);
-void				pwd_cmd(t_tds *tds);
+void				pwd_cmd(t_data *data, t_tds *tds);
 void				unset_cmd(t_tds *tds, t_data *data);
 void				env_cmd(t_tds *tds, t_data *data);
 void				echo_cmd(t_tds *tds);
