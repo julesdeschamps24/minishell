@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 15:23:13 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 15:34:36 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,27 +65,27 @@ bool	replace_str(t_data *data, char *str)
 	return (true);
 }
 
-int do_replace_p(t_data *data, char *str, int j, int i)
+int	do_replace_p(t_data *data, char *str, int j, int i)
 {
 	char	*temp;
 	int		len;
 
 	if (ft_strncmp(str, data->env[j], i -1) == 0)
-		{
-			len = ft_strlen(str + i + 0) + ft_strlen(data->env[j]) + 1;
-			temp = malloc(sizeof(char) * len);
-			if (temp == NULL)
-				return (false);
-			ft_strlcpy(temp, data->env[j], ft_strlen(data->env[j]) + 1);
-			ft_strcat(temp, str + i + 1);
-			free(data->env[j]);
-			data->env[j] = temp;
-			return (true);
-		}
-	return(-1);
+	{
+		len = ft_strlen(str + i + 0) + ft_strlen(data->env[j]) + 1;
+		temp = malloc(sizeof(char) * len);
+		if (temp == NULL)
+			return (false);
+		ft_strlcpy(temp, data->env[j], ft_strlen(data->env[j]) + 1);
+		ft_strcat(temp, str + i + 1);
+		free(data->env[j]);
+		data->env[j] = temp;
+		return (true);
+	}
+	return (-1);
 }
 
-int do_replace_np(t_data *data, char *str, int j, int i)
+int	do_replace_np(t_data *data, char *str, int j, int i)
 {
 	if (!ft_strncmp(str, data->env[j], i) && data->env[j][i] == '=')
 	{
