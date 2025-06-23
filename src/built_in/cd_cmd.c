@@ -10,13 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include "minishell.h"
-
-#include <stdlib.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <sys/stat.h>
 #include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 static int	is_valid_directory(char *base_path, char *arg)
 {
@@ -46,6 +46,28 @@ static int	is_valid_directory(char *base_path, char *arg)
 	return (ret);
 }
 
+static int	update_env(t_data *data)
+{
+	int		i;
+	char	*tmp;
+
+	i = 0;
+	while (data->env[i])
+	{
+		if (strncmp(data->env[i], "PWD=", 4) == 0)
+		{
+			free(data->env[i]);
+			tmp = calloc(sizeof(char), ft_strlen(data->pwd) + 5);
+			if (!tmp)
+				return (1);
+			ft_sprintf(tmp, "PWD=%s", data->pwd);
+			data->env[i] = tmp;
+		}
+		i++;
+	}
+	return (0);
+}
+
 static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 {
 	if (getcwd(path, PATH_MAX) == NULL)
@@ -65,6 +87,8 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 		free(data->pwd);
 	data->pwd = ft_strdup(path);
 	if (!data->pwd)
+		return (1);
+	if (update_env(data) == 1)
 		return (1);
 	return (0);
 }

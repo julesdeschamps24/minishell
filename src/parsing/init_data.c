@@ -24,9 +24,14 @@ void	path_pointer(t_data *data)
 	i = 0;
 	while (data->env[i])
 	{
-		if (strncmp(data->env[i], "PATH=", 5) == 0)
+		if (ft_strncmp(data->env[i], "PATH=", 5) == 0)
 		{
 			data->path = data->env[i];
+			return ;
+		}
+		if (ft_strncmp(data->env[i], "PWD=", 4) == 0)
+		{
+			data->pwd = ft_strdup(data->env[i]);
 			return ;
 		}
 		i++;
