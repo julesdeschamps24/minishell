@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 16:38:41 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 18:39:07 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,7 +168,11 @@ int					do_replace_p(t_data *data, char *str, int j, int i);
 int					do_replace_np(t_data *data, char *str, int j, int i);
 bool				replace_str(t_data *data, char *str);
 bool				is_already_in(char **env, char *str);
-bool				is_already_in_comp(char *str, char *env, int i, int count_p);
+bool				is_already_in_comp(char *str, char *env,
+						int i, int count_p);
+int					change_env_pwd(t_data *data, int i);
+int					change_env_oldpwd(t_data *data, int i);
+int					check_stat(char *full_path, int ret);
 
 // ll_tds
 t_tds				*new_tds(void);

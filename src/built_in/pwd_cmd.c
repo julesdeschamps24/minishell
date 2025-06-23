@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:18 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 16:38:22 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 18:25:25 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 void	pwd_cmd(t_data *data, t_tds *tds)
 {
 	char	path[PATH_MAX];
-	if(!data->pwd)
+
+	if (!data->pwd)
 	{
 		if (!getcwd(path, PATH_MAX))
 		{
@@ -23,13 +24,12 @@ void	pwd_cmd(t_data *data, t_tds *tds)
 			return ;
 		}
 		data->pwd = ft_strdup(path);
-		if(!data->pwd)
+		if (!data->pwd)
 		{
 			tds->code_exit = 1;
-			return;
+			return ;
 		}
 	}
 	ft_printf("%s\n", data->pwd);
 	tds->code_exit = 0;
 }
-
