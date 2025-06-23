@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:53 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/19 11:22:14 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/23 15:34:36 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,37 +54,40 @@ bool	replace_str(t_data *data, char *str)
 	}
 	while (data->env[j])
 	{
-		res = do_replace(data, str, j, i, count_p);
-		if (res == false)
-			return (false);
-		if (res == true)
-			break ;
+		if (count_p != 0)
+			res = do_replace_p(data, str, j, i);
+		else
+			res = do_replace_np(data, str, j, i);
+		if (res == false || res == true)
+			return (res);
 		j++;
 	}
 	return (true);
 }
 
-int	do_replace(t_data *data, char *str, int j, int i, int count_p)
+int	do_replace_p(t_data *data, char *str, int j, int i)
 {
 	char	*temp;
 	int		len;
 
-	if (count_p != 0)
+	if (ft_strncmp(str, data->env[j], i -1) == 0)
 	{
-		if (ft_strncmp(str, data->env[j], i -1) == 0)
-		{
-			len = ft_strlen(str + i + 0) + ft_strlen(data->env[j]) + 1;
-			temp = malloc(sizeof(char) * len);
-			if (temp == NULL)
-				return (false);
-			ft_strlcpy(temp, data->env[j], ft_strlen(data->env[j]) + 1);
-			ft_strcat(temp, str + i + 1);
-			free(data->env[j]);
-			data->env[j] = temp;
-			return (true);
-		}
+		len = ft_strlen(str + i + 0) + ft_strlen(data->env[j]) + 1;
+		temp = malloc(sizeof(char) * len);
+		if (temp == NULL)
+			return (false);
+		ft_strlcpy(temp, data->env[j], ft_strlen(data->env[j]) + 1);
+		ft_strcat(temp, str + i + 1);
+		free(data->env[j]);
+		data->env[j] = temp;
+		return (true);
 	}
-	else if (!ft_strncmp(str, data->env[j], i) && data->env[j][i] == '=')
+	return (-1);
+}
+
+int	do_replace_np(t_data *data, char *str, int j, int i)
+{
+	if (!ft_strncmp(str, data->env[j], i) && data->env[j][i] == '=')
 	{
 		free(data->env[j]);
 		data->env[j] = ft_strdup(str);

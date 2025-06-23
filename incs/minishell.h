@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/18 04:06:54 by judescha         ###   ########.fr       */
+/*   Updated: 2025/06/23 15:22:20 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,8 +164,8 @@ void				cd_cmd(t_data *data, t_tds *tds);
 bool				exit_cmd(t_tds *tds, t_data *data);
 bool				export_cmd(t_tds *tds, t_data *data);
 bool				insert_str(t_data *data, char *str);
-int					do_replace(t_data *data, char *str, int j, int i,
-						int count_p);
+int					do_replace_p(t_data *data, char *str, int j, int i);
+int					do_replace_np(t_data *data, char *str, int j, int i);
 bool				replace_str(t_data *data, char *str);
 bool				is_already_in(char **env, char *str);
 bool				is_already_in_comp(char *str, char *env, int i, int count_p);
