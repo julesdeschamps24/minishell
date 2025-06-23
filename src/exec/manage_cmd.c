@@ -26,8 +26,8 @@ static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 		exit(-1);
 	if (is_built_in(tds, data) == true)
 	{
+		free(path);
 		manage_built_in(tds, data);
-		exit(tds->code_exit);
 	}
 	else
 	{

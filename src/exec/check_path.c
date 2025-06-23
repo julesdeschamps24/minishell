@@ -12,6 +12,7 @@
 
 #include "libft.h"
 #include "minishell.h"
+#include <readline/chardefs.h>
 #include <stdlib.h>
 
 char	*find_valid_path(char *cmd, char **part_path)
