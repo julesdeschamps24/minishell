@@ -65,7 +65,6 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	if (data->old_pwd != NULL)
 		free(data->old_pwd);
 	data->old_pwd = ft_strdup(path);
-	printf("%s\n", path);
 	if (!data->old_pwd)
 		return (1);
 	if (is_valid_directory(path, tds->arg[1]))

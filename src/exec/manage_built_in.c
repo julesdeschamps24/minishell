@@ -29,8 +29,6 @@ bool	is_built_in(t_tds *tds, t_data *data)
 
 void	manage_built_in(t_tds *tds, t_data *data)
 {
-	int	code;
-
 	if (tds->fd_w != -2)
 		close(STDIN_FILENO);
 	if (ft_strcmp(tds->arg[0], "cd") == 0)
@@ -45,8 +43,4 @@ void	manage_built_in(t_tds *tds, t_data *data)
 		export_cmd(tds, data);
 	else if (ft_strcmp(tds->arg[0], "unset") == 0)
 		unset_cmd(tds, data);
-	code = tds->code_exit;
-	free_tds(data->tds);
-	free_data(data);
-	exit(code);
 }
