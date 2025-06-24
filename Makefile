@@ -1,7 +1,7 @@
 NAME = minishell
 
 CC = cc -g
-CFLAGS = -Wall -Wextra -I incs -I libft #TODO rajouter -Werror
+CFLAGS = -Wall -Wextra -Werror -I incs -I libft
 LDFLAGS = -lreadline
 
 LIBFT_DIR = libft/

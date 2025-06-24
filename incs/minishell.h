@@ -173,6 +173,7 @@ bool				is_already_in_comp(char *str, char *env,
 int					change_env_pwd(t_data *data, int i);
 int					change_env_oldpwd(t_data *data, int i);
 int					check_stat(char *full_path, int ret);
+void				built_in_with_pipe(t_data *data, t_tds *tds, char *path);
 
 // ll_tds
 t_tds				*new_tds(void);

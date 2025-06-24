@@ -44,3 +44,15 @@ void	manage_built_in(t_tds *tds, t_data *data)
 	else if (ft_strcmp(tds->arg[0], "unset") == 0)
 		unset_cmd(tds, data);
 }
+
+void	built_in_with_pipe(t_data *data, t_tds *tds, char *path)
+{
+	int	code;
+
+	free(path);
+	manage_built_in(tds, data);
+	code = tds->code_exit;
+	free_tds(data->tds);
+	free_data(data);
+	exit(code);
+}

@@ -24,7 +24,7 @@ int	change_env_pwd(t_data *data, int i)
 			return (1);
 		data->env[i] = ft_strdup(tmp);
 		free(tmp);
-		if(!data->env[i])
+		if (!data->env[i])
 			return (1);
 	}
 	return (0);
@@ -42,7 +42,7 @@ int	change_env_oldpwd(t_data *data, int i)
 			return (1);
 		data->env[i] = ft_strdup(tmp);
 		free(tmp);
-		if(!data->env[i])
+		if (!data->env[i])
 			return (1);
 	}
 	return (0);

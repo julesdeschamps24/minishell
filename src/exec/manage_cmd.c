@@ -22,19 +22,10 @@
 
 static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 {
-	int	code;
-
 	if (!change_fd(tds))
 		exit(-1);
 	if (is_built_in(tds, data) == true)
-	{
-		free(path);
-		manage_built_in(tds, data);
-		code = tds->code_exit;
-		free_tds(data->tds);
-		free_data(data);
-		exit(code);
-	}
+		built_in_with_pipe(data, tds, path);
 	else
 	{
 		if (do_access(path, tds->arg[0]) == 1)
