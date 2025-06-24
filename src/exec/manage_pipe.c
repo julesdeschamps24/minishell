@@ -139,7 +139,6 @@ int	exec_cmd(t_tds *tds, t_data *data)
 		tds->last_fd = tds->left_root->last_fd;
 	if (tds->right_root)
 		right_cmd(tds, data);
-	wait_child(data->tds);
 	return (0);
 }
 
@@ -149,4 +148,6 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	if (tds->left_root->cat == IS_PIPE)
 		tds_exec(tds->left_root, data);
 	exec_cmd(tds, data);
+	if(tds->first_pipe == true)
+		wait_child(data->tds);
 }
