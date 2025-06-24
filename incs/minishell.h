@@ -66,9 +66,9 @@ typedef struct s_tds
 	bool			is_near_pipe;
 	bool			is_in_outfile;
 	bool			is_in_infile;
-	bool			is_first_pipe;
+	bool			first_pipe;
 	int				code_exit;
-	int				pid_child;
+	pid_t				pid_child;
 	char			*infile;
 	char			*outfile;
 	pid_t			pid;

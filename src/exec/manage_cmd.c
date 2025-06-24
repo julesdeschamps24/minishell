@@ -68,21 +68,13 @@ static void	child_process(t_tds *tds, t_data *data)
 static void	do_fork_cmd(t_tds *tds, t_data *data)
 {
 	int	pid;
-	int	status;
 
 	pid = fork();
 	if (pid == -1)
 		exit(-1);
-	tds->pid = pid;
 	if (pid == 0)
 		child_process(tds, data);
 	parent_sigint_control();
-	if (tds->is_near_pipe == false)
-	{
-		pid = waitpid(pid, &status, 0);
-		check_return_status(tds, status);
-		return ;
-	}
 	tds->pid_child = pid;
 }
 

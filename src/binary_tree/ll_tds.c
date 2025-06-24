@@ -26,6 +26,7 @@ t_tds	*new_tds(void)
 	new->fd_w = -2;
 	new->fd_to_close = -2;
 	new->last_fd = -2;
+	new->first_pipe = true;
 	return (new);
 }
 
