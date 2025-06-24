@@ -92,12 +92,67 @@ int	first_left_cmd(t_tds *tds, t_data *data)
 	return (0);
 }
 
+
+static const char *cat_names[] = {
+    "IS_CMD",
+    "IS_PIPE",
+    "IS_OR",
+    "IS_AND",
+    "IS_INFILE",
+    "IS_OUTFILE",
+    "IS_HEREDOC",
+    "IS_PARENTHESIS",
+    "IS_APPEND"
+};
+
+// Fonction d'affichage de la structure t_tds
+void printf_tds(const t_tds *tds) {
+    if (!tds) {
+        printf("t_tds is NULL\n");
+        return;
+    }
+    printf("cmd: %s\n", tds->cmd ? tds->cmd : "(null)");
+
+    printf("args:\n");
+    if (tds->arg) {
+        for (int i = 0; tds->arg[i]; i++) {
+            printf("  arg[%d]: %s\n", i, tds->arg[i]);
+        }
+    } else {
+        printf("  (null)\n");
+    }
+
+    printf("fd_r: %d\n", tds->fd_r);
+    printf("is_ambigous: %s\n", tds->is_ambigous ? "true" : "false");
+    printf("empty_cmd: %s\n", tds->empty_cmd ? "true" : "false");
+    printf("is_exit: %s\n", tds->is_exit ? "true" : "false");
+    printf("is_here_doc: %s\n", tds->is_here_doc ? "true" : "false");
+    printf("heredoc_expand: %s\n", tds->heredoc_expand ? "true" : "false");
+    printf("is_append: %s\n", tds->is_append ? "true" : "false");
+    printf("is_near_pipe: %s\n", tds->is_near_pipe ? "true" : "false");
+    printf("is_in_outfile: %s\n", tds->is_in_outfile ? "true" : "false");
+    printf("is_in_infile: %s\n", tds->is_in_infile ? "true" : "false");
+    printf("first_pipe: %s\n", tds->first_pipe ? "true" : "false");
+    printf("code_exit: %d\n", tds->code_exit);
+    printf("pid_child: %d\n", (int)tds->pid_child);
+    printf("infile: %s\n", tds->infile ? tds->infile : "(null)");
+    printf("outfile: %s\n", tds->outfile ? tds->outfile : "(null)");
+    printf("pid: %d\n", (int)tds->pid);
+    printf("fd_w: %d\n", tds->fd_w);
+    printf("fd_to_close: %d\n", tds->fd_to_close);
+    printf("last_fd: %d\n", tds->last_fd);
+    printf("cat: %s\n", 
+           (tds->cat >= 0 && tds->cat < sizeof(cat_names)/sizeof(*cat_names)) 
+           ? cat_names[tds->cat] : "UNKNOWN");
+}
+
 int	exec_cmd(t_tds *tds, t_data *data)
 {
 	int	pipe_fd[2];
 
 	if (tds->left_root->cat != IS_PIPE)
 		first_left_cmd(tds, data);
+	// else if(tds->left_root == IS_PIPE)
 	if (tds->right_root)
 	{
 		if (tds->first_pipe == false)
@@ -123,7 +178,7 @@ int	exec_cmd(t_tds *tds, t_data *data)
 void	manage_pipe(t_tds *tds, t_data *data)
 {
 	update_following_pipe(tds);
-	if (tds->left_root->cat == IS_INFILE)
+	if (tds->left_root->cat == IS_PIPE)
 		tds_exec(tds->left_root, data);
 	exec_cmd(tds, data);
 }
