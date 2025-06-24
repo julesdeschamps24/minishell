@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 03:47:21 by judescha          #+#    #+#             */
-/*   Updated: 2025/06/20 14:43:42 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/24 15:16:48 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static bool	is_env(t_data *data, char **env)
 
 static int	init_built_in(t_data *data)
 {
-	data->built_in_name = ft_split("cd/echo/env/exit/export/unset/env", '/');
+	data->built_in_name = ft_split("cd/echo/env/exit/export/unset/env/pwd", '/');
 	if (data->built_in_name == NULL)
 	{
 		error_msg(MEM_ALLOC_MSG, data, 1);

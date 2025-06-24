@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:56 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/18 18:01:35 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/24 15:19:34 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ void	manage_built_in(t_tds *tds, t_data *data)
 		export_cmd(tds, data);
 	else if (ft_strcmp(tds->arg[0], "unset") == 0)
 		unset_cmd(tds, data);
+	else if (ft_strcmp(tds->arg[0], "pwd") == 0)
+		pwd_cmd(data, tds);
 }
 
 void	built_in_with_pipe(t_data *data, t_tds *tds, char *path)
