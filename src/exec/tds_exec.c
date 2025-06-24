@@ -55,5 +55,9 @@ int	tds_exec(t_tds *tds, t_data *data)
 	if (tds->cat == IS_OR || tds->cat == IS_AND || tds->cat == IS_PIPE)
 		data->is_op = true;
 	managers[tds->cat](tds, data);
+	if (tds->first_pipe == true && (tds->cat == IS_CMD || tds->cat == IS_PIPE))
+		wait_child(tds);
+	if(tds->cat == IS_PIPE)
+		tds->code_exit = tds->right_root->code_exit;
 	return (0);
 }

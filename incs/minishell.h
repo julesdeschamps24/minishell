@@ -254,5 +254,6 @@ void				close_unused_fd(t_tds *tds, t_tds *head);
 void				close_process(t_tds *tds, char *path);
 void				check_return_status(t_tds *tds, int status);
 void				print_error(char *ref, char *msg);
+int	wait_child(t_tds *tds);
 
 #endif

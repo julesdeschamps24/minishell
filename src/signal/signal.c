@@ -22,6 +22,7 @@ static void	int_handler(int signal)
 {
 	if (signal == SIGINT)
 	{
+		g_status_signal = 1;
 		rl_replace_line("", 0);
 		write(1, "^C\n", 3);
 		rl_on_new_line();
@@ -79,7 +80,6 @@ void	signal_init(int mode)
 {
 	struct sigaction	sa;
 
-	g_status_signal = 0;
 	memset(&sa, 0, sizeof(sa));
 	sigemptyset(&sa.sa_mask);
 	sa.sa_flags = SA_RESTART;

@@ -47,6 +47,7 @@ static t_tds	*last_tds_node(t_tds *tds, t_tds *start)
 		tds->left_root->fd_r = start->fd_r;
 		tds->left_root->fd_w = start->fd_w;
 		tds->left_root->fd_to_close = start->fd_to_close;
+		tds->left_root->first_pipe = start->first_pipe;
 	}
 	return (tds);
 }

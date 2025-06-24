@@ -36,6 +36,7 @@ int	handle_command(char *input, t_data *data, bool malloc)
 {
 	if (whitespace_only(input) == false)
 		return (0);
+	g_status_signal = 0;
 	add_history(input);
 	if (central_parsing(input, data, 0) == 0)
 	{

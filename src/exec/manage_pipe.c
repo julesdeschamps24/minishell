@@ -56,9 +56,8 @@ static void	update_following_pipe(t_tds *tds)
 	if (tds->first_pipe == true)
 		tds->left_root->first_pipe = false;
 	else
-	{
 		tds->left_root->first_pipe = false;
-	}
+	tds->right_root->first_pipe = false;
 }
 
 void	check_return_status(t_tds *tds, int status)
@@ -127,7 +126,10 @@ int	wait_child(t_tds *tds)
 	if (tds->right_root)
 		wait_child(tds->right_root);
 	if (tds->pid_child != 0 || tds->pid != 0)
+	{
 		waitpid(tds->pid_child, &status, 0);
+		check_return_status(tds, status);
+	}
 	return (0);
 }
 
@@ -148,6 +150,4 @@ void	manage_pipe(t_tds *tds, t_data *data)
 	if (tds->left_root->cat == IS_PIPE)
 		tds_exec(tds->left_root, data);
 	exec_cmd(tds, data);
-	if(tds->first_pipe == true)
-		wait_child(data->tds);
 }
