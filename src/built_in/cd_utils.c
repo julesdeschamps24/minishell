@@ -19,11 +19,13 @@ int	change_env_pwd(t_data *data, int i)
 	if (strncmp(data->env[i], "PWD=", 4) == 0)
 	{
 		free(data->env[i]);
-		tmp = calloc(sizeof(char), ft_strlen(data->pwd) + 5);
+		tmp = ft_strjoin("PWD=", data->pwd);
 		if (!tmp)
 			return (1);
-		ft_sprintf(tmp, "PWD=%s", data->pwd);
-		data->env[i] = tmp;
+		data->env[i] = ft_strdup(tmp);
+		free(tmp);
+		if(!data->env[i])
+			return (1);
 	}
 	return (0);
 }
@@ -35,11 +37,13 @@ int	change_env_oldpwd(t_data *data, int i)
 	if (strncmp(data->env[i], "OLDPWD=", 7) == 0)
 	{
 		free(data->env[i]);
-		tmp = calloc(sizeof(char), ft_strlen(data->old_pwd) + 8);
+		tmp = ft_strjoin("OLDPWD=", data->old_pwd);
 		if (!tmp)
 			return (1);
-		ft_sprintf(tmp, "OLDPWD=%s", data->old_pwd);
-		data->env[i] = tmp;
+		data->env[i] = ft_strdup(tmp);
+		free(tmp);
+		if(!data->env[i])
+			return (1);
 	}
 	return (0);
 }

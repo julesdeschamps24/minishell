@@ -68,7 +68,10 @@ static int	update_pwd_and_oldpwd(t_data *data, t_tds *tds, char path[PATH_MAX])
 	if (!data->old_pwd)
 		return (1);
 	if (is_valid_directory(path, tds->arg[1]))
+	{
+		printf("%s: no such file or directory : %s\n", tds->cmd, tds->arg[1]);
 		return (1);
+	}
 	if (chdir(tds->arg[1]) == -1)
 		return (1);
 	if (getcwd(path, PATH_MAX) == NULL)
