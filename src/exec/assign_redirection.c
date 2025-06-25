@@ -94,22 +94,21 @@ static t_tds	*redirection_error(t_tds *tds, t_tds *start)
 	return (tds);
 }
 
-t_tds	*set_redirection(t_tds *tds, t_data *data)
+t_tds	*set_redirection(t_tds *tds, t_data *data, t_tds *start)
 {
 	int						redir_count;
-	t_tds					*start;
 	t_tds					*last;
 	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
 		manage_and, manage_infile, manage_outfile, manage_here_doc,
 		manage_parenthesis, manage_append};
 
-	start = tds;
 	last = last_tds_node(tds, start);
 	redir_count = counter_for_redirection(tds);
 	while (redir_count > 0)
 	{
 		tds = update_tds_index(tds, &redir_count);
-		managers[tds->cat](tds, data);
+		if (g_status_signal == 0)
+			managers[tds->cat](tds, data);
 		if (g_status_signal != 0)
 			return (tds);
 		if (tds->code_exit != 0)

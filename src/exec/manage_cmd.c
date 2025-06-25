@@ -23,7 +23,11 @@
 static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 {
 	if (!change_fd(tds))
-		exit(-1);
+	{
+		free(path);
+		free_data(data);
+		exit(1);
+	}
 	if (is_built_in(tds, data) == true)
 		built_in_with_pipe(data, tds, path);
 	else
@@ -120,8 +124,6 @@ void	manage_cmd(t_tds *tds, t_data *data)
 	else
 	{
 		do_fork_cmd(tds, data);
-		if (tds->is_here_doc == true)
-			unlink(tds->infile);
 		if (tds->outfile)
 			free(tds->outfile);
 		if (tds->infile)

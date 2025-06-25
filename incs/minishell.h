@@ -136,7 +136,7 @@ t_token				*lowest_token(t_token *node, t_token *tail, int min,
 int					get_type(t_token *node);
 int					ft_lstsize(t_token *lst);
 int					tds_exec(t_tds *node, t_data *data);
-t_tds				*set_redirection(t_tds *tds, t_data *data);
+t_tds	*set_redirection(t_tds *tds, t_data *data, t_tds *start);
 
 // manage part
 void				manage_pipe(t_tds *tds, t_data *data);

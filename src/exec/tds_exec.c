@@ -41,7 +41,7 @@ int	tds_exec(t_tds *tds, t_data *data)
 		manage_and, manage_infile, manage_outfile, manage_here_doc,
 		manage_parenthesis, manage_append};
 
-	tds = set_redirection(tds, data);
+	tds = set_redirection(tds, data, tds);
 	if (g_status_signal != 0)
 	{
 		tds->code_exit = 130;

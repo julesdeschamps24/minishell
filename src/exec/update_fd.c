@@ -12,6 +12,7 @@
 
 #include "libft.h"
 #include "minishell.h"
+#include "free.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -46,7 +47,10 @@ static int	change_inf_out(t_tds *tds)
 bool	change_fd(t_tds *tds)
 {
 	if (change_inf_out(tds) == false)
+	{
+		free_tds(tds);
 		return (false);
+	}
 	if (tds->fd_w != -2)
 	{
 		dup2(tds->fd_w, STDOUT_FILENO);
