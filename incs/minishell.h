@@ -212,12 +212,6 @@ int					content_size(char *env_name, t_data *data, int name_size,
 int					size_full_str(char *str, t_data *data);
 int					which_var(char *name, t_data *data, int name_size);
 
-// to rm
-void				print_tds(t_tds *tds);
-void				print_tds(t_tds *tds);
-void				print_cat(t_cat cat);
-void				print_array(char **array);
-
 // binary_tree
 bool				cmd_in(t_token *start);
 t_token				*update_token(t_token *args, int i);
@@ -255,5 +249,7 @@ void				close_process(t_tds *tds, char *path);
 void				check_return_status(t_tds *tds, int status);
 void				print_error(char *ref, char *msg);
 int	wait_child(t_tds *tds);
+
+void print_tds(const t_tds *tds);
 
 #endif

@@ -1,7 +1,7 @@
 NAME = minishell
 
 CC = cc -g
-CFLAGS = -Wall -Wextra -Werror -I incs -I libft
+CFLAGS = -Wall -Wextra -I incs -I libft
 LDFLAGS = -lreadline
 
 LIBFT_DIR = libft/
@@ -23,7 +23,6 @@ PARSING = init_data.c \
 	central_parsing.c \
 	prompt.c \
 	handle_command.c \
-	to_rm.c \
 
 BINARY_TREE = binary_tree_setup.c \
 	tree_init.c \

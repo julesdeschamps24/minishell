@@ -73,6 +73,14 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	if (error == -1)
 		return (false);
 	error = data->tds->code_exit;
+	if(tds->fd_r != -2)
+		close(tds->fd_r);
+	if(tds->fd_w != -2)
+		close(tds->fd_w);
+	if(tds->fd_to_close != -2)
+		close(tds->fd_to_close);
+	if(tds->last_fd != -2)
+		close(tds->last_fd);
 	free_tds(data->tds);
 	free_data(data);
 	clear_history();
