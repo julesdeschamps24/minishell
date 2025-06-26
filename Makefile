@@ -61,6 +61,7 @@ EXEC = tds_exec.c \
 	assign_redirection.c \
 	modif_redirection.c \
 	close_fd_in_cmd.c \
+	pipe_utils.c \
 	subshell.c 
 
 FREE = exit_free.c \

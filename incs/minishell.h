@@ -68,7 +68,7 @@ typedef struct s_tds
 	bool			is_in_infile;
 	bool			first_pipe;
 	int				code_exit;
-	pid_t				pid_child;
+	pid_t			pid_child;
 	char			*infile;
 	char			*outfile;
 	pid_t			pid;
@@ -136,7 +136,7 @@ t_token				*lowest_token(t_token *node, t_token *tail, int min,
 int					get_type(t_token *node);
 int					ft_lstsize(t_token *lst);
 int					tds_exec(t_tds *node, t_data *data);
-t_tds	*set_redirection(t_tds *tds, t_data *data, t_tds *start);
+t_tds				*set_redirection(t_tds *tds, t_data *data, t_tds *start);
 
 // manage part
 void				manage_pipe(t_tds *tds, t_data *data);
@@ -168,8 +168,8 @@ int					do_replace_p(t_data *data, char *str, int j, int i);
 int					do_replace_np(t_data *data, char *str, int j, int i);
 bool				replace_str(t_data *data, char *str);
 bool				is_already_in(char **env, char *str);
-bool				is_already_in_comp(char *str, char *env,
-						int i, int count_p);
+bool				is_already_in_comp(char *str, char *env, int i,
+						int count_p);
 int					change_env_pwd(t_data *data, int i);
 int					change_env_oldpwd(t_data *data, int i);
 int					check_stat(char *full_path, int ret);
@@ -248,8 +248,11 @@ void				close_unused_fd(t_tds *tds, t_tds *head);
 void				close_process(t_tds *tds, char *path);
 void				check_return_status(t_tds *tds, int status);
 void				print_error(char *ref, char *msg);
-int	wait_child(t_tds *tds);
+int					wait_child(t_tds *tds);
 
-void print_tds(const t_tds *tds);
+// pipe_utils
+void				update_following_pipe(t_tds *tds);
+void				check_return_status(t_tds *tds, int status);
+int					wait_child(t_tds *tds);
 
 #endif

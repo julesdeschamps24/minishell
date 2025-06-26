@@ -57,7 +57,8 @@ static bool	is_env(t_data *data, char **env)
 
 static int	init_built_in(t_data *data)
 {
-	data->built_in_name = ft_split("cd/echo/env/exit/export/unset/env/pwd", '/');
+	data->built_in_name = ft_split("cd/echo/env/exit/export/unset/env/pwd",
+			'/');
 	if (data->built_in_name == NULL)
 	{
 		error_msg(MEM_ALLOC_MSG, data, 1);

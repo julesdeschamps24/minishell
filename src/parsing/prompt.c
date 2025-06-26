@@ -24,7 +24,7 @@ int	prompt_display(t_data *data)
 	{
 		signal_init(0);
 		input = readline("[minishell] > ");
-		if(g_status_signal != 0)
+		if (g_status_signal != 0)
 			data->exit_code = 130;
 		if (input == NULL)
 		{
