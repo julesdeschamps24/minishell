@@ -18,6 +18,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
@@ -59,6 +60,8 @@ static void	child_process(t_tds *tds, t_data *data)
 	close_unused_fd(tds, data->tds);
 	if (is_built_in(tds, data) == false && !path)
 	{
+		waitpid(data->tds->left_root->pid_child, NULL, 0);
+		dup2(tds->fd_r, STDIN_FILENO);
 		close_process(tds, path);
 		print_error(tds->arg[0], NO_CMD);
 		free_tds(data->tds);
