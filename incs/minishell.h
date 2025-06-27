@@ -258,5 +258,6 @@ void				update_following_pipe(t_tds *tds);
 void				check_return_status(t_tds *tds, int status);
 int					wait_child(t_tds *tds);
 t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe);
+void	wait_last_process(t_tds *tds, t_data *data);
 
 #endif

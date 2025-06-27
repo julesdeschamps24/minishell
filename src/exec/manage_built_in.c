@@ -12,6 +12,8 @@
 
 #include "free.h"
 #include "minishell.h"
+#include <stdlib.h>
+#include <unistd.h>
 
 bool	is_built_in(t_tds *tds, t_data *data)
 {
@@ -52,6 +54,12 @@ void	built_in_with_pipe(t_data *data, t_tds *tds, char *path)
 	int	code;
 
 	free(path);
+	if (g_status_signal == SIGPIPE)
+	{
+		free_tds(tds);
+		free_data(data);
+		exit(13);
+	}
 	manage_built_in(tds, data);
 	code = tds->code_exit;
 	free_tds(data->tds);

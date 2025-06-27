@@ -27,6 +27,24 @@ static void	child_quit_handler(int sig)
 	}
 }
 
+static void	sigpipe_handler(int sig)
+{
+	(void)sig;
+	g_status_signal = SIGPIPE;
+}
+
+static void	sigpipe_signal(struct sigaction sa)
+{
+	sa.sa_handler = sigpipe_handler;
+	sa.sa_flags = SA_RESTART;
+	sigemptyset(&sa.sa_mask);
+	if (sigaction(SIGPIPE, &sa, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+}
+
 void	reset_signals_child(void)
 {
 	struct sigaction	sa;
@@ -47,4 +65,10 @@ void	reset_signals_child(void)
 		perror("sigaction");
 		exit(EXIT_FAILURE);
 	}
+	if (sigaction(SIGPIPE, &sa, NULL) == -1)
+	{
+		perror("sigaction");
+		exit(EXIT_FAILURE);
+	}
+	sigpipe_signal(sa);
 }

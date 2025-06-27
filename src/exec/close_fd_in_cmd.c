@@ -20,7 +20,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-static t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe)
+t_tds	*find_last_pipe(t_tds *tds, t_tds *head, t_tds *last_pipe)
 {
 	t_tds	*res;
 	t_tds	*ret;

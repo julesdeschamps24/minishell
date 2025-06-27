@@ -50,7 +50,7 @@ static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 	}
 }
 
-static void	wait_last_process(t_tds *tds, t_data *data)
+void	wait_last_process(t_tds *tds, t_data *data)
 {
 	t_tds	*tmp;
 
