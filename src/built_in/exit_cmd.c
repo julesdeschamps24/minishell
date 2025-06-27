@@ -73,12 +73,12 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 
 	error = 0;
 	nb_args = ft_strvlen(tds->arg);
-	if (nb_args == 1)
+	if (nb_args == 1 && tds->first_pipe == true)
 	{
 		tds->code_exit = 0;
 		ft_printf_err("exit\n");
 	}
-	else if (nb_args == 2)
+	else if (nb_args == 2 && tds->first_pipe == true)
 		one_arg(tds, tds->arg[1]);
 	else if (nb_args > 2)
 	{
