@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 17:55:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 18:38:39 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 16:27:50 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	is_valid_directory(char *base_path, char *arg)
 	return (ret);
 }
 
-static int	update_env(t_data *data)
+int	update_env(t_data *data)
 {
 	int		i;
 
@@ -110,16 +110,20 @@ static int	update_is_path(t_data *data, t_tds *tds, char path[PATH_MAX])
 void	cd_cmd(t_data *data, t_tds *tds)
 {
 	char	path[PATH_MAX];
+	int		err;
 
-	if (tds->arg[1])
+	err = 0;
+	if (!tds->arg[1])
+		err = set_home(data, path);
+	else if (ft_strncmp("/home/", tds->arg[1], 6) == 0)
+		err = update_is_path(data, tds, path);
+	else
+		err = update_pwd_and_oldpwd(data, tds, path);
+	if (err == 1)
 	{
-		if (ft_strncmp("/home/", tds->arg[1], 6) == 0)
-			update_is_path(data, tds, path);
-		else if (update_pwd_and_oldpwd(data, tds, path) == 1)
-		{
-			tds->code_exit = 1;
-			return ;
-		}
+		tds->code_exit = 1;
+		return ;
 	}
 	tds->code_exit = 0;
 }
+
