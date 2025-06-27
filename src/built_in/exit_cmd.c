@@ -15,6 +15,7 @@
 #include "libft.h"
 #include "minishell.h"
 #include <readline/history.h>
+#include <stdio.h>
 
 static void	too_many_args(char **args, int *error, t_tds *tds)
 {
@@ -87,7 +88,7 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	}
 	if (error == -1)
 		return (false);
-	error = data->tds->code_exit;
+	error = tds->code_exit;
 	close_exit(tds, data);
 	exit(error);
 }
