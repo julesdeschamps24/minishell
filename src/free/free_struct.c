@@ -15,15 +15,6 @@
 #include "tokenization.h"
 #include "wildcards.h"
 
-void	free_alone_tds(t_tds *tds)
-{
-	if (tds->cmd != NULL)
-		free(tds->cmd);
-	if (tds->arg != NULL)
-		free_s_array(tds->arg);
-	free(tds);
-}
-
 void	free_tds(t_tds *head)
 {
 	if (head->right_root != NULL)

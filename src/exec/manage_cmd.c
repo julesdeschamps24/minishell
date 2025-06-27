@@ -50,18 +50,6 @@ static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 	}
 }
 
-void	wait_last_process(t_tds *tds, t_data *data)
-{
-	t_tds	*tmp;
-
-	if (tds->first_pipe == false)
-	{
-		tmp = find_last_pipe(tds, data->tds, NULL);
-		if (tds != tmp->left_root)
-			waitpid(tmp->left_root->pid_child, NULL, 0);
-	}
-}
-
 static void	child_process(t_tds *tds, t_data *data)
 {
 	char	*path;

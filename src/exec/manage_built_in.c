@@ -15,6 +15,18 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+void	wait_last_process(t_tds *tds, t_data *data)
+{
+	t_tds	*tmp;
+
+	if (tds->first_pipe == false)
+	{
+		tmp = find_last_pipe(tds, data->tds, NULL);
+		if (tds != tmp->left_root)
+			waitpid(tmp->left_root->pid_child, NULL, 0);
+	}
+}
+
 bool	is_built_in(t_tds *tds, t_data *data)
 {
 	int	i;
