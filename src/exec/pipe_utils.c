@@ -47,6 +47,7 @@ int	wait_child(t_tds *tds)
 {
 	int	status;
 
+	status = -9;
 	if (tds->left_root)
 		wait_child(tds->left_root);
 	if (tds->right_root)
@@ -54,7 +55,8 @@ int	wait_child(t_tds *tds)
 	if (tds->pid_child != 0 || tds->pid != 0)
 	{
 		waitpid(tds->pid_child, &status, 0);
-		check_return_status(tds, status);
+		if (status != -9)
+			check_return_status(tds, status);
 	}
 	return (0);
 }

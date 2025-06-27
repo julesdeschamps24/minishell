@@ -50,6 +50,18 @@ static void	manage_real_cmd(t_tds *tds, t_data *data, char *path)
 	}
 }
 
+static void	wait_last_process(t_tds *tds, t_data *data)
+{
+	t_tds	*tmp;
+
+	if (tds->first_pipe == false)
+	{
+		tmp = find_last_pipe(tds, data->tds, NULL);
+		if (tds != tmp->left_root)
+			waitpid(tmp->left_root->pid_child, NULL, 0);
+	}
+}
+
 static void	child_process(t_tds *tds, t_data *data)
 {
 	char	*path;
@@ -60,8 +72,7 @@ static void	child_process(t_tds *tds, t_data *data)
 	close_unused_fd(tds, data->tds);
 	if (is_built_in(tds, data) == false && !path)
 	{
-		if (tds->first_pipe == false)
-			waitpid(data->tds->left_root->pid_child, NULL, 0);
+		wait_last_process(tds, data);
 		dup2(tds->fd_r, STDIN_FILENO);
 		close_process(tds, path);
 		print_error(tds->arg[0], NO_CMD);

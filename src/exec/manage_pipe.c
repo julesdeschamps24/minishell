@@ -24,6 +24,8 @@ static int	first_left_cmd(t_tds *tds, t_data *data)
 	tds->left_root->fd_w = pipe_fd[1];
 	tds->left_root->fd_to_close = pipe_fd[0];
 	tds_exec(tds->left_root, data);
+	tds->pid_child = tds->left_root->pid_child;
+	tds->left_root->pid_child = 0;
 	close(pipe_fd[1]);
 	if (tds->left_root->last_fd != -2)
 		close(tds->left_root->last_fd);
@@ -58,7 +60,10 @@ static int	exec_cmd(t_tds *tds, t_data *data)
 	if (tds->left_root->cat != IS_PIPE)
 		first_left_cmd(tds, data);
 	else if (tds->left_root->cat == IS_PIPE)
+	{
 		tds->last_fd = tds->left_root->last_fd;
+		tds->pid_child = tds->left_root->right_root->pid_child;
+	}
 	if (tds->right_root)
 		right_cmd(tds, data);
 	return (0);

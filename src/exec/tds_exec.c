@@ -38,7 +38,7 @@ bool	is_redirection(t_cat cat)
 int	tds_exec(t_tds *tds, t_data *data)
 {
 	const t_manager_func	managers[9] = {manage_cmd, manage_pipe, manage_or,
-		manage_and, manage_infile, manage_outfile, manage_here_doc,
+		manage_and, manage_infile, manage_outfile, manage_here_doc,	
 		manage_parenthesis, manage_append};
 
 	tds = set_redirection(tds, data, tds);
