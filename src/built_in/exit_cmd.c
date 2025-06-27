@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrouin <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:41:19 by adrouin           #+#    #+#             */
-/*   Updated: 2025/05/30 16:41:32 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 17:08:25 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,21 @@ static void	one_arg(t_tds *tds, char *str)
 		ft_printf_err("exit\n");
 }
 
+void	close_exit(t_tds *tds, t_data *data)
+{
+	if (tds->fd_r != -2)
+		close(tds->fd_r);
+	if (tds->fd_w != -2)
+		close(tds->fd_w);
+	if (tds->fd_to_close != -2)
+		close(tds->fd_to_close);
+	if (tds->last_fd != -2)
+		close(tds->last_fd);
+	free_tds(data->tds);
+	free_data(data);
+	clear_history();
+}
+
 bool	exit_cmd(t_tds *tds, t_data *data)
 {
 	int	nb_args;
@@ -73,16 +88,6 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	if (error == -1)
 		return (false);
 	error = data->tds->code_exit;
-	if(tds->fd_r != -2)
-		close(tds->fd_r);
-	if(tds->fd_w != -2)
-		close(tds->fd_w);
-	if(tds->fd_to_close != -2)
-		close(tds->fd_to_close);
-	if(tds->last_fd != -2)
-		close(tds->last_fd);
-	free_tds(data->tds);
-	free_data(data);
-	clear_history();
+	close_exit(tds, data);
 	exit(error);
 }

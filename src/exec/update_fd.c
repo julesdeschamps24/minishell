@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:43:31 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/27 12:31:50 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 17:02:11 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,8 @@ bool	change_fd(t_tds *tds)
 	}
 	return (true);
 }
-void exit_close(t_tds *tds, int stdin, int stdout)
+
+void	exit_close(t_tds *tds, int stdin, int stdout)
 {
 	if (ft_strcmp(tds->cmd, "exit") == 0)
 	{

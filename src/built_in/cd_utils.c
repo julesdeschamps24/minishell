@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/23 18:26:08 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/27 16:26:52 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 17:05:54 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,11 +64,8 @@ int	check_stat(char *full_path, int ret)
 	return (ret);
 }
 
-int	set_home(t_data *data, char path[PATH_MAX])
+static	int	change_oldpwd(char path[PATH_MAX], t_data *data)
 {
-	int i;
-
-	i = 0;
 	if (getcwd(path, PATH_MAX) == NULL)
 		return (1);
 	if (data->old_pwd != NULL)
@@ -76,13 +73,23 @@ int	set_home(t_data *data, char path[PATH_MAX])
 	data->old_pwd = ft_strdup(path);
 	if (!data->old_pwd)
 		return (1);
-	while(data->env[i])
+	return (0);
+}
+
+int	set_home(t_data *data, char path[PATH_MAX])
+{
+	int	i;
+
+	i = 0;
+	if (change_oldpwd(path, data) == 1)
+		return (1);
+	while (data->env[i])
 	{
 		if (ft_strncmp("HOME=", data->env[i], 5) == 0)
-			break;
+			break ;
 		i++;
 	}
-	if (chdir(data->env[i]+5) == -1)
+	if (chdir(data->env[i] + 5) == -1)
 		return (1);
 	if (getcwd(path, PATH_MAX) == NULL)
 		return (1);

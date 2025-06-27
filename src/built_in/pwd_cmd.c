@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:18 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/24 15:34:37 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 16:34:38 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	pwd_cmd(t_data *data, t_tds *tds)
 		tds->code_exit = 1;
 		return ;
 	}
-	if(data->pwd)
+	if (data->pwd)
 		free(data->pwd);
 	data->pwd = ft_strdup(path);
 	if (!data->pwd)
