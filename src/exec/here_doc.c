@@ -117,6 +117,10 @@ void	manage_here_doc(t_tds *tds, t_data *data)
 		close(tds->fd_r);
 		unlink(tds->infile);
 		free(tds->infile);
+		while (tds->left_root && tds->left_root->cat != IS_CMD)
+			tds = tds->left_root;
+		if (tds->left_root)
+			free(tds->left_root->infile);
 		return ;
 	}
 	close(tds->fd_r);
