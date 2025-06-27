@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 03:43:06 by judescha          #+#    #+#             */
-/*   Updated: 2025/06/20 15:33:51 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 12:30:48 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ static void	built_in_no_fork(t_tds *tds, t_data *data)
 		tds->code_exit = 1;
 		return ;
 	}
+	exit_close(tds, original_stdin, original_stdout);
 	manage_built_in(tds, data);
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 	{

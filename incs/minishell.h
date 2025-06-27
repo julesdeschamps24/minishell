@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:37:55 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/23 18:39:07 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/06/27 12:31:34 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,6 +173,7 @@ bool				is_already_in_comp(char *str, char *env, int i,
 int					change_env_pwd(t_data *data, int i);
 int					change_env_oldpwd(t_data *data, int i);
 int					check_stat(char *full_path, int ret);
+void				exit_close(t_tds *tds, int stdint, int stdout);
 void				built_in_with_pipe(t_data *data, t_tds *tds, char *path);
 
 // ll_tds
