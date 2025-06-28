@@ -47,7 +47,7 @@ static void	one_arg(t_tds *tds, char *str)
 		ft_printf_err("exit: %s : numeric argument required\n", str);
 		tds->code_exit = 2;
 	}
-	else
+	else if (tds->first_pipe == true)
 		ft_printf_err("exit\n");
 }
 
@@ -78,7 +78,7 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 		tds->code_exit = 0;
 		ft_printf_err("exit\n");
 	}
-	else if (nb_args == 2 && tds->first_pipe == true)
+	else if (nb_args == 2)
 		one_arg(tds, tds->arg[1]);
 	else if (nb_args > 2)
 	{
