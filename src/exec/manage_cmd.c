@@ -121,7 +121,7 @@ void	manage_cmd(t_tds *tds, t_data *data)
 		tds->code_exit = 1;
 		return ;
 	}
-	if (tds->is_ambigous == true)
+	if (tds->is_ambigous == true || tds->arg == NULL)
 		return ;
 	if (is_built_in(tds, data) == true && tds->is_near_pipe == false)
 		built_in_no_fork(tds, data);
