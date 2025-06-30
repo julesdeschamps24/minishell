@@ -22,13 +22,13 @@ PARSING = init_data.c \
 	parsing_utils.c \
 	central_parsing.c \
 	prompt.c \
-	handle_command.c \
+	handle_command.c 
 
 BINARY_TREE = binary_tree_setup.c \
 	tree_init.c \
 	setup_utils.c \
 	ll_tds.c \
-	parenthesis.c \
+	parenthesis.c 
 
 EXPAND = expander.c \
 	size_for_env.c \
@@ -46,6 +46,7 @@ EXPAND = expander.c \
 	pattern_algo.c \
 	redirection_dispatch.c \
 	ambigous_checker.c \
+	check_empty_var.c
 
 EXEC = tds_exec.c \
 	manage_infile.c \
@@ -65,7 +66,7 @@ EXEC = tds_exec.c \
 	subshell.c 
 
 FREE = exit_free.c \
-	free_struct.c \
+	free_struct.c 
 
 BUILT_IN = cd_cmd.c \
 	echo_cmd.c \
@@ -80,7 +81,7 @@ BUILT_IN = cd_cmd.c \
 	cd_utils.c 
 
 SIGNAL = signal.c \
-		 child_signal.c \
+		 child_signal.c 
 
 SRC = $(addprefix $(PARSING_DIR), $(PARSING)) \
 	$(addprefix $(BINARY_DIR), $(BINARY_TREE)) \

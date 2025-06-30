@@ -89,32 +89,6 @@ int	expand_dispatch_conditions(t_tds *head, t_data *data, int i)
 	return (0);
 }
 
-void	check_arg(t_tds *tds, t_data *data)
-{
-	int	name;
-	int	i;
-
-	if (tds->cmd[0] != '$' || tds->cmd[1] == '\0' || tds->cmd[1] == '?')
-		return ;
-	i = 0;
-	name = name_size(tds->cmd);
-	while (data->env[i])
-	{
-		if (ft_strncmp(&tds->cmd[1], data->env[i], (name - 1)) == 0
-			&& data->env[i][name - 1] == '=')
-		{
-			if (data->env[i][name] == '\0' || (ft_strchr("\'\"",
-						data->env[i][name]) != NULL && ft_strchr("\'\"",
-						data->env[i][name + 1]) != NULL))
-			{
-				free_s_array(tds->arg);
-				tds->arg = NULL;
-			}
-		}
-		i++;
-	}
-}
-
 int	expand_monitoring(t_tds *head, t_data *data)
 {
 	if (head->cat != IS_OR && head->cat != IS_AND && head->cat != IS_PIPE)
