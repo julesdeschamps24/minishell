@@ -16,7 +16,7 @@ int	change_env_pwd(t_data *data, int i)
 {
 	char	*tmp;
 
-	if (strncmp(data->env[i], "PWD=", 4) == 0)
+	if (ft_strncmp(data->env[i], "PWD=", 4) == 0)
 	{
 		free(data->env[i]);
 		tmp = ft_strjoin("PWD=", data->pwd);
@@ -34,7 +34,7 @@ int	change_env_oldpwd(t_data *data, int i)
 {
 	char	*tmp;
 
-	if (strncmp(data->env[i], "OLDPWD=", 7) == 0)
+	if (ft_strncmp(data->env[i], "OLDPWD=", 7) == 0)
 	{
 		free(data->env[i]);
 		tmp = ft_strjoin("OLDPWD=", data->old_pwd);

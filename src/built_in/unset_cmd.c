@@ -35,7 +35,7 @@ static	int	is_args(char *arg, t_data *data)
 			j = 0;
 			while (data->env[i][j] != '=')
 				j++;
-			if (strncmp(data->env[i], arg, j) == 0)
+			if (ft_strncmp(data->env[i], arg, j) == 0)
 				return (i);
 			i++;
 		}

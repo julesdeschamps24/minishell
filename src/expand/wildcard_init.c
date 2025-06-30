@@ -24,7 +24,7 @@ t_wildcards	*init_wildcard_struct(char *str)
 	t_wildcards	*new;
 
 	nb_token = token_counter(str);
-	new = calloc(sizeof(t_wildcards), (nb_token + 1));
+	new = ft_calloc(sizeof(t_wildcards), (nb_token + 1));
 	if (new == NULL)
 		return (NULL);
 	if (cut_token(new, str, nb_token) == 1)

@@ -77,11 +77,11 @@ static int	fill_env_i(t_data *data)
 	data->env = malloc(sizeof(char *) * 3);
 	if (!data->env)
 		return (1);
-	data->env[0] = calloc(sizeof(char), (ft_strlen(path) + 5));
+	data->env[0] = ft_calloc(sizeof(char), (ft_strlen(path) + 5));
 	if (!data->env[0])
 		return (1);
 	ft_sprintf(data->env[0], "PWD=%s", path);
-	data->env[1] = calloc(sizeof(char), ft_strlen(path_val) + 6);
+	data->env[1] = ft_calloc(sizeof(char), ft_strlen(path_val) + 6);
 	if (!data->env[1])
 		return (1);
 	ft_sprintf(data->env[1], "PATH=%s", path_val);

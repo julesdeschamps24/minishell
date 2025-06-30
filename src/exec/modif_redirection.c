@@ -32,7 +32,7 @@ void	update_outfile_ass(t_tds *tds, t_tds *last)
 			close(last->left_root->fd_w);
 			last->left_root->fd_w = -2;
 		}
-		last->left_root->outfile = strdup(tds->cmd);
+		last->left_root->outfile = ft_strdup(tds->cmd);
 		if (tds->cat == IS_APPEND)
 			tds->left_root->is_append = true;
 		else
@@ -76,7 +76,7 @@ void	update_infile_ass(t_tds *tds, t_tds *last, t_tds *start)
 			last->left_root->infile = NULL;
 		}
 		if (tds->cat == IS_INFILE)
-			last->left_root->infile = strdup(tds->cmd);
+			last->left_root->infile = ft_strdup(tds->cmd);
 		else if (heredoc_last_infile(tds, start) == true)
 		{
 			last->left_root->infile = tds->infile;

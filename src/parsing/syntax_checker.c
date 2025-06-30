@@ -88,7 +88,7 @@ int	assign_sub(t_token *tok, int valid)
 	{
 		if (ft_strncmp(tok->content, "&&", 2) == 0)
 			tok->subtype = AND;
-		else if (strncmp(tok->content, "||", 2) == 0)
+		else if (ft_strncmp(tok->content, "||", 2) == 0)
 			tok->subtype = ELSE;
 		else if (tok->content[0] == '|' && tok->content[1] == '\0')
 			tok->subtype = PIPE;
