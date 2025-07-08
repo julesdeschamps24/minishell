@@ -75,7 +75,7 @@ bool	exit_cmd(t_tds *tds, t_data *data)
 	nb_args = ft_strvlen(tds->arg);
 	if (nb_args == 1 && tds->first_pipe == true)
 	{
-		tds->code_exit = 0;
+		tds->code_exit = data->exit_code;
 		ft_printf_err("exit\n");
 	}
 	else if (nb_args == 2)
