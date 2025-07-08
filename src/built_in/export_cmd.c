@@ -6,7 +6,7 @@
 /*   By: adrouin <adrouin@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 16:42:04 by adrouin           #+#    #+#             */
-/*   Updated: 2025/06/12 14:06:53 by adrouin          ###   ########.fr       */
+/*   Updated: 2025/07/08 13:43:24 by adrouin          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ bool	do_export(char *str, t_data *data)
 		ft_printf_err("export: \'%s\': not a valid identifier\n", str);
 		return (false);
 	}
-	if (str && data->is_env == true && nb_equal != 0)
+	if (str && nb_equal != 0)
 	{
 		if (!is_already_in(data->env, str))
 		{
