@@ -13,6 +13,19 @@
 #include "minishell.h"
 #include <stdio.h>
 
+void	update_cmd_open_flag(t_tds *tds)
+{
+	tds->left_root->is_append = true;
+	if (tds->left_root && (tds->left_root->cat == IS_INFILE
+			|| tds->left_root->cat == IS_HEREDOC))
+		tds = tds->left_root;
+	while (tds->left_root && (tds->cat == IS_INFILE || tds->cat == IS_HEREDOC))
+	{
+		tds->left_root->is_append = true;
+		tds = tds->left_root;
+	}
+}
+
 static void	update_append(t_tds *tds)
 {
 	int		fd;

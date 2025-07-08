@@ -34,7 +34,7 @@ void	update_outfile_ass(t_tds *tds, t_tds *last)
 		}
 		last->left_root->outfile = ft_strdup(tds->cmd);
 		if (tds->cat == IS_APPEND)
-			tds->left_root->is_append = true;
+			update_cmd_open_flag(tds);
 		else
 			tds->left_root->is_append = false;
 	}

@@ -245,6 +245,7 @@ void				parent_sigint_control(void);
 // redir
 void				update_outfile_ass(t_tds *tds, t_tds *last);
 void				update_infile_ass(t_tds *tds, t_tds *last, t_tds *start);
+void				update_cmd_open_flag(t_tds *tds);
 
 // cmd
 void				close_unused_fd(t_tds *tds, t_tds *head);
